@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking Basics Module 2: Network Components, Types, and Connections</title><link rel="stylesheet" href="style.css"></head><body>
+<a class="back" href="index.html">Back to all modules</a>
+<p style="font-size:.8rem;color:#5b6470;text-transform:uppercase;letter-spacing:.08em;margin:0">Cisco Networking Basics, Module 2</p>
+<h1>Network Components, Types, and Connections</h1>
+<p class="sub">Three sections and three checks. Long enough to answer for the badge, short enough to read twice.</p>
+
+<div class="badge"><div class="lbl">Where this sits</div>
+<p style="margin:6px 0 4px"><strong>Networking Basics</strong>, Cisco Networking Academy, self-paced, free. Module 2 of 17, inside the Build a Small Network block.</p>
+<p style="margin:0;font-size:.95rem">Course badge is claimed on Credly after the final exam is passed.</p></div>
+
+<h2>What the module teaches</h2>
+<p>Module 1 said networks exist at every scale. This one takes a network apart and names the pieces: who asks, who answers, what sits in between, and what carries the signal out of the building. By the end you can look at any small network, including your own, and say which part is the client, which is the server, which is the intermediate device, which is the media, and where the ISP begins.</p>
+
+<h2>Terms you must be able to define</h2>
+<ul>
+<li><span class="k">Host.</span> Any computer connected to a network that takes part directly in communication, sending or receiving messages. End device and host mean the same thing.</li>
+<li><span class="k">Server.</span> A host running software that provides information or a service to other hosts: email, web pages, files.</li>
+<li><span class="k">Client.</span> A host running software that requests and displays what the server provides. A web browser is client software.</li>
+<li><span class="k">Peer-to-peer (P2P).</span> A network where one device can be both client and server at the same time, with no dedicated server.</li>
+<li><span class="k">Intermediate device.</span> Hardware that sits between end devices and moves traffic: switch, router, wireless router, firewall, multilayer switch.</li>
+<li><span class="k">Network media.</span> What the signal travels through: copper cable, fibre, or wireless.</li>
+<li><span class="k">ISP.</span> Internet Service Provider, the link between a home or business network and the internet.</li>
+<li><span class="k">Internet backbone.</span> The high-speed links between ISPs that carry traffic between metropolitan areas and countries.</li>
+</ul>
+
+<h2>2.1 Clients and servers</h2>
+<p>Every host on a network is classified by role. A server provides; a client requests and displays. The role comes from the software, not the box: the same machine can be a server for one service and a client for another.</p>
+<p>The three service types the module uses as examples:</p>
+<ul>
+<li><span class="k">Email.</span> The email server runs server software; the client uses mail software to reach the mail on it.</li>
+<li><span class="k">Web.</span> The web server runs server software; the client uses a browser to read pages from it.</li>
+<li><span class="k">File.</span> A file server keeps corporate and user files in one central place; client devices reach them with file software.</li>
+</ul>
+
+<h3>Peer-to-peer networks</h3>
+<p>In a small business or home, client and server software often run on the same computer, which makes it a P2P network. The simplest form is two computers connected directly, wired or wireless. More than two needs a device such as a switch to interconnect them.</p>
+<p><span class="k">Advantages:</span> easy to set up, less complex, lower cost because no dedicated server or network devices may be needed, fine for simple tasks such as sharing files and printers.</p>
+<p><span class="k">Disadvantages:</span> no centralised administration, less secure, not scalable, and every device may act as both client and server, which slows it down.</p>
+<p>Larger businesses move to dedicated servers because of the volume of service requests.</p>
+
+<h3>Peer-to-peer applications</h3>
+<p>A P2P application lets a device act as client and server inside the same communication: every client is a server and every server is a client. Some are hybrid: the resource sharing is decentralised but the index that points to where resources live is kept in a central directory.</p>
+
+<h3>Multiple roles</h3>
+<p>One computer running server software can serve one client or many at the same time, and can run several kinds of server software at once: file, web and email on the same machine in a small business. Equally, one host can run several clients, with client software needed for each service it uses.</p>
+
+<h2>2.2 Network components</h2>
+<p>Network infrastructure has exactly three categories of hardware:</p>
+<ul>
+<li><span class="k">End devices.</span> The interface between the user and the network: workstations, laptops, file and web servers, network printers, IP phones and teleconferencing equipment, security cameras, mobile devices including card readers and barcode scanners. An end device is either the source or the destination of a message, and addresses are what identify hosts.</li>
+<li><span class="k">Intermediate devices.</span> Wireless router, LAN switch, router, multilayer switch, firewall appliance. They connect end devices, direct the traffic, and can take alternate routes when a path fails.</li>
+<li><span class="k">Network media.</span> Wireless media, LAN media, WAN media. What the signal physically crosses.</li>
+</ul>
+<p>Data originates at an end device, flows through the network, and arrives at an end device. Everything in the middle exists to move it and to choose the path.</p>
+
+<h2>2.3 ISP connectivity options</h2>
+<p>An ISP provides the link between the home network and the internet. It can be the cable provider, the telephone provider, a cellular operator, or a satellite service. Many ISPs sell more than access: email accounts, network storage, web hosting, application and media hosting, FTP hosting, equipment co-location, points of presence, technical support, voice over IP. ISPs connect to each other to form the network of links that reaches everywhere, and the internet backbone is the high-speed set of links between them.</p>
+<p>Two ways to connect a computer:</p>
+<ul>
+<li><span class="k">Single PC with a direct connection.</span> A modem provides the link between the computer and the ISP. Simple, but only that one device is online.</li>
+<li><span class="k">Multiple PCs with a LAN connection.</span> A router, usually an integrated wireless router, sits between the local network and the modem. This is the most common option, and it is the secure one because the local network is behind the router.</li>
+</ul>
+<p>The connection types for home and small office:</p>
+<ul>
+<li><span class="k">Cable.</span> Offered by cable television providers; the data signal travels on the same coaxial cable as television. High bandwidth, always on, and shared with the neighbourhood.</li>
+<li><span class="k">DSL.</span> Digital Subscriber Line, over the telephone line. High bandwidth, always on, and needs a special modem that separates the data signal from the telephone signal and hands off an Ethernet connection.</li>
+<li><span class="k">Cellular.</span> Through a mobile network, the usual answer where there is no fixed line.</li>
+<li><span class="k">Satellite.</span> Where nothing else reaches; the dish talks to a satellite, which talks to the provider.</li>
+<li><span class="k">Dial-up telephone.</span> The old option: slow, and it occupies the phone line.</li>
+<li><span class="k">Fibre.</span> In metropolitan areas many apartments and small offices are connected directly with fibre, which allows higher bandwidth.</li>
+</ul>
+<p>The choice depends on geography and on what providers actually serve the address.</p>
+
+<h2>Exam traps worth knowing</h2>
+<ul>
+<li>Client and server are software roles, not device types. A laptop serving files to a phone is a server for that exchange.</li>
+<li>"End device" and "host" are the same thing; an intermediate device is never a host in this sense.</li>
+<li>P2P is described by what it lacks, a dedicated server, not by whether the network is small.</li>
+<li>Cable and DSL are both "always on, high bandwidth". What separates them is the medium: coaxial television cable against the telephone line.</li>
+<li>Satellite and cellular are connectivity options, not media categories.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>This is the vocabulary for the first conversation with any small client. Their "slow internet" is now a specific question: which connection type, is there a router or a direct modem, how many hosts share it, and is the bottleneck the ISP link or the local network. It is also the map you draw before quoting work: end devices, intermediate devices, media, and where the ISP's responsibility ends and yours begins.</p>
+
+<h2>The spoken answer</h2>
+<p>A network is hosts with roles, intermediate devices that move traffic, and media that carry it. Servers provide a service and clients request it, and in a peer-to-peer network the same machine does both, which is cheap and simple but not secure or scalable. The ISP is the boundary: a modem or an integrated router connects the local network to a provider whose medium might be cable, DSL, cellular, satellite or fibre, and which one you get depends on where the building is.</p>
+<p><span class="k">Do not say</span> that a router is needed to connect to the internet. A single PC can connect through a modem alone; the router is what lets several devices share that connection securely.</p>
+
+<p class="foot"><a href="index.html">All modules</a></p>
+</body></html>
