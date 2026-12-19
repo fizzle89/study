@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking Basics module 6 - Network Media</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 6: Network Media</h1>
+<p class="lead">The physical layer has to be built out of something. This module is the something: copper, glass and air, and the four questions that decide which one you use.</p>
+
+<h2>What the module teaches</h2>
+<p>Data travels across a network on media, and the media is the channel between source and destination. Modern networks use three: metal wires carrying electrical impulses, glass or plastic fibers carrying pulses of light, and wireless carrying modulated electromagnetic waves. Choosing between them comes down to four criteria, and exam questions are written straight off that list.</p>
+
+<h2>The four criteria for choosing media</h2>
+<ul>
+<li><span class="k">Distance.</span> What is the maximum distance the media can carry a signal successfully?</li>
+<li><span class="k">Environment.</span> Where will it be installed, and what is in that environment (interference, water, movement, other cables)?</li>
+<li><span class="k">Amount and speed of data.</span> How much has to move, and how fast?</li>
+<li><span class="k">Cost.</span> The cost of the media and of installing it.</li>
+</ul>
+
+<h2>6.1 The three cable types</h2>
+<h3>Twisted-pair</h3>
+<p>Wires grouped in pairs and twisted together, which is what reduces interference. The pairs are coloured so the same wire can be identified at both ends: in each pair one wire is a solid colour and its partner is that colour striped onto white. Ethernet generally uses twisted-pair, and because Ethernet is the foundation of most local networks, twisted-pair is the cabling you will meet most often.</p>
+<h3>Coaxial</h3>
+<p>One of the earliest network cables, and the copper cable the cable TV companies use. It also connects satellite communication systems. A single rigid copper core carries the signal, surrounded by insulation, braided metal shielding and a protective jacket. It is a high-frequency transmission line, built for high-frequency and broadband signals.</p>
+<h3>Fiber-optic</h3>
+<p>Glass or plastic, about the diameter of a human hair, carrying digital information as pulses of light at very high speeds over long distances. Because it uses light rather than electricity, electrical interference does not affect the signal. Very high bandwidth, so very large amounts of data. Used in backbone networks, large enterprise environments, data centres and extensively by telephone companies. It also turns up outside networking, in medical imaging, medical treatment and mechanical engineering inspection.</p>
+
+<h2>Terms you must be able to define</h2>
+<ul>
+<li><span class="k">Medium.</span> The physical channel a message travels over.</li>
+<li><span class="k">Encoding.</span> How the bits are represented on that channel: electrical impulses, light pulses, or modulated radio waves.</li>
+<li><span class="k">Interference.</span> Electrical noise that corrupts a signal on copper; twisting pairs and using shielding reduces it, and fiber is immune to it.</li>
+<li><span class="k">Bandwidth.</span> How much data the medium can carry, which is why fiber wins in backbones and data centres.</li>
+</ul>
+
+<h2>Exam traps worth knowing</h2>
+<ul>
+<li>The three media types are wire, fiber and wireless. Coaxial is a type of copper cable, not a fourth medium.</li>
+<li>Interference immunity is the fiber property that gets tested: it is immune because the signal is light, not because the cable is newer or thicker.</li>
+<li>Twisted-pair is the most common cabling because Ethernet uses it, not because it is the fastest or the cheapest. Do not answer "fastest".</li>
+<li>The four selection criteria are distance, environment, amount and speed of data, and cost. If an option talks about brand, colour or vendor, it is a distractor.</li>
+<li>Coaxial is still the answer for cable TV and satellite systems, so do not treat it as obsolete in a question that describes those.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>When you are specifying or troubleshooting a link, this module is the vocabulary you need in the room: how far the run can go, whether the environment will eat the signal, how much throughput is needed, and what it costs to install. In a data centre or a backbone, fiber is not a luxury, it is the only thing that covers the distance at that bandwidth. On a desk, twisted-pair is right because Ethernet already speaks it. Saying which and why, with the distance and the interference in the sentence, is what makes a recommendation sound like an engineer's rather than a shopper's.</p>
+
+<h2>The spoken answer</h2>
+<p>Network media is the channel the data physically travels over, and there are three kinds: copper cable carrying electrical impulses, fiber carrying light, and wireless carrying modulated radio waves. You choose between them on distance, environment, the amount and speed of data, and cost. Twisted-pair is what Ethernet uses and therefore the most common, coaxial is the cable TV and satellite cable, and fiber carries the most data over the longest distance and is immune to electrical interference, which is why it sits in backbones and data centres.</p>
+<p><span class="k">Do not say</span> that fiber is used because it is faster in every situation, or that wireless is a replacement for cable in a data centre. Distance, interference and cost decide it, and fiber's advantage is bandwidth over distance plus immunity to interference.</p>
+
+<p class="foot"><a href="index.html">All modules</a></p>
+</body></html>
