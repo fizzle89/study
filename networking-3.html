@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking Basics Module 3: Wireless and Mobile Networks</title><link rel="stylesheet" href="style.css"></head><body>
+<a class="back" href="index.html">Back to all modules</a>
+<p style="font-size:.8rem;color:#5b6470;text-transform:uppercase;letter-spacing:.08em;margin:0">Cisco Networking Basics, Module 3</p>
+<h1>Wireless and Mobile Networks</h1>
+<p class="sub">Two sections and one check: the wireless radios a phone actually carries, and the settings that decide which one it uses.</p>
+
+<div class="badge"><div class="lbl">Where this sits</div>
+<p style="margin:6px 0 4px"><strong>Networking Basics</strong>, Cisco Networking Academy, self-paced, free. Module 3 of 17, inside the Build a Small Network block.</p>
+<p style="margin:0;font-size:.95rem">Course badge is claimed on Credly after the final exam is passed.</p></div>
+
+<h2>What the module teaches</h2>
+<p>A phone is not one network connection, it is five or six of them in one case, each with a different range, purpose and power cost. This module names them, then walks the settings that make the phone choose: Wi-Fi before cellular, Bluetooth for the accessories, NFC for a tap, GPS for position. It ends with the security habits that apply to each.</p>
+
+<h2>Terms you must be able to define</h2>
+<ul>
+<li><span class="k">Cellular data.</span> Internet access over the mobile carrier network (GSM, 4G, 5G), metered against a plan.</li>
+<li><span class="k">Wi-Fi.</span> A wireless local network connection to an access point, usually cheaper than cellular because it does not count against the mobile data plan.</li>
+<li><span class="k">GPS.</span> Global Positioning System, satellite positioning: the device receives signals from satellites and works out where it is. It is receive-only, so it does not send anything.</li>
+<li><span class="k">Bluetooth.</span> Low-power, short-range wireless used to replace a cable between a device and an accessory: headset, keyboard, mouse, speaker. Devices are paired first.</li>
+<li><span class="k">NFC.</span> Near Field Communication, very short range (a few centimetres), used for contactless payment and quick pairing by tapping.</li>
+<li><span class="k">SSID.</span> The name a Wi-Fi network broadcasts, which is what you pick from the list.</li>
+<li><span class="k">WPA2.</span> The wireless encryption standard the module tells you to use as a minimum.</li>
+</ul>
+
+<h2>3.1 Wireless networks</h2>
+<p>Beyond the carrier's transmitters and receivers, a smartphone makes several other wireless connections, and each one exists because the others do not fit the job:</p>
+<ul>
+<li><span class="k">GPS</span> for position, from satellites, one-way.</li>
+<li><span class="k">Wi-Fi</span> for data through a local access point, fast and unmetered by the carrier.</li>
+<li><span class="k">Bluetooth</span> for short-range accessories, low power, paired.</li>
+<li><span class="k">NFC</span> for a tap: payments, and quick handovers between two devices held together.</li>
+</ul>
+<p>The exam question here is nearly always the distinguishing property: which one is low-power and short-range and replaces a cable, which one is a few centimetres and used to pay, which one is receive-only.</p>
+
+<h2>3.2 Mobile device connectivity</h2>
+<h3>Wi-Fi first</h3>
+<p>Mobile devices are built to prefer Wi-Fi: when a known network is in range and the device can connect to the access point and get an IP address, traffic goes over Wi-Fi instead of the cellular plan. That is why the first troubleshooting question on a phone with a data problem is whether Wi-Fi is on.</p>
+<p>The security advice attached to that habit, in the module's own order:</p>
+<ul>
+<li>Never send login or password information using unencrypted text (plaintext).</li>
+<li>Use a VPN connection when possible if you are sending sensitive data.</li>
+<li>Enable security on home networks.</li>
+<li>Use WPA2 or higher encryption for security.</li>
+</ul>
+
+<h3>Wi-Fi settings and manual connection</h3>
+<p>Android and iOS both turn Wi-Fi on and off from Settings, then search for available networks and show them by SSID. If the phone does not prompt, either the SSID broadcast is off or the device is not set to connect automatically, and the connection has to be added by hand: enter the SSID, choose the security type, enter the password, save or join. Menu names differ between Android and iOS and between manufacturers and versions, so the sequence matters more than the exact words.</p>
+
+<h3>Cellular data settings</h3>
+<p>Cellular plans differ in bandwidth allowance and in what they charge for going over, so cellular data has its own switch on both operating systems. The device falls back to cellular only when no usable Wi-Fi is available.</p>
+
+<h3>Bluetooth</h3>
+<p>Bluetooth exists for the connections that are too small to justify Wi-Fi or cellular infrastructure: a hands-free headset, a keyboard or mouse, stereo audio control, and similar accessories. It is low power and short range, it pairs once and reconnects afterwards, and it needs no towers or access points.</p>
+
+<h2>Exam traps worth knowing</h2>
+<ul>
+<li>GPS does not transmit. It receives satellite signals and computes a position.</li>
+<li>Bluetooth is the answer for "low-power, shorter range, replaces wired connectivity for accessories". NFC is shorter still and is about tapping, not accessories.</li>
+<li>Wi-Fi does not count against the cellular data plan; that is the practical reason the device prefers it.</li>
+<li>WPA2 is the minimum named here, not WEP and not an open network.</li>
+<li>"Turn Wi-Fi off to save data" is backwards: turning Wi-Fi off is what pushes the phone onto metered cellular data.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>Every small client with a phone, a printer and a router is running this module whether they know it or not. The practical value is diagnostic order: is the device on Wi-Fi, does the SSID exist, is the security type right, is the password right, and only then is it the router or the ISP. The security lines are the ones you can hand over as a one-page policy: WPA2 or better, no plaintext credentials, VPN on untrusted networks.</p>
+
+<h2>The spoken answer</h2>
+<p>A modern phone carries several radios, each with its own range and job: cellular for wide-area data against a metered plan, Wi-Fi for cheaper local data through an access point, Bluetooth for low-power short-range accessories, NFC for a tap, and GPS for receive-only positioning. The device prefers Wi-Fi whenever a usable network is in range, which is why Wi-Fi settings are the first place to look when the data behaviour is wrong. The security rules that follow are simple: WPA2 or higher, never send credentials in plaintext, and use a VPN when the network is not yours.</p>
+<p><span class="k">Do not say</span> that Bluetooth and NFC are the same thing, or that GPS tracks you by transmitting your position. Bluetooth pairs accessories at roughly room range; NFC works at a few centimetres; GPS only listens.</p>
+
+<p class="foot"><a href="index.html">All modules</a></p>
+</body></html>
