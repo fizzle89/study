@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cisco Module 2: Attacks, Concepts and Techniques</title><link rel="stylesheet" href="style.css"></head><body>
+<a class="back" href="index.html">Back to all modules</a>
+<p style="font-size:.8rem;color:#5b6470;text-transform:uppercase;letter-spacing:.08em;margin:0">Cisco Introduction to Cybersecurity, Module 2</p>
+<h1>Attacks, Concepts and Techniques</h1>
+<p class="sub">The vocabulary of how attacks actually work: what gets in, how it spreads, and what the attacker is after.</p>
+
+<div class="badge"><div class="lbl">Badge earned</div>
+<p style="margin:6px 0 4px"><strong>Introduction to Cybersecurity</strong>, issued by Cisco Networking Academy through Credly, earned 19 December 2026.</p>
+<p style="margin:0;font-size:.95rem">Anyone can check it at <a href="https://www.credly.com/badges/cbcdb1cc-9e53-4459-8f9f-eb33170e1bd3">the public badge page</a>.</p></div>
+
+<h2>What the module teaches</h2>
+<p>Module 1 said what data is worth taking. This one says how it gets taken. It splits an attack into three moving parts: the weakness that exists in a system, the thing that uses it, and the result if it succeeds. Almost every question in this module is one of those three wearing a different name.</p>
+
+<h2>What you will be asked</h2>
+
+<h3>1. Malware, by family</h3>
+<ul>
+<li><span class="k">Virus.</span> Attaches to a file or program and runs when a person opens it. Needs that action to spread.</li>
+<li><span class="k">Worm.</span> Spreads by itself across a network, no click needed. The difference from a virus is exactly that.</li>
+<li><span class="k">Trojan.</span> Looks like something wanted, then does something else. The user installs it on purpose.</li>
+<li><span class="k">Ransomware.</span> Encrypts files and sells the key back. The data was usually copied out first.</li>
+<li><span class="k">Spyware and adware.</span> Watches and reports: keystrokes, screens, browsing.</li>
+<li><span class="k">Rootkit.</span> Hides itself and other malware at a level below where ordinary checks look.</li>
+</ul>
+
+<h3>2. Social engineering</h3>
+<p>Getting a person to do the thing for the attacker: a link, a file, a code read out over the phone, a password reset. Phishing, spear phishing, vishing (voice), smishing (text), and pretexting, where a story is built first. This is the most used route into small organisations because it costs nothing and beats technical controls.</p>
+
+<h3>3. Denial of service</h3>
+<p>Making a service unusable rather than stealing from it. A DoS comes from one source; a DDoS comes from many, usually a botnet of infected machines the owners know nothing about.</p>
+
+<h3>4. Interception</h3>
+<p>On-path or man-in-the-middle attacks put the attacker between two parties who think they are talking to each other. Spoofing fakes an address, a name, or a whole site. The defence in both cases is the same: encryption that is actually verified, not just present.</p>
+
+<h3>5. The three words examiners lean on</h3>
+<ul>
+<li><span class="k">Vulnerability.</span> The weakness itself.</li>
+<li><span class="k">Threat.</span> Whatever could use it.</li>
+<li><span class="k">Risk.</span> The chance of it happening multiplied by what it costs if it does.</li>
+</ul>
+
+<h3>6. What to do about it</h3>
+<p>Patch, because most successful attacks use a weakness that was already fixed elsewhere. Reduce what a person can reach: least privilege, no shared admin accounts, MFA. Assume the click will happen and make sure it leads somewhere survivable: backups that are offline, and logging that would show what happened.</p>
+
+<h2>Two things worth carrying</h2>
+<p><span class="k">The exploit is not the vulnerability.</span> A vulnerability is the hole; an exploit is the tool that goes through it. People use the words interchangeably and get marked down for it.</p>
+<p><span class="k">Patching is the cheapest security work there is.</span> If you do one recurring task for a small client, it is not a firewall rule, it is a monthly update and a restart.</p>
+
+<h2>Where this lands in your own work</h2>
+<p>Every seller you build for has the same three openings: a person who will click, a device that is out of date, and an account with more access than the job needs. Naming them in the client's language, rather than in this vocabulary, is what turns a security warning into a checklist someone will actually pay for.</p>
+
+<h2>The spoken answer</h2>
+<p>Attacks come in a few shapes and almost all of them need one of three things: a weakness in software, a person who can be talked into an action, or a network that can be interrupted. Most of what reaches a small business is social engineering, because it costs the attacker nothing and no patch fixes it. The practical response is to keep software current, give accounts only the access they need, and keep a backup that the attacker cannot reach.</p>
+<p><span class="k">Do not say</span> that antivirus stops malware, or that a small business is too small to be a target. Automated attacks do not choose targets; they choose openings.</p>
+<p class="foot"><a href="index.html">All modules</a></p>
+</body></html>
