@@ -17,7 +17,7 @@
 <ul>
 <li>Prepending one protocol's information with information from another protocol is <span class="k">encapsulation</span>.</li>
 <li>The destination MAC address on a frame leaving an interface identifies the device that should receive it on that link.</li>
-<li>The field that marks the beginning of an Ethernet frame is the <span class="k">Start Frame Delimiter</span>, preceded by the preamble. A frame starts with preamble and SFD, which is how the receiving NIC finds the start of the frame.</li>
+<li>The answer to "which field indicates the beginning of an Ethernet frame" is <span class="k">Preamble and SFD</span>, as a pair. The preamble is the alternating bit pattern that lets the receiving NIC settle onto the signal, and the Start Frame Delimiter is the last byte of that pattern that marks where the frame proper begins. If the options list them separately, they are one answer, not two.</li>
 <li>Ethernet sits at the <span class="k">data link</span> layer of the OSI model, layer 2, and at the network access layer of TCP/IP.</li>
 </ul>
 
