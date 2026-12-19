@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking Basics module 7 - The Access Layer</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 7: The Access Layer</h1>
+<p class="lead">This is the module where "the network" becomes a thing you can point at: a frame, a MAC address, and a switch deciding where to send it.</p>
+
+<h2>What the module teaches</h2>
+<p>How a message is wrapped for delivery, and what the access layer does with it. Ethernet is the technology local area networks use, devices join it through an Ethernet network interface card, and every NIC carries a unique address burned into it, the MAC address. Both the source and the destination MAC address are fields in the Ethernet frame.</p>
+
+<h2>7.1 Encapsulation and the Ethernet frame</h2>
+<p>The letter analogy the module uses is worth keeping, because exam questions are written from it. A letter has the sender and the receiver address in the right places on the envelope; get the destination address or the format wrong and the letter is not delivered. Putting one message format (the letter) inside another (the envelope) is <span class="k">encapsulation</span>. Taking it back out at the other end is <span class="k">de-encapsulation</span>.</p>
+<p>A frame is the network's envelope. Every computer message is encapsulated in a frame before it goes on the network, and the frame carries the destination address and the source address. The format and contents of a frame depend on the type of message and the channel it travels over, and a message that is not correctly formatted is not delivered or processed.</p>
+<p>IP does the same job at its own layer: the fields of an IP packet identify where the packet came from and where it is going, and IP is responsible for getting the message from source to destination across one or more networks.</p>
+<h3>The four things this section gets asked</h3>
+<ul>
+<li>Prepending one protocol's information with information from another protocol is <span class="k">encapsulation</span>.</li>
+<li>The destination MAC address on a frame leaving an interface identifies the device that should receive it on that link.</li>
+<li>The field that marks the beginning of an Ethernet frame is the <span class="k">Start Frame Delimiter</span>, preceded by the preamble. A frame starts with preamble and SFD, which is how the receiving NIC finds the start of the frame.</li>
+<li>Ethernet sits at the <span class="k">data link</span> layer of the OSI model, layer 2, and at the network access layer of TCP/IP.</li>
+</ul>
+
+<h2>7.2 The access layer</h2>
+<p>The access layer is where end devices attach, and the device that runs it is the switch. Four behaviours are what this section tests:</p>
+<ul>
+<li>A switch makes its forwarding decision on the <span class="k">destination MAC address</span> in the frame.</li>
+<li>A switch builds its MAC address table from the <span class="k">source MAC address</span> of frames it receives, learning which device is on which port.</li>
+<li>When the destination MAC address is not in the table, the switch <span class="k">floods</span> the frame out of every port except the one it arrived on, and waits for the reply to learn where that address lives.</li>
+<li>Hubs are legacy devices: they repeat every bit out of every port with no addressing decision at all, so every connected device shares one collision domain. A switch gives each port its own.</li>
+</ul>
+
+<h2>Exam traps worth knowing</h2>
+<ul>
+<li>Encapsulation adds a header, it does not encrypt and it does not compress. If an option says encryption, it is a distractor.</li>
+<li>Forwarding is decided on the destination MAC; learning is done from the source MAC. Questions swap these two on purpose.</li>
+<li>Flooding is not broadcasting. A switch floods an unknown unicast frame; a broadcast frame goes to every port by design.</li>
+<li>Ethernet is layer 2. If an option offers "network layer" because the question mentions IP, that is the trap.</li>
+<li>A hub does not learn addresses and does not build a table. Only a switch does.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>When something is wrong on a local network, this module is the vocabulary for the first two questions worth asking: is the frame arriving at all, and does the switch know where to send it? A device that cannot be reached on the same subnet but can be reached after a minute is usually a MAC table that had to learn. A port that shows traffic but delivers nothing is usually a duplex or cabling problem, not an addressing problem. Saying "the switch has not learned that MAC yet, it is flooding until the reply comes back" is a diagnosis, not a guess.</p>
+
+<h2>The spoken answer</h2>
+<p>Encapsulation is putting one message format inside another, like a letter inside an envelope: the frame carries the source and destination MAC addresses so the network knows where it came from and where it is going, and de-encapsulation is the receiving device taking it back out. Ethernet frames live at the data link layer, layer 2. At the access layer a switch learns MAC addresses from the source field of incoming frames, forwards on the destination field, and floods a frame out of every other port when it does not yet know the destination, while a hub simply repeats everything with no addressing at all.</p>
+<p><span class="k">Do not say</span> that a switch broadcasts unknown frames to every device as a design choice, or that a hub is a slower switch. Flooding is the temporary answer to an unknown address, and a hub makes no addressing decision at all.</p>
+
+<p class="foot"><a href="index.html">All modules</a></p>
+</body></html>
