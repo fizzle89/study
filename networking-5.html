@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking Basics Module 5: Communication Principles</title><link rel="stylesheet" href="style.css"></head><body>
+<a class="back" href="index.html">Back to all modules</a>
+<p style="font-size:.8rem;color:#5b6470;text-transform:uppercase;letter-spacing:.08em;margin:0">Cisco Networking Basics, Module 5</p>
+<h1>Communication Principles</h1>
+<p class="sub">Rules, standards, and the two layered models every later module leans on.</p>
+
+<div class="badge"><div class="lbl">Where this sits</div>
+<p style="margin:6px 0 4px"><strong>Networking Basics</strong>, Cisco Networking Academy, self-paced, free. Module 5 of 17, the first module of the Network Access block.</p>
+<p style="margin:0;font-size:.95rem">Course badge is claimed on Credly after the final exam is passed.</p></div>
+
+<h2>What the module teaches</h2>
+<p>Everything so far was hardware and radio. This module is the agreement layer: what a protocol is, why a network cannot work without shared rules, who publishes those rules, and the two models (TCP/IP and OSI) that split the work into layers so different vendors can build pieces that fit. It is the vocabulary the rest of the course uses to say where a problem lives.</p>
+
+<h2>Terms you must be able to define</h2>
+<ul>
+<li><span class="k">Protocol.</span> A set of rules that governs how a message is sent, delivered and understood. In human terms: the method, the language, and whether confirmation is needed.</li>
+<li><span class="k">Standard.</span> A documented set of rules that determines how something must be done, published so that every device implements the same thing.</li>
+<li><span class="k">Internet standard.</span> The end result of a cycle of discussion, problem solving and testing, developed and maintained by recognised organisations.</li>
+<li><span class="k">Protocol model.</span> A model that closely matches the structure of a particular protocol suite, such as TCP/IP.</li>
+<li><span class="k">Reference model.</span> A model that describes what must be done at each layer without saying how, used for teaching, comparison and troubleshooting. OSI is the best known.</li>
+<li><span class="k">Layer.</span> One band of related functions inside a model, with a defined job and defined interfaces to the layers above and below.</li>
+</ul>
+
+<h2>5.1 Communication protocols</h2>
+<p>Human communication sets rules before the message: which method (a call, a note, a face-to-face word), which language, and whether receipt has to be confirmed. Network communication needs exactly the same three decisions, and the rules it uses are protocols. A message only arrives and makes sense if every device on the path follows the same ones.</p>
+<p>That is the whole idea of the section: a protocol is not a product or a cable, it is an agreement, and the agreement is what lets a message leave one machine and be understood by another built by a different company ten years later.</p>
+
+<h2>5.2 Communication standards</h2>
+<p>A standard is a set of rules that determines how something must be done. With new devices and technologies arriving constantly, standards are the reason email still works: every device implements the same rules, so the services survive the churn.</p>
+<p>Internet standards are not written by one company. They are the end result of a cycle of discussion, problem solving and testing, and they are developed, published and maintained by a set of organisations, among them IEEE, IETF, IANA, ICANN, ITU and TIA. Knowing which body owns which area is the point: it tells you where a change would come from and who has to agree.</p>
+
+<h2>5.3 Network communication models</h2>
+<p>A layered model shows the protocols working at each level, and why layering is worth the abstraction:</p>
+<ul>
+<li>It assists protocol design, because a protocol at one layer has defined information to act on and a defined interface to the layers above and below.</li>
+<li>It fosters competition, because products from different vendors can work together.</li>
+<li>It lets technology change at one level without disturbing the others.</li>
+<li>It gives everyone a common language to describe networking functions and capabilities.</li>
+</ul>
+<h3>The TCP/IP model</h3>
+<p>The first layered model for internetwork communication was created in the early 1970s and is called the internet model. TCP/IP has four layers:</p>
+<ul>
+<li><span class="k">Application.</span> Represents data to the user, plus encoding and dialog control.</li>
+<li><span class="k">Transport.</span> Supports communication between various devices across diverse networks.</li>
+<li><span class="k">Internet.</span> Determines the best path through the network.</li>
+<li><span class="k">Network Access.</span> Controls the hardware devices and media that make up the network.</li>
+</ul>
+<h3>The OSI reference model</h3>
+<p>Two kinds of model describe what has to happen for communication to succeed: a protocol model, which matches a particular protocol suite, and a reference model, which describes the functions at each layer without prescribing how they are carried out. The best-known reference model came from the Open Systems Interconnection project at ISO, and it is used for teaching, comparison and troubleshooting rather than for building products.</p>
+
+<h2>Exam traps worth knowing</h2>
+<ul>
+<li>Protocol versus standard: a protocol is the set of rules for a conversation, a standard is the published document that makes everyone implement the same rules.</li>
+<li>TCP/IP is a protocol model with four layers; OSI is a reference model with seven. The course asks which is which more than once.</li>
+<li>Layer names in TCP/IP: Application, Transport, Internet, Network Access. Not "Network", not "Data Link".</li>
+<li>Standards bodies are not interchangeable: IEEE for the 802 family, IETF for internet protocols, ICANN/IANA for names and numbers.</li>
+<li>A layered model does not make anything faster; it makes independent development and troubleshooting possible.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>This is the module that turns "the internet is broken" into a question with an answer: at which layer is it failing? A cable or Wi-Fi association is network access, an addressing or routing problem is internet, a port or connection refusal is transport, and a wrong certificate or bad request is application. Saying that out loud in front of a client is what separates someone who reboots the router from someone who diagnoses.</p>
+
+<h2>The spoken answer</h2>
+<p>A protocol is an agreed set of rules for a conversation, covering the method, the language and whether receipt is confirmed, and a standard is the published document that makes every vendor implement those rules the same way. Standards are maintained by bodies such as IEEE, IETF, IANA, ICANN, ITU and TIA, which is why equipment from different makers interoperates. Layered models, TCP/IP with its four layers and OSI as the reference model, exist so each layer can be designed, replaced and troubleshot on its own.</p>
+<p><span class="k">Do not say</span> that TCP/IP and OSI are the same model with different names, or that OSI is what the internet actually runs on. OSI is the teaching and troubleshooting reference.</p>
+
+<p class="foot"><a href="index.html">All modules</a></p>
+</body></html>
