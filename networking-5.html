@@ -28,6 +28,17 @@
 <p>Human communication sets rules before the message: which method (a call, a note, a face-to-face word), which language, and whether receipt has to be confirmed. Network communication needs exactly the same three decisions, and the rules it uses are protocols. A message only arrives and makes sense if every device on the path follows the same ones.</p>
 <p>That is the whole idea of the section: a protocol is not a product or a cable, it is an agreement, and the agreement is what lets a message leave one machine and be understood by another built by a different company ten years later.</p>
 
+<h3>The requirements a protocol has to settle</h3>
+<p>Every protocol answers the same set of questions, and the course names them. Knowing the list is what the check questions test, so learn them as a list:</p>
+<ul>
+<li><span class="k">Message encoding.</span> How the information is turned into a signal the medium can carry.</li>
+<li><span class="k">Message formatting and encapsulation.</span> The agreed structure of the message: which fields, in which order, and which addresses sit inside it. <em>This is the answer for a question about the order of fields in an Ethernet frame, or about a frame carrying source and destination addresses.</em></li>
+<li><span class="k">Message size.</span> How large a message may be. A frame of 64 to 1518 bytes is a size rule, not a formatting rule.</li>
+<li><span class="k">Message timing.</span> Flow control, response timeout, and the access method: when a device may speak, how long it waits for an answer, and how it takes its turn.</li>
+<li><span class="k">Message delivery options.</span> Unicast to one, multicast to a group, broadcast to all.</li>
+</ul>
+<p>The trap is that three of these sound alike. Encoding is about turning data into a signal. Formatting and encapsulation is about the structure of the message, including the addresses inside it. Size is about the limit. A question that mentions field order or addresses is an encapsulation question; a question that mentions a byte range is a size question.</p>
+
 <h2>5.2 Communication standards</h2>
 <p>A standard is a set of rules that determines how something must be done. With new devices and technologies arriving constantly, standards are the reason email still works: every device implements the same rules, so the services survive the churn.</p>
 <p>Internet standards are not written by one company. They are the end result of a cycle of discussion, problem solving and testing, and they are developed, published and maintained by a set of organisations, among them IEEE, IETF, IANA, ICANN, ITU and TIA. Knowing which body owns which area is the point: it tells you where a change would come from and who has to agree.</p>
