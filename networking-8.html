@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking Basics module 8 - The Internet Protocol</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 8: The Internet Protocol</h1>
+<p class="lead">Why an address is not a name: this module is the one that turns "it has an IP" into an address you can read, split and reason about.</p>
+
+<h2>What the module teaches</h2>
+<p>What an IPv4 address is for, and how it is built. A host needs one to take part on the internet and on almost every LAN today. The IPv4 address is a logical network address that identifies a particular host, and it has to be unique inside the LAN for local communication and unique in the world for remote communication. That is what lets a host talk to anything else on the internet.</p>
+<p>An IPv4 address is assigned to a network interface, usually a NIC. Workstations, servers, printers and IP phones all have interfaces; a server with two NICs has two addresses; router interfaces that connect to an IP network have addresses too. Every packet carries a source and a destination IPv4 address, which is how devices deliver it and how replies find their way back.</p>
+
+<h2>8.1 How an address is written</h2>
+<p>An IPv4 address is 32 bits. Written out in binary it is unreadable: 11010001101001011100100000000001. So the 32 bits are grouped into four 8-bit bytes called <span class="k">octets</span>, which gives 11010001.10100101.11001000.00000001. Each octet is then converted to its decimal value and separated by dots, which gives the dotted-decimal form: 209.165.200.1. Four octets, four numbers, each 0 to 255.</p>
+
+<h2>8.2 Network portion, host portion, subnet mask</h2>
+<p>The address is hierarchical: part of it names the network, the rest names the host, and both parts are required. The <span class="k">subnet mask</span> is what tells you where the split falls, and it identifies the network the host is connected to.</p>
+<p>Worked example from the module: 192.168.5.11 with mask 255.255.255.0. The first three octets, 192.168.5, are the network portion; the last octet, 11, is the host. That is why routers only need a route to each network rather than a route to every host, which is the whole point of hierarchical addressing.</p>
+<p>The telephone analogy the module uses is worth keeping: country code, area code and exchange are the network part, the remaining digits are the local number.</p>
+<p>Multiple logical networks can share one physical network. Three hosts with 192.168.18.x can talk to each other; three hosts with 192.168.5.x can talk to each other; the two groups cannot reach one another without routing. One cable, two logical networks.</p>
+<h3>Finding the network address</h3>
+<ul>
+<li>Write the address and the mask in binary, or just compare octet by octet: every octet where the mask is 255 keeps the address's value, every octet where the mask is 0 becomes 0.</li>
+<li>10.5.4.100 with 255.255.255.0 gives the network 10.5.4.0.</li>
+<li>172.16.4.100 with 255.255.0.0 gives the network 172.16.0.0.</li>
+<li>Two hosts are on the same network when their network portions match. With a /24 mask, anything 10.5.4.x is on 10.5.4.0; with a /16 mask, anything 172.16.x.x is on 172.16.0.0.</li>
+</ul>
+
+<h2>Exam traps worth knowing</h2>
+<ul>
+<li>The mask tells you the split; it is not part of the address and it does not identify the host.</li>
+<li>Same subnet means same network portion, not a similar-looking address. 10.5.4.100 and 10.5.5.100 are different networks under a /24 mask.</li>
+<li>An address must be unique on the LAN and unique in the world. "Unique on my LAN" alone is the distractor answer.</li>
+<li>Every interface gets its own address. Two NICs in one server means two addresses, and a router interface has one too.</li>
+<li>The network address itself has all host bits at zero; the broadcast has them all at one. Neither is given to a host.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>This is the first module where you can look at an address and a mask and say something true about the machine: which network it is on, whether another machine is a neighbour or a stranger, and therefore whether the traffic goes through a router or straight across the switch. Every "can't reach the printer but the internet works" problem is answered with this arithmetic, and every cloud or container network you touch later is the same arithmetic with a different mask.</p>
+
+<h2>The spoken answer</h2>
+<p>An IPv4 address is a 32-bit logical address that identifies a host, written as four octets in dotted decimal so a human can read it, and it has to be unique on the local network for local traffic and unique in the world for traffic that leaves it. The address is hierarchical: a network portion and a host portion, and the subnet mask tells you where the boundary is, so with 192.168.5.11 and 255.255.255.0 the network is 192.168.5.0 and 11 is the host. That hierarchy is why routers only need to know networks rather than every individual host.</p>
+<p><span class="k">Do not say</span> that the subnet mask is part of the address, or that two hosts with similar addresses are automatically on the same network. The mask decides, and the network portions have to match.</p>
+
+<p class="foot"><a href="index.html">All modules</a></p>
+</body></html>
