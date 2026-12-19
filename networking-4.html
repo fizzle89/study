@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking Basics Module 4: Build a Home Network</title><link rel="stylesheet" href="style.css"></head><body>
+<a class="back" href="index.html">Back to all modules</a>
+<p style="font-size:.8rem;color:#5b6470;text-transform:uppercase;letter-spacing:.08em;margin:0">Cisco Networking Basics, Module 4</p>
+<h1>Build a Home Network</h1>
+<p class="sub">What a home network is made of, which radio bands it uses, what the settings mean, and the order you set a router up in.</p>
+
+<div class="badge"><div class="lbl">Where this sits</div>
+<p style="margin:6px 0 4px"><strong>Networking Basics</strong>, Cisco Networking Academy, self-paced, free. Module 4 of 17, the last module before the Build a Small Network checkpoint exam.</p>
+<p style="margin:0;font-size:.95rem">Course badge is claimed on Credly after the final exam is passed.</p></div>
+
+<h2>What the module teaches</h2>
+<p>Module 3 was the phone's radios. This one is the house: the integrated router everything hangs off, the devices that expect to be online, the two unlicensed bands they share, the standards that make them interoperable, and the four settings you actually touch when you set one up. It is the most practical module so far, and the checkpoint exam after it is where it gets tested.</p>
+
+<h2>Terms you must be able to define</h2>
+<ul>
+<li><span class="k">Integrated router.</span> The home device that combines router, switch, wireless access point and usually modem-facing connection in one box. Everything in the house connects through it.</li>
+<li><span class="k">WLAN.</span> Wireless Local Area Network, the Wi-Fi side of the home network.</li>
+<li><span class="k">2.4 GHz and 5 GHz.</span> The unlicensed frequency bands home wireless uses. 2.4 GHz reaches further and is more crowded (Bluetooth, microwaves, neighbours); 5 GHz is faster over shorter distances.</li>
+<li><span class="k">IEEE 802.11.</span> The standard family that governs wireless LANs. Amendments describe the different versions and their characteristics.</li>
+<li><span class="k">Wi-Fi Alliance.</span> The body that tests wireless devices from different manufacturers; the Wi-Fi logo means the device passed interoperability testing.</li>
+<li><span class="k">SSID.</span> The network name that identifies a WLAN, and what a client uses to join the right one.</li>
+<li><span class="k">SSID broadcast.</span> Whether the router advertises that name at all.</li>
+<li><span class="k">Channel.</span> The slice of the band the network uses; overlapping channels cause interference.</li>
+<li><span class="k">Mixed mode.</span> A network mode that lets devices of several 802.11 standards connect, trading top speed for compatibility with older devices.</li>
+</ul>
+
+<h2>4.1 Home network basics</h2>
+<p>Besides the integrated router, a home network typically carries desktop computers, gaming systems, smart televisions, printers, scanners, security cameras, telephones and climate control devices, and that list keeps growing as household functions move onto the network. The whole set hangs off the router, which is the single point where the house meets the ISP.</p>
+
+<h2>4.2 Network technologies in the home</h2>
+<p>Home wireless lives in the unlicensed 2.4 GHz and 5 GHz ranges, which is why so many different things can share them without a licence.</p>
+<ul>
+<li><span class="k">Bluetooth</span> uses 2.4 GHz. Low speed, short range, and able to talk to many devices at once.</li>
+<li><span class="k">802.11 wireless LAN</span> also uses 2.4 GHz and 5 GHz, but unlike Bluetooth it is built for network connectivity at higher rates.</li>
+</ul>
+<p>Knowing where these sit on the radio spectrum is what explains interference: the band is shared, and everything on it competes.</p>
+
+<h2>4.3 Wireless standards</h2>
+<p>Standards exist so devices from different manufacturers can talk: they specify the spectrum used, the data rates, and how information is transmitted. The IEEE 802.11 standard governs the WLAN environment, with amendments describing the different versions. The Wi-Fi Alliance does the testing, so the logo is the interoperability guarantee rather than the standard itself.</p>
+<p>Standards keep improving, and a router only delivers what both ends support, which is why an old device can hold a modern network back.</p>
+<h3>The four wireless settings</h3>
+<ul>
+<li><span class="k">Network mode.</span> Which standards the router accepts. All devices on the same standard gives maximum speed; mixed mode gives easy access for older devices at some cost.</li>
+<li><span class="k">Network name (SSID).</span> What identifies the WLAN; clients join by it.</li>
+<li><span class="k">Standard channel.</span> Which slice of the band is used. Choose one that does not overlap the neighbours'.</li>
+<li><span class="k">SSID broadcast.</span> On means the name is visible in the list; off means clients must be configured by hand.</li>
+</ul>
+
+<h2>4.4 Set up a home router</h2>
+<p>Most home routers offer an automatic setup utility, and it needs a computer connected to the router first. The wired route: an Ethernet patch cable from the computer's network port into a <em>LAN</em> port on the router, never the internet port, then check the link lights on the network card are lit. The computer then needs an IP address, which most routers hand out automatically, and the setup utility is reached through the browser at the router's address.</p>
+<p>Before configuring anything, decide how the network will be used, because the settings follow from that: what the network should be called, what kinds of devices will attach, and how new devices get added.</p>
+<p>The module's hands-on activity is a Packet Tracer exercise in three parts: connect the devices, configure the wireless router, then configure IP addressing and test connectivity.</p>
+
+<h2>Exam traps worth knowing</h2>
+<ul>
+<li>LAN port, not the internet/WAN port, when connecting a computer to configure the router.</li>
+<li>802.11 is the standard; Wi-Fi is the certification mark from the Wi-Fi Alliance. They are not the same body.</li>
+<li>Mixed mode is a compatibility choice, not a speed choice.</li>
+<li>Hiding the SSID is not security. It is a convenience setting that makes joining manual.</li>
+<li>Bluetooth and Wi-Fi both live in 2.4 GHz, which is why they can interfere with each other.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>This is the module you use on site: cable into a LAN port, find the router's address, name the network something recognisable, pick a channel that is not fighting the neighbours, set WPA2, then add devices one at a time and confirm each gets an address. The design questions at the start are the ones clients skip and then complain about: what the network is called, what attaches to it, and how a guest or a new device gets on without handing out the main password.</p>
+
+<h2>The spoken answer</h2>
+<p>A home network is an integrated router plus the devices that depend on it, running over the unlicensed 2.4 and 5 GHz bands under the IEEE 802.11 standards, with the Wi-Fi Alliance certifying that devices from different makers work together. Setup is a sequence: cable into a LAN port, get an address, reach the router's utility, then set the network mode, the SSID, the channel and whether the SSID is broadcast. The choices that matter most in practice are the channel, because the band is shared, and WPA2, because everything else is convenience rather than protection.</p>
+<p><span class="k">Do not say</span> that hiding the SSID secures a network, or that a faster standard on the router means faster Wi-Fi regardless of the client.</p>
+
+<p class="foot"><a href="index.html">All modules</a></p>
+</body></html>
