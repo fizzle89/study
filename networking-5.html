@@ -62,6 +62,25 @@
 <h3>The OSI reference model</h3>
 <p>Two kinds of model describe what has to happen for communication to succeed: a protocol model, which matches a particular protocol suite, and a reference model, which describes the functions at each layer without prescribing how they are carried out. The best-known reference model came from the Open Systems Interconnection project at ISO, and it is used for teaching, comparison and troubleshooting rather than for building products.</p>
 
+<h3>The seven OSI layers, bottom up</h3>
+<ul>
+<li><span class="k">1 Physical.</span> The mechanical, electrical, functional and procedural means to activate, maintain and deactivate the connection that carries bits.</li>
+<li><span class="k">2 Data link.</span> Exchanging frames between devices over a common medium.</li>
+<li><span class="k">3 Network.</span> Addressing and routing: moving individual pieces of data between identified end devices across networks.</li>
+<li><span class="k">4 Transport.</span> Segmenting, transferring and reassembling data for individual conversations between end devices.</li>
+<li><span class="k">5 Session.</span> Organising the dialogue and managing the data exchange.</li>
+<li><span class="k">6 Presentation.</span> A common representation of the data, including encoding and formatting concerns.</li>
+<li><span class="k">7 Application.</span> Process-to-process communication, the layer the user's software actually talks to.</li>
+</ul>
+<p>The mapping the course tests: OSI 3, network, is the TCP/IP internet layer; OSI 4, transport, is TCP/IP transport; the TCP/IP network access layer is OSI 1 and 2 together, physical plus data link; and OSI 5, 6 and 7 all sit inside the single TCP/IP application layer. That is why OSI is the troubleshooting model and TCP/IP is the model of what actually runs.</p>
+<h3>Which protocol does what</h3>
+<ul>
+<li><span class="k">TCP.</span> Transport layer, and the one that guarantees reliable delivery: it numbers the segments, acknowledges what arrived and resends what did not.</li>
+<li><span class="k">IP.</span> Network layer, addressing and best-path forwarding. Routers work here, and the IP address is what they route on.</li>
+<li><span class="k">Ethernet.</span> Network access and data link, moving frames on the local medium, addressed by MAC.</li>
+<li><span class="k">HTTP.</span> Application layer, the request and response a browser and a server speak.</li>
+</ul>
+
 <h2>Exam traps worth knowing</h2>
 <ul>
 <li>Protocol versus standard: a protocol is the set of rules for a conversation, a standard is the published document that makes everyone implement the same rules.</li>
