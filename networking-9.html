@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking Basics module 9 - IPv4 and Network Segmentation</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 9: IPv4 and Network Segmentation</h1>
+<p class="lead">Three ways to send one packet, six kinds of address you have to recognise on sight, and the reason networks get cut into subnets at all.</p>
+
+<h2>What the module teaches</h2>
+<p>How a packet is addressed for one recipient, for everyone, or for a group, which addresses are routable and which are not, and how subnetting turns one big broadcast domain into several smaller ones.</p>
+
+<h2>9.1 Unicast, broadcast, multicast</h2>
+<h3>Unicast: one to one</h3>
+<p>A unicast packet has a unicast destination address and goes to a single recipient. A source address can only ever be unicast, because a packet has one origin, whatever the destination is. Unicast host addresses run from 1.1.1.1 to 223.255.255.255, with special-purpose blocks carved out of that range. In this course, all traffic is unicast unless stated otherwise.</p>
+<h3>Broadcast: one to all</h3>
+<p>A broadcast packet has all ones in the host portion, or 32 one bits. Every device in the same broadcast domain must process it. A <span class="k">directed broadcast</span> goes to all hosts on one specific network, for example 172.16.4.255 from a host on 172.16.4.0/24. A <span class="k">limited broadcast</span> goes to 255.255.255.255. Routers do not forward broadcasts by default. IPv4 has broadcasts; IPv6 does not.</p>
+<h3>Multicast: one to a subscribed group</h3>
+<p>A multicast packet goes to a multicast address, and only hosts that have subscribed process it. The IPv4 multicast range is 224.0.0.0 to 239.255.255.255. A subscribed host processes packets for the multicast address and packets for its own unicast address. Routing protocols use this: OSPF routers talk to 224.0.0.5, and devices not running OSPF ignore those packets.</p>
+
+<h2>9.2 Public, private and reserved addresses</h2>
+<h3>Private (RFC 1918)</h3>
+<ul>
+<li>10.0.0.0 to 10.255.255.255 (10.0.0.0/8)</li>
+<li>172.16.0.0 to 172.31.255.255 (172.16.0.0/12)</li>
+<li>192.168.0.0 to 192.168.255.255 (192.168.0.0/16)</li>
+</ul>
+<p>Private addresses are not globally routable and are not unique: every organisation can use the same ones internally. They exist because IPv4 space ran out in the mid-1990s, and IPv6 is the long-term fix. A packet with a private source address has to be translated to a public address by <span class="k">NAT</span>, usually on the router that connects the network to the ISP, before it can go out.</p>
+<h3>Public</h3>
+<p>Public addresses are globally routed between ISP routers and must be unique. IANA manages both IPv4 and IPv6 addressing and allocates blocks to the five Regional Internet Registries: AfriNIC for Africa, APNIC for Asia and the Pacific, ARIN for North America, LACNIC for Latin America and the Caribbean, and RIPE NCC for Europe, the Middle East and Central Asia. The RIRs allocate to ISPs, and organisations can also get addresses directly from an RIR under its policies.</p>
+<h3>Special addresses</h3>
+<ul>
+<li><span class="k">Loopback</span> 127.0.0.0/8, in practice 127.0.0.1: the host talking to itself, which is how you test your own IP stack with ping.</li>
+<li><span class="k">Link-local</span> 169.254.0.0/16: APIPA, the address a Windows client gives itself when it cannot get one any other way. Seeing 169.254 means DHCP failed.</li>
+<li>Network and broadcast addresses cannot be assigned to hosts.</li>
+</ul>
+<h3>Classful history, and why it died</h3>
+<p>Class A was /8 with more than 16 million hosts, Class B /16 with about 65,000, Class C /24 with 254. Class D (224.0.0.0 to 239.0.0.0) is multicast and Class E (240.0.0.0 to 255.0.0.0) is experimental. Classful allocation wasted the space, so it was replaced in the mid-1990s by classless addressing, which allocates on justified need and ignores the class rules.</p>
+
+<h2>9.3 Network segmentation</h2>
+<p>Devices find each other with broadcasts and ARP: ARP sends a Layer 2 broadcast to a known IPv4 address to learn the matching MAC address, and DHCP uses broadcasts to find a server. A switch passes a broadcast out of every interface except the one it arrived on. A <span class="k">router does not</span>, which is why each router interface is its own broadcast domain.</p>
+<p>A large broadcast domain is a problem: hundreds of hosts generating broadcasts slow the network and slow every device that has to process each one. The fix is <span class="k">subnetting</span>, using host bits to create extra networks. 172.16.0.0/16 with 400 users becomes 172.16.0.0/24 and 172.16.1.0/24 with 200 each, and a broadcast in one no longer reaches the other.</p>
+<p>Subnets are usually cut by location, by group or function, or by device type. Subnetting cuts traffic, improves performance, lets you apply security policy between subnets, and limits how many devices a misconfiguration or an attack can affect.</p>
+
+<h2>Exam traps worth knowing</h2>
+<ul>
+<li>A source address is always unicast. Only the destination can be broadcast or multicast.</li>
+<li>224.0.0.0 to 239.255.255.255 is multicast; 240 and above is experimental. Do not call 224 a broadcast.</li>
+<li>Routers do not forward broadcasts. Switches do. That single fact answers most segmentation questions.</li>
+<li>169.254.x.x is not a private address in the RFC 1918 sense: it means the host failed to get an address.</li>
+<li>Private ranges are 10/8, 172.16/12 and 192.168/16. 172.15 and 172.32 are public, which is the classic trap.</li>
+<li>Subnetting borrows host bits. The prefix gets longer, the host portion gets shorter, the network gets smaller.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>Every "the network is slow" conversation is really a question about broadcast domains and where traffic crosses a router. Knowing that a 169.254 address means no DHCP, that 127.0.0.1 proves the stack rather than the cable, and that a /16 with 400 users should have been two /24s, is the difference between guessing and diagnosing. Subnetting by function, rather than by floor plan, is also how you get security policy to mean something.</p>
+
+<h2>The spoken answer</h2>
+<p>IPv4 traffic is unicast to one host, broadcast to every host in the broadcast domain, or multicast to a group that has subscribed, with multicast living in 224.0.0.0 to 239.255.255.255 and broadcast using all ones in the host portion. Private addresses, 10/8, 172.16/12 and 192.168/16, are not routable on the internet and need NAT to get out, while 127.0.0.1 is the host itself and 169.254 is what a device gives itself when DHCP fails. Because switches flood broadcasts and routers do not, big flat networks get slow, so we subnet: borrow host bits, create smaller broadcast domains, and keep broadcast traffic and failures inside them.</p>
+<p><span class="k">Do not say</span> that a router forwards broadcasts to other networks, or that 169.254 is a private address. Routers stop broadcasts at the interface, and 169.254 means the host could not reach a DHCP server.</p>
+
+<p class="foot"><a href="index.html">All modules</a></p>
+</body></html>
