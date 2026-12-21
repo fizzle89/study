@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking Basics module 13 - The ARP Process</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 13: The ARP Process</h1>
+<p class="lead">A packet has two addresses: one that says where it is going, and one that says who hands it over next. This module is about the second one, and the shout that finds it.</p>
+
+<h2>What the module teaches</h2>
+<p>The different jobs of the MAC address and the IP address, why a frame's destination MAC is sometimes the router and not the destination host, why broadcasts have to be kept inside their own network, and the three-step ARP process that turns a known IP address into a MAC address.</p>
+
+<h2>13.1 MAC and IP: two addresses, two jobs</h2>
+<p>Every device on an Ethernet LAN has two primary addresses:</p>
+<ul>
+<li>The <span class="k">MAC address</span> (Layer 2, physical): used for NIC-to-NIC communication on the same Ethernet network. It is what actually delivers the frame.</li>
+<li>The <span class="k">IP address</span> (Layer 3, logical): used to send the packet from the source device to the destination device, whether the destination is on the same IP network or a remote one.</li>
+</ul>
+<p>Layer 2 addresses deliver the frame, with the IP packet inside it, from one NIC to another NIC on the same network. That single sentence explains most of the exam questions in this module.</p>
+
+<h2>Sending to a host on the same network</h2>
+<p>PC1 (192.168.10.10, MAC aa-aa-aa) sends to PC2 (192.168.10.11, MAC 55-55-55) on the same LAN. The frame carries:</p>
+<ul>
+<li>Destination MAC: 55-55-55, PC2's own MAC.</li>
+<li>Source MAC: aa-aa-aa, PC1's NIC.</li>
+<li>Source IP: 192.168.10.10 and destination IP: 192.168.10.11.</li>
+</ul>
+
+<h2>Sending to a host on a remote network</h2>
+<p>When the destination IP address is on a remote network, the destination MAC address in the frame is the address of the <span class="k">default gateway</span> (the router interface on the sender's network), not the destination host. The IP addresses stay the same end to end; the MAC addresses change at every hop.</p>
+<p>The router receives the frame, strips the Layer 2 information, looks at the destination IPv4 address to choose the best path, then builds a new frame for the next link with a new source and destination MAC. Along each link the IP packet is encapsulated in a frame that belongs to that link's technology. This repeats until the packet reaches the network where the destination lives, and the final frame carries the destination host's MAC.</p>
+<p>So: <span class="k">IP addresses identify the endpoints for the whole journey; MAC addresses identify the next hop on each link.</span></p>
+
+<h2>13.2 Broadcast containment</h2>
+<p>When a host sends a broadcast, a switch forwards it out of every port except the one it arrived on, and every host that receives it processes it as though it were addressed directly to them. If too many hosts sit in the same broadcast domain, that broadcast traffic becomes excessive and eats the capacity of the local network.</p>
+<p>The fix is to keep broadcast domains small: separate groups (production, sales, marketing in the module's figure) get their own switches and their own broadcast domain, joined by a router, because routers do not forward broadcasts.</p>
+<p>A NIC only accepts a frame if the destination address is the broadcast MAC address or its own MAC address. But applications work with IP addresses, so something has to connect the two.</p>
+
+<h2>The ARP process, in three steps</h2>
+<p>ARP (Address Resolution Protocol) discovers the MAC address of a host on the same local network when only its IPv4 address is known. IPv6 uses Neighbor Discovery for the same job.</p>
+<ol>
+<li>The sending host creates a frame addressed to the <span class="k">broadcast MAC address</span> (FF-FF-FF-FF-FF-FF). Inside the frame is a message carrying the IPv4 address of the intended destination.</li>
+<li>Every host on the network receives the broadcast and compares that IPv4 address with its own. The host with the matching address sends back its MAC address.</li>
+<li>The sending host stores the MAC address and IPv4 address pair in its <span class="k">ARP table</span>. Once the entry is there, it can send frames straight to that host without asking again.</li>
+</ol>
+<p>ARP relies on broadcast, which is exactly why broadcasts have to stay inside their own network: an ARP request for a host on another network would never be answered.</p>
+
+<h2>Exam traps worth knowing</h2>
+<ul>
+<li>Same network: destination MAC is the destination host. Remote network: destination MAC is the default gateway. The destination IP never changes.</li>
+<li>A switch floods a broadcast out of all ports <span class="k">except</span> the incoming port.</li>
+<li>The Ethernet broadcast MAC is FF-FF-FF-FF-FF-FF.</li>
+<li>ARP asks with a broadcast and is answered with a unicast.</li>
+<li>A host replies to an ARP request when the <span class="k">IP address</span> in the request matches its own; the MAC address in the request is not what it matches on.</li>
+<li>What the ARP reply gives the sender is the MAC address, which is the one thing it did not already have.</li>
+<li>Routers do not forward broadcasts, which is what makes them broadcast-domain boundaries.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>When two machines on the same office network cannot talk but both can reach the internet, the problem is usually Layer 2: a wrong VLAN, a stale ARP entry, or a MAC that moved ports. Knowing that the gateway's MAC is what a host actually addresses for anything off-network turns "the network is weird" into "check the ARP table and the gateway". It is also the reason a duplicate IP address causes such strange, intermittent failures: two devices answering for the same address.</p>
+
+<h2>The spoken answer</h2>
+<p>A device on an Ethernet LAN has two addresses: a MAC address that delivers the frame from NIC to NIC on the same network, and an IP address that identifies the endpoints for the whole journey. If the destination is on the same network the frame carries the destination host's MAC, but if it is on a remote network the frame carries the default gateway's MAC, and each router rebuilds the frame for the next link while the IP addresses stay the same. Because a host only knows the IP address, it uses ARP: it broadcasts a request containing the target IP, the host with that IP replies with its MAC address, and the sender stores the pair in its ARP table.</p>
+<p><span class="k">Do not say</span> that the destination MAC is always the destination host, or that routers forward broadcasts. Off-network traffic is addressed to the gateway's MAC, and routers stop broadcasts at the interface.</p>
+
+<p class="foot"><a href="index.html">All modules</a></p>
+</body></html>
