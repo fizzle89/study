@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking Basics module 12 - Gateways to Other Networks</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 12: Gateways to Other Networks</h1>
+<p class="lead">Where your network ends and the internet begins: the router that sits on that line, the address every host has to know to get out, and the translation that lets private addresses travel.</p>
+
+<h2>What the module teaches</h2>
+<p>What a network boundary is, why a host needs a default gateway to leave its own network, how a router's interfaces put it on more than one network at once, and how NAT lets a whole private network share one public address on the internet side.</p>
+
+<h2>12.1 The default gateway</h2>
+<p>A router provides the gateway through which hosts on one network reach hosts on other networks. Each interface on a router connects to a separate network, and the IPv4 address on that interface identifies which local network is attached to it.</p>
+<p>Every host has to know how to get out. That means each host must be configured with the IPv4 address of the router interface on its own network, and that address is the host's <span class="k">default gateway</span>. It can be set statically or handed out by DHCP.</p>
+<p>When a wireless router is set up as the DHCP server for the local network, it sends its own internal IPv4 address to the hosts as their default gateway, along with their own address and subnet mask. That is why a home network usually "just works": the gateway is configured by the same message that gives the host its address.</p>
+
+<h2>12.1.3 The router as the boundary</h2>
+<ul>
+<li>The wireless router acts as DHCP server for every local host attached to it, by cable or wirelessly. Those hosts are on the <span class="k">internal</span> (inside) network.</li>
+<li>The router's internal interface is usually the first host address on that network, for example 192.168.1.1 on 192.168.1.0/24, and internal hosts must be given addresses in the same network.</li>
+<li>On the other side, the router connects to the ISP. Many ISPs also run DHCP, so the router acts as a <span class="k">DHCP client</span> on its internet-facing interface and receives an internet-routable address from the ISP.</li>
+<li>That makes the router the boundary between the local internal network and the external internet: two interfaces, two networks, one device in the middle.</li>
+</ul>
+
+<h2>12.2 Network Address Translation</h2>
+<p>Private addresses (10/8, 172.16/12, 192.168/16) are not routable on the internet. <span class="k">NAT</span> is what fixes that: as packets leave the internal network, the router rewrites the private source address to its own public address, and on the way back it rewrites the destination back to the internal host. Every device inside shares the one public address on the internet side.</p>
+<p>Because more than one internal host can be talking at once, the router also tracks the port numbers so replies go back to the right device. That is why a home network with twenty devices needs only one public address, and why a service running inside the house is not reachable from outside unless someone deliberately forwards a port.</p>
+<p>The trade is straightforward: NAT stretched IPv4 for decades and hid internal addressing from the internet, but it breaks the end-to-end model, makes inbound connections awkward, and adds work for the router. IPv6 removes the need for it by giving every device a globally unique address.</p>
+
+<h2>Exam traps worth knowing</h2>
+<ul>
+<li>The default gateway must be on the <span class="k">same network</span> as the host. A gateway address outside the host's subnet is a configuration error.</li>
+<li>Two hosts on the same network share the same default gateway address; hosts on different networks have different ones.</li>
+<li>A router has an interface (and an address) on every network it connects.</li>
+<li>NAT translates the private address to the router's public address; it does not give the internal host a public address of its own.</li>
+<li>A wireless router is a DHCP server inside and a DHCP client outside, and it is the NAT device in between.</li>
+<li>Private addresses are not routable on the internet: without NAT, a packet with a 192.168 source cannot come back.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>"The internet is down but the Wi-Fi is fine" is almost always a gateway or NAT problem: the host has an address, but the gateway is wrong or the router's outside interface never got one from the ISP. Knowing that the gateway must sit inside the host's own subnet turns a vague outage into a one-line check, and knowing that NAT hides everything inside explains why a demo server on your laptop is invisible to a client on the internet until you forward a port or use a tunnel.</p>
+
+<h2>The spoken answer</h2>
+<p>A router is the boundary between networks: each of its interfaces sits on a different network, and every host is configured with the address of the router interface on its own network as its default gateway, either statically or through DHCP. On a home network the wireless router hands out its own internal address as the gateway, acts as a DHCP client to the ISP on the outside, and sits between the private inside network and the public internet. Because private addresses are not routable, NAT rewrites the source address of outgoing packets to the router's public address and tracks the ports so replies come back to the right host, which is how a whole house shares one public address.</p>
+<p><span class="k">Do not say</span> that the default gateway can be any address on any network, or that NAT gives every internal host its own public address. The gateway has to be in the host's own subnet, and NAT shares one public address between all of them.</p>
+
+<p class="foot"><a href="index.html">All modules</a></p>
+</body></html>
