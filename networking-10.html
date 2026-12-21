@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking Basics module 10 - IPv6 Addressing Formats and Rules</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 10: IPv6 Addressing Formats and Rules</h1>
+<p class="lead">Why IPv4 had to be replaced, how the two protocols live together while it happens, and the two rules that turn a 32-digit address into something you can actually read out loud.</p>
+
+<h2>What the module teaches</h2>
+<p>Why the world is moving to IPv6 and what that transition looks like in practice, then the writing system: hexadecimal, the 16-bit hextet, the preferred format, and the two abbreviation rules. This is the module where you learn to read, shorten and expand an IPv6 address without guessing.</p>
+
+<h2>10.1 Why IPv6 exists</h2>
+<h3>The address space problem</h3>
+<p>IPv4 has a theoretical maximum of about 4.3 billion addresses, and it is running out. Private addresses combined with <span class="k">NAT</span> slowed the depletion down a lot, but they did not create addresses: NAT lets many hosts share one public address, which keeps the internet working rather than adding capacity. IPv6 has a 128-bit address space, which works out to 340 undecillion addresses (340 followed by 36 zeroes). That is not just more room: it is enough to give every device on the planet a globally unique address and drop NAT out of the path.</p>
+<h3>What is actually driving the change</h3>
+<ul>
+<li>More people coming online, especially in Africa and Asia, where the growth is.</li>
+<li>The internet of things: sensors, cameras, cars and appliances that all want an address of their own.</li>
+<li>Mobile providers moved first, because they have the most devices and no legacy address blocks to protect. The two largest US mobile providers report that over 90% of their traffic is IPv6.</li>
+<li>Content providers followed: YouTube, Facebook and Netflix have made the transition, and companies such as Microsoft, Facebook and LinkedIn are moving to IPv6-only internal networks.</li>
+</ul>
+<p>The honest summary of the module's argument: a growing internet, a fixed and nearly exhausted IPv4 space, the complications of NAT, and the IoT together mean the transition is no longer optional.</p>
+
+<h2>10.1.2 How IPv4 and IPv6 coexist</h2>
+<p>There is no cut-over date. Both protocols will run side by side for years, and the IETF built tools to make that possible. Three techniques, and you should be able to name them:</p>
+<ul>
+<li><span class="k">Dual stack</span>: the device runs IPv4 and IPv6 at the same time and uses whichever the destination supports. This is the preferred approach, because nothing has to be translated or wrapped.</li>
+<li><span class="k">Tunneling</span>: an IPv6 packet is carried inside an IPv4 packet to cross a part of the network that only speaks IPv4. It is IPv6 end to end logically, IPv4 on the wire in the middle.</li>
+<li><span class="k">Translation</span>: NAT64 and similar, which rewrites between the two protocols for hosts that only speak one of them. It works, but it breaks the end-to-end model.</li>
+</ul>
+<p>Tunneling and translation are transition tools and should only be used where they are needed. The goal is native IPv6 from source to destination.</p>
+
+<h2>10.2.1 Hexadecimal, the number system IPv6 is written in</h2>
+<p>IPv6 addresses are written in hexadecimal, base 16, using the digits 0 to 9 and the letters A to F (10 to 15). One hexadecimal digit represents exactly <span class="k">four bits</span>, which is the whole reason it is used: 32 hex digits cover 128 bits with no awkward leftovers.</p>
+<p>Count in hex and it goes 0 1 2 3 4 5 6 7 8 9 A B C D E F, then carries into the next place. So A means ten, F means fifteen, and 10 in hex means sixteen.</p>
+
+<h2>10.2.2 Hextets and the preferred format</h2>
+<p>An IPv6 address is 128 bits long, written as a string of hexadecimal values: 32 hex digits in total. Those digits are grouped into <span class="k">hextets</span>, also called 16-bit segments: four hex digits each, 16 bits, and there are eight of them.</p>
+<p>Do not confuse the two words. An <span class="k">octet</span> is 8 bits, which is what IPv4 is built from. A <span class="k">hextet</span> is 16 bits, which is what IPv6 is built from. Four hex digits = 16 binary digits = one hextet.</p>
+<p>The <span class="k">preferred format</span> is x:x:x:x:x:x:x:x, with each x being four hexadecimal values, separated by colons. Preferred format means all 32 hex digits are written out. It is not the shortest way to write an address, just the complete one:</p>
+<ul>
+<li>2001:0db8:0000:1111:0000:0000:0000:0200</li>
+<li>2001:0db8:000a:0001:c012:9aff:fe9a:19ac</li>
+<li>fe80:0000:0000:0000:0123:4567:89ab:cdef</li>
+<li>0000:0000:0000:0000:0000:0000:0000:0001</li>
+</ul>
+
+<h2>10.2.4 Rule 1: omit leading zeros</h2>
+<p>Inside any hextet you may drop leading zeros. Four examples from the module:</p>
+<ul>
+<li>01ab becomes 1ab</li>
+<li>09f0 becomes 9f0</li>
+<li>0a00 becomes a00</li>
+<li>00ab becomes ab</li>
+</ul>
+<p>Trailing zeros must stay. The rule only applies to leading zeros, because dropping trailing ones would make the address ambiguous: "abc" could then mean 0abc or abc0, and those are different numbers. A hextet of all zeros becomes a single 0, which is why 0000:0000:0000:0000:0000:0000:0000:0001 becomes 0:0:0:0:0:0:0:1 before rule 2 touches it.</p>
+
+<h2>10.2.5 Rule 2: the double colon</h2>
+<p>A double colon (::) can replace <span class="k">one contiguous string of one or more all-zero hextets</span>. That is the exact wording worth remembering: one string, contiguous, one or more, all zeros.</p>
+<p>The double colon can only appear <span class="k">once</span> in an address. Twice, and the address has more than one possible expansion, so it means nothing. The module's bad example is 2001:db8::abcd::1234, which could expand to any of these:</p>
+<ul>
+<li>2001:db8::abcd:0000:0000:1234</li>
+<li>2001:db8::abcd:0000:0000:0000:1234</li>
+<li>2001:db8:0000:abcd::1234</li>
+<li>2001:db8:0000:0000:abcd::1234</li>
+</ul>
+<p>Because you cannot tell which one is meant, the address is invalid. When you compress, use rule 1 first (drop the leading zeros) and then rule 2 (collapse the zeros), and read it back by counting the hextets you have and filling the gap to eight.</p>
+
+<h2>10.2.6 Address types and special addresses</h2>
+<p>IPv6 has three address types, and there is no broadcast at all. Anything IPv4 did with broadcast, IPv6 does with multicast.</p>
+<ul>
+<li><span class="k">Unicast</span>: one address, one interface. Global unicast addresses live in 2000::/3 and are the routable, internet-facing ones.</li>
+<li><span class="k">Multicast</span>: ff00::/8, one address, every interface that has joined the group. It replaces broadcast.</li>
+<li><span class="k">Anycast</span>: one address configured on more than one device; the packet goes to the nearest one. This is how a lot of DNS and content delivery works.</li>
+</ul>
+<p>Special addresses you should recognise on sight:</p>
+<ul>
+<li><span class="k">::1/128</span> is the loopback, the IPv6 version of 127.0.0.1: the host talking to itself.</li>
+<li><span class="k">::/128</span> is the unspecified address, all zeros, used as a source before the host has an address.</li>
+<li><span class="k">fe80::/10</span> is link-local: automatically configured on every IPv6 interface, never routed, and used to talk to neighbours on the same link.</li>
+<li><span class="k">fc00::/7</span> is unique local, the private-address equivalent: not routed on the internet.</li>
+<li><span class="k">ff00::/8</span> is multicast.</li>
+</ul>
+<p>A prefix length works the same way as in IPv4: /64 is the normal LAN size, with the first 64 bits naming the network and the last 64 naming the interface.</p>
+
+<h2>Exam traps worth knowing</h2>
+<ul>
+<li>A hextet is 16 bits, an octet is 8 bits. Reading "hextet" as 8 bits is the classic mistake.</li>
+<li>The double colon is used once, for one contiguous run of zeros. Two of them make the address invalid, not just untidy.</li>
+<li>Rule 1 drops leading zeros only. Trailing zeros are part of the number.</li>
+<li>IPv6 has no broadcast. Broadcast questions belong to IPv4; the IPv6 answer is multicast.</li>
+<li>::1 is loopback. fe80:: is link-local and never routed. 2000::/3 is global unicast.</li>
+<li>Preferred format is not the shortest format: it is all 32 hex digits written out.</li>
+<li>Dual stack, tunneling and translation are three different things. Dual stack is the goal; the other two are for crossing gaps.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>Cloud and hosting bills, load balancers and container networks all hand out IPv6 addresses now, and a fe80 address showing up in a log tells you the host is talking to its neighbour, not to the internet. Being able to expand a compressed address by hand is what lets you read a firewall rule or a DNS AAAA record and know what it actually covers. And when someone says "we will fix it with NAT", you now know why that is a patch on a shortage, not a design.</p>
+
+<h2>The spoken answer</h2>
+<p>IPv4 is out of addresses, NAT only stretched what was left, and the number of devices keeps growing, so the world is moving to IPv6, which has 128 bits and about 340 undecillion addresses, with IPv4 and IPv6 coexisting for years through dual stack, tunneling and translation. An IPv6 address is written in hexadecimal as eight hextets of 16 bits each in the preferred format, and it is shortened with two rules: drop the leading zeros inside a hextet, and replace one contiguous run of all-zero hextets with a double colon that may only be used once. There is no broadcast in IPv6, only unicast, multicast and anycast, with fe80 for link-local, 2000::/3 for global unicast, ff00::/8 for multicast, and ::1 as loopback.</p>
+<p><span class="k">Do not say</span> that IPv6 has a broadcast address, or that the double colon can be used more than once. Broadcast was replaced by multicast, and two double colons make the address impossible to expand.</p>
+
+<p class="foot"><a href="index.html">All modules</a></p>
+</body></html>
