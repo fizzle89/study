@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking Basics module 11 - Dynamic Addressing with DHCP</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 11: Dynamic Addressing with DHCP</h1>
+<p class="lead">Two ways a device gets an address: someone types it in, or it asks for one. This module is about the second, and why almost every network you will ever touch uses it.</p>
+
+<h2>What the module teaches</h2>
+<p>The difference between static and dynamic addressing, what has to be configured either way, why DHCP wins on any network with people on it, where the DHCP server actually sits, and the four messages a device and a server exchange to hand out an address.</p>
+
+<h2>11.1 Static addressing: you type it in</h2>
+<p>With a <span class="k">static</span> assignment, the network administrator manually configures the host. At a minimum that means three things:</p>
+<ul>
+<li>The <span class="k">IPv4 address</span>, which identifies the host on the network.</li>
+<li>The <span class="k">subnet mask</span>, which identifies the network the host is connected to.</li>
+<li>The <span class="k">default gateway</span>, which identifies the device the host uses to reach the internet or another remote network.</li>
+</ul>
+<p>Static addressing has real advantages. It is the right choice for printers, servers and other devices that clients need to find at the same address every time, and it gives you tighter control over network resources. It is also the only option for a device that must be reachable even when the DHCP server is down.</p>
+<p>The costs are just as real. Typing the information into every host is slow, and it is easy to make a mistake. When addresses are entered statically, you have to keep an accurate list of which address is on which device, because there is nothing automatic to check it against. Static addresses are also permanent in practice: they do not get released or reused when a device leaves.</p>
+
+<h2>Dynamic addressing: the device asks</h2>
+<p><span class="k">DHCP</span> (Dynamic Host Configuration Protocol) automatically assigns the addressing information: IPv4 address, subnet mask, default gateway and other settings such as DNS. It is generally the preferred method on large networks because it takes the burden off support staff and all but eliminates entry errors.</p>
+<p>The other benefit is the one people forget: an address is not permanently assigned to a host, it is <span class="k">leased</span> for a period of time. If a host is powered down or taken off the network, the address goes back into the pool and can be used by someone else. That is why a coffee shop can hand out addresses to a hundred visitors a day from a pool of twenty.</p>
+<p>Walk into an airport or a coffee shop with a laptop and DHCP is what makes the connection work: your laptop's DHCP client contacts the local DHCP server and is given an address for as long as it is there.</p>
+
+<h2>Where the DHCP server lives</h2>
+<ul>
+<li>On a medium or large network, usually a dedicated PC-based server running DHCP service software.</li>
+<li>On a home network, often the ISP itself: the host receives its IPv4 configuration straight from the ISP's DHCP server.</li>
+<li>On many home networks and small businesses, the <span class="k">wireless router</span> is both DHCP client and DHCP server. It acts as a client to get its own address from the ISP, and as a server handing addresses to the devices inside the house.</li>
+<li>Dedicated routers can also provide DHCP service, though that is less common.</li>
+</ul>
+
+<h2>The four messages: DORA</h2>
+<p>When a device joins a network with no address, it has no idea where the server is, so the exchange starts with a broadcast:</p>
+<ul>
+<li><span class="k">DHCP Discover</span>: the client broadcasts asking whether any DHCP server is out there.</li>
+<li><span class="k">DHCP Offer</span>: a server responds with an address it can lease, plus the mask, gateway and other settings.</li>
+<li><span class="k">DHCP Request</span>: the client broadcasts that it accepts that offer, so any other server that also offered knows it was not chosen.</li>
+<li><span class="k">DHCP Acknowledge</span>: the server confirms the lease and the client can use the address.</li>
+</ul>
+<p>Remember it as DORA: Discover, Offer, Request, Acknowledge. The lease has a time limit; when it runs out the client either renews it or has to start again.</p>
+
+<h2>Exam traps worth knowing</h2>
+<ul>
+<li>Static assignment needs three things at minimum: address, subnet mask, default gateway. Missing one of them is the usual "it has an address but no internet" case.</li>
+<li>DHCP gives a <span class="k">lease</span>, not a permanent address. "Permanent" is the static side of the comparison.</li>
+<li>A home wireless router is both a DHCP client (to the ISP) and a DHCP server (to your devices). Both, not one or the other.</li>
+<li>Static addressing is not "old" or "wrong": it is correct for printers, servers and anything that must keep the same address.</li>
+<li>The order is Discover, Offer, Request, Acknowledge. The client speaks first and last but one.</li>
+<li>DHCP hands out more than an address: mask, gateway and DNS come with it.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>Every "my laptop says it has no internet" call starts here: if the address is 169.254.x.x the DHCP request never got an answer, and the fix is the cable, the Wi-Fi or the DHCP server, not the laptop. Knowing that a home router is a client to the ISP as well as a server to you explains why rebooting it fixes so many things at once, and knowing that addresses are leased explains why a device that has been off for a week comes back on a different address.</p>
+
+<h2>The spoken answer</h2>
+<p>A static address is typed into the host by an administrator, and at minimum that means the IPv4 address, the subnet mask and the default gateway, which is why it suits printers and servers that must always be found at the same address but is slow and error prone at scale. Dynamic addressing uses DHCP, which hands out the address, mask, gateway and DNS automatically, and leases the address rather than giving it away permanently, so it returns to the pool when the device leaves. The server can be a dedicated PC, the ISP, or the wireless router at home, which is both a client to the ISP and a server to your devices, and the exchange is DORA: Discover, Offer, Request, Acknowledge.</p>
+<p><span class="k">Do not say</span> that DHCP assigns a permanent address, or that a home wireless router is only a DHCP server. Addresses are leased for a period, and the router is a client to the ISP as well.</p>
+
+<p class="foot"><a href="index.html">All modules</a></p>
+</body></html>
