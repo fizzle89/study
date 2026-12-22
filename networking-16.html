@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking Basics module 16 - Application Layer Services</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 16: Application Layer Services</h1>
+<p class="lead">Everything below the application layer exists to carry data. This module is about the services that actually do something with it: who asks, who answers, and which protocol does the asking.</p>
+
+<h2>What the module teaches</h2>
+<p>The client-server relationship, the common network application services, and then each one properly: DNS, the web, FTP, virtual terminals, and email. The through-line is that almost every service you use is one program requesting something from another program, over a port, using a protocol with a name you are expected to know.</p>
+
+<h2>16.1 The client-server relationship</h2>
+<p>A <span class="k">client</span> is the device or program that requests a service. A <span class="k">server</span> is the device or program that provides it. The server runs a service (a daemon) that listens on a port and waits; the client starts the conversation.</p>
+<p>The client usually initiates and the server usually responds, but the roles are per-conversation, not per-machine. Your laptop is a client when it loads a page and a server when you share a file from it. A single server can serve many clients at once because each conversation is tracked separately by its socket pair.</p>
+
+<h2>16.2 Network application services</h2>
+<p>The services worth knowing by name and port: <span class="k">DNS</span> (53), <span class="k">HTTP</span> (80) and <span class="k">HTTPS</span> (443), <span class="k">SMTP</span> (25) for sending mail, <span class="k">POP3</span> (110) and <span class="k">IMAP</span> (143) for reading it, <span class="k">FTP</span> (20 and 21), <span class="k">DHCP</span> (67 and 68), <span class="k">Telnet</span> (23) and <span class="k">SSH</span> (22).</p>
+<p>Most of these are client-server. DHCP is the odd one worth flagging: the client broadcasts and the server answers, so the "server" responds to a request the client did not address to anyone in particular.</p>
+
+<h2>16.3 Domain Name System</h2>
+<p><span class="k">DNS</span> turns a name people can remember into the IP address a packet needs. It is a distributed, hierarchical database, not one big list: the root servers point at the top-level domain servers (.com, .org, .uk), which point at the authoritative servers for the domain, which hold the actual records.</p>
+<ul>
+<li><span class="k">A</span> record: name to IPv4 address. <span class="k">AAAA</span>: name to IPv6 address.</li>
+<li><span class="k">MX</span>: which server takes mail for the domain. <span class="k">CNAME</span>: an alias to another name. <span class="k">NS</span>: the name servers for the zone.</li>
+<li>Answers are cached for a time-to-live, which is why a DNS change is not instant everywhere.</li>
+<li>Client queries go over UDP port 53; larger answers and server-to-server transfers use TCP.</li>
+</ul>
+<p>On a machine, <span class="k">nslookup</span> or <span class="k">dig</span> is how you ask DNS directly instead of guessing.</p>
+
+<h2>16.4 Web clients and servers</h2>
+<p>A browser is the <span class="k">web client</span>; a web server answers with pages. The protocol is <span class="k">HTTP</span>: the client sends a request with a method and a path, the server sends a response with a status code and a body.</p>
+<ul>
+<li>Methods: <span class="k">GET</span> asks for something, <span class="k">POST</span> submits data, <span class="k">PUT</span> replaces it, <span class="k">DELETE</span> removes it.</li>
+<li>Status codes: <span class="k">200</span> OK, <span class="k">301</span> moved permanently, <span class="k">404</span> not found, <span class="k">500</span> server error.</li>
+<li><span class="k">HTTPS</span> is HTTP carried inside TLS on port 443, so the request and response are encrypted and the server is authenticated with a certificate.</li>
+<li>The page itself is <span class="k">HTML</span>: markup that says what the content is. CSS styles it, JavaScript makes it interactive.</li>
+</ul>
+
+<h2>16.5 FTP clients and servers</h2>
+<p><span class="k">FTP</span> moves files between a client and a server. It is unusual because it uses <span class="k">two connections</span>: port 21 for control (the commands and replies) and port 20 or a negotiated port for the actual data. That split is why FTP is awkward through firewalls.</p>
+<p>FTP sends everything, including the username and password, in <span class="k">clear text</span>. The secure replacements are <span class="k">FTPS</span> (FTP wrapped in TLS) and <span class="k">SFTP</span> (file transfer over SSH).</p>
+
+<h2>16.6 Virtual terminals: Telnet and SSH</h2>
+<p>A virtual terminal gives you a command line on a remote device. <span class="k">Telnet</span> (port 23) does it in clear text, so anyone on the path can read the password and everything typed after it. <span class="k">SSH</span> (port 22) does the same job encrypted, and it is the one to use. Telnet still appears in exams and on old lab gear, not in anything you would build today.</p>
+
+<h2>16.7 Email and messaging</h2>
+<p>Three protocols, two jobs:</p>
+<ul>
+<li><span class="k">SMTP</span> (port 25) sends mail: from the client up to its mail server, and between mail servers.</li>
+<li><span class="k">POP3</span> (port 110) downloads mail to one device and by default removes it from the server.</li>
+<li><span class="k">IMAP</span> (port 143) keeps the mail on the server and syncs state, which is why the same inbox looks the same on a phone and a laptop.</li>
+</ul>
+<p>The pieces have names: the <span class="k">MUA</span> is your mail app, the <span class="k">MTA</span> moves mail between servers, and the <span class="k">MDA</span> delivers it into the mailbox. Attachments are carried by <span class="k">MIME</span>, which is how a binary file survives a text protocol.</p>
+
+<h2>Exam traps worth knowing</h2>
+<ul>
+<li>SMTP sends. POP3 and IMAP retrieve. Do not mix them up when a question asks which protocol a phone uses to <span class="k">send</span> mail.</li>
+<li>POP3 downloads and deletes; IMAP syncs and keeps.</li>
+<li>FTP uses two ports: 21 control, 20 data. Telnet is 23 and insecure; SSH is 22 and encrypted.</li>
+<li>DNS uses UDP for client queries and TCP for zone transfers and big answers.</li>
+<li>HTTPS is HTTP over TLS on 443, not a separate protocol with its own request format.</li>
+<li>DHCP is the service where the client broadcasts first and the server answers.</li>
+<li>A 404 is the client asking for something that is not there; a 500 is the server failing.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>Almost every integration you will ever wire up is one of these services wearing a costume. When something cannot reach an API, the order of questions is: does DNS resolve the name, is the port open, does the protocol answer, and is it the right protocol on that port. When mail does not arrive, knowing that SMTP is outbound and IMAP is retrieval tells you which side to look at. And the moment a stack still offers Telnet or plain FTP, that is a finding worth writing down.</p>
+
+<h2>The spoken answer</h2>
+<p>Application layer services are the protocols that do the actual work on top of the network: a client requests something and a server provides it, and each service is identified by its port. DNS resolves names to IP addresses over port 53, HTTP and HTTPS carry the web over 80 and 443, FTP moves files using 21 for control and 20 for data, SSH gives an encrypted remote terminal on 22 while Telnet does the same job insecurely on 23, and email uses SMTP on 25 to send, with POP3 on 110 or IMAP on 143 to retrieve. The distinction worth keeping straight is that SMTP is for sending while POP3 and IMAP are for reading, and that POP3 downloads and removes mail whereas IMAP keeps it on the server and syncs.</p>
+<p>Do not say that HTTPS is a different protocol from HTTP, or that POP3 is how mail is sent. HTTPS is HTTP inside TLS, and sending is SMTP's job.</p>
+
+<p class="crumb"><a href="index.html">All modules</a></p>
+</body></html>
