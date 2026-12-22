@@ -41,6 +41,7 @@
 <li><span class="k">DHCP Acknowledge</span>: the server confirms the lease and the client can use the address.</li>
 </ul>
 <p>Remember it as DORA: Discover, Offer, Request, Acknowledge. The lease has a time limit; when it runs out the client either renews it or has to start again.</p>
+<p>Two of those four messages are broadcasts. <span class="k">DHCP Discover</span> and <span class="k">DHCP Request</span> go to <span class="k">255.255.255.255</span>, the limited broadcast address, and to <span class="k">FF-FF-FF-FF-FF-FF</span> at Layer 2. That has to be the case: the client has no address of its own yet and no idea which server will answer, so it has to shout to every device on the segment. The Offer and the Acknowledge come back addressed to the client itself.</p>
 
 <h2>Exam traps worth knowing</h2>
 <ul>
@@ -50,6 +51,7 @@
 <li>Static addressing is not "old" or "wrong": it is correct for printers, servers and anything that must keep the same address.</li>
 <li>The order is Discover, Offer, Request, Acknowledge. The client speaks first and last but one.</li>
 <li>DHCP hands out more than an address: mask, gateway and DNS come with it.</li>
+<li>Discover and Request are broadcasts to 255.255.255.255; Offer and Acknowledge are not. A question about "which destination address does the client use" is asking for the broadcast address.</li>
 </ul>
 
 <h2>Where this lands in your own work</h2>

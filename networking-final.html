@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking Basics - the final exam, question by question</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Networking Basics: the final exam</h1>
+<p class="lead">Fifty questions, seventy per cent to pass, one hour fifteen, unlimited attempts. Passed at 86% on the first sitting. Four questions were Packet Tracer activities that need the desktop simulator, so they were left unanswered rather than guessed; everything below is what the other forty-six actually asked, grouped by topic, with the answer and the reason.</p>
+
+<h2>How the paper was built</h2>
+<p>The exam is a straight read of the seventeen modules, weighted towards the second half. The score report groups it five ways, which is a fair map of what matters: wireless router and home network (90.9%), protocols, devices and media (90%), IP addressing (100%), building a simple LAN (78.9%), application layer services (70.6%). Every question is one of a handful of shapes: a definition, a "which two" list, an exhibit you have to read, or a small calculation.</p>
+
+<h2>Networks, models and media</h2>
+<ul>
+<li>Disadvantage of a peer-to-peer network: <span class="k">lack of centralized administration</span>. The others in the list (cost, complexity, setup) are its advantages.</li>
+<li>Powerline networking: a device connects to the LAN through an <span class="k">adapter and an existing electrical outlet</span>. It is not wireless and it is not new cabling.</li>
+<li>In an exhibit, the device type inside the middle of the diagram is an <span class="k">intermediary device</span>; the ones at the edges are end devices.</li>
+<li>Mobile connectivity: a travelling salesperson uses <span class="k">cellular</span>; a laptop with only Wi-Fi and Ethernet borrows the phone by <span class="k">enabling tethering and creating a hotspot</span>. Two methods a mobile device uses to reach the internet: <span class="k">Wi-Fi and cellular</span>.</li>
+<li>Internet through a phone jack: a <span class="k">DSL modem</span>. Through cable TV coax: a cable modem.</li>
+<li>Connecting an Android or iOS device to a secured wireless network, three steps: <span class="k">enter the SSID, choose the security type, enter the password</span>. Setting a static IP is not one of them.</li>
+<li>Stopping neighbours from discovering a wireless network: <span class="k">disable SSID broadcast</span>. It hides the name; it does not encrypt anything.</li>
+<li>Three characteristics of a peer-to-peer network: <span class="k">no centralized administration, less cost to implement, easy to create</span>. Security and scalability are not among them.</li>
+<li>Routing messages through an internetwork is the <span class="k">internet layer</span> of TCP/IP.</li>
+<li>Copper cable encodes data as <span class="k">electrical pulses</span>; fibre uses pulses of light.</li>
+<li>A model that describes what each layer must do without saying how: a <span class="k">reference model</span>, as opposed to a protocol model.</li>
+<li>An Ethernet switch builds its address table from the <span class="k">source MAC address</span> of incoming frames, and adds the <span class="k">source MAC and the incoming port number</span>.</li>
+<li>Twisted-pair cable suits <span class="k">connecting PC workstations in an office</span>; fibre is for long distances and backbone links.</li>
+<li>Placing one message format inside another is <span class="k">encapsulation</span>; segmentation, encoding and flow control are different jobs.</li>
+<li>OSI layers that match TCP/IP layers: <span class="k">physical and data link</span> together form the TCP/IP network access layer.</li>
+<li>A logical address is added at the <span class="k">network layer</span>.</li>
+<li>Choosing a medium, two criteria: <span class="k">the environment it will be installed in, and the distance it can carry a signal</span>. Cost of end devices and number of routers are not criteria.</li>
+</ul>
+
+<h2>IP addressing</h2>
+<ul>
+<li>A newly connected laptop asking for an address sends to <span class="k">255.255.255.255</span>. It has no address and does not know the server, so it broadcasts.</li>
+<li>Groupings behind an addressing scheme: campuses split by <span class="k">geographic location</span>, phones given a fixed third octet by <span class="k">device type</span>.</li>
+<li>Three valid public addresses out of a list: everything outside 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. The private ones are the traps.</li>
+<li>Each group of four hex digits in an IPv6 address is <span class="k">16 bits</span>; an IPv4 address is <span class="k">32 bits</span>.</li>
+<li>Static addresses belong on <span class="k">printers, gateways and servers</span>, not on laptops and tablets.</li>
+<li>Shortest valid form of 2001:0DB8:0000:1470:0000:0000:0000:0200 is <span class="k">2001:DB8:0:1470::200</span>. Drop leading zeros, use :: once, longest run only.</li>
+<li>2001:db8::1111::0200 is rejected because <span class="k">:: may appear only once</span> in an address.</li>
+<li>An IPv4 address <span class="k">uniquely identifies a device on an IP network</span>. The MAC address is the one burned into the card.</li>
+<li>After a lease expires, the client's Discover goes to <span class="k">FF-FF-FF-FF-FF-FF and 255.255.255.255</span> at layers 2 and 3.</li>
+<li>NAT is performed when traffic leaves for the internet: a remote manufacturer's site, or the ISP. Traffic to a printer or a local server stays inside and is not translated.</li>
+<li>The global address used for NAT on a home router is <span class="k">obtained by the router acting as a DHCP client to the ISP</span>.</li>
+</ul>
+
+<h2>ARP, switching and gateways</h2>
+<ul>
+<li>Host A needs a host that is not in its ARP table: it <span class="k">broadcasts FF:FF:FF:FF:FF:FF</span>, every host receives it, and the owner replies with its MAC address.</li>
+<li>When the destination is on another network, the ARP reply comes from <span class="k">the router's interface on the sender's side</span>, not from the far host.</li>
+<li>A packet that crosses routers keeps its <span class="k">source and destination IP addresses</span> end to end, while the MAC addresses are rewritten at every hop. That is the single most useful sentence for exhibit questions.</li>
+<li>Broadcast traffic slowing a multi-floor LAN is solved with a <span class="k">router</span>: it does not forward broadcasts.</li>
+</ul>
+
+<h2>Routing, DNS and troubleshooting</h2>
+<ul>
+<li>Code <span class="k">C</span> in a routing table means a <span class="k">directly connected</span> route.</li>
+<li>Pings to the local router work but a server on the internet does not answer: use <span class="k">tracert</span> to see where it stops. In the exhibit, hop 1 answered and hop 2 timed out, so the problem starts at the <span class="k">second router</span>.</li>
+<li>A DNS query is addressed to <span class="k">the DNS server's address on port 53</span>, not to the web server and not to port 80.</li>
+<li>To display network connections on a host: <span class="k">netstat</span>. nslookup asks DNS, ipconfig shows configuration, tracert traces a path.</li>
+</ul>
+
+<h2>Transport and application services</h2>
+<ul>
+<li>Two TCP header fields used to confirm receipt: <span class="k">sequence number and acknowledgment number</span>. Checksum detects corruption, it does not confirm delivery.</li>
+<li>Port numbers, and why they exist: <span class="k">the source port tracks separate conversations</span> that use the same service on the same host.</li>
+<li>Analog voice converted for a network is carried as <span class="k">IP packets</span>.</li>
+<li>The matching question paired six descriptions to their service: secure remote access to a device is <span class="k">SSH</span>, workers messaging each other is <span class="k">email</span>, typing a URL and getting a page is the <span class="k">web service</span>, uploading files to a site is <span class="k">file transfer</span>, getting an address automatically is <span class="k">DHCP</span>, and resolving a typed name is <span class="k">DNS</span>.</li>
+</ul>
+
+<h2>The four that were skipped</h2>
+<p>All four were Packet Tracer activities: read a PC's default gateway from a simulated topology, read a server's address, read a code off a simulated web page, and read the addressing information out of a captured packet. They need the Packet Tracer desktop application, which this machine does not have, so they were left blank rather than guessed. Every other question was answered on the evidence above, and the paper still passed at 86%.</p>
+
+<h2>What to take from it</h2>
+<p>The exam is not trying to trick you. Almost every question is one of: what does this device do, which address goes in which field, what order do these messages go in, or which tool shows you what. If you can say what a switch learns from, why a DHCP client broadcasts, and why the MAC addresses change at every hop while the IP addresses do not, you have most of the paper.</p>
+
+<p class="foot"><a href="index.html">All modules</a> · <a href="https://www.credly.com/badges/859b907b-cc7c-4fbc-97cd-42a883e79ff3">The badge</a></p>
+</body></html>
