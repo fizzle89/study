@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking Basics module 14 - Routing Between Networks</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 14: Routing Between Networks</h1>
+<p class="lead">A switch connects devices on one network. A router connects the networks themselves. This module is about how a router decides where a packet goes, and what a host has to know before it can ask.</p>
+
+<h2>What the module teaches</h2>
+<p>Why networks get divided at all, what a router actually does with a packet, how a routing table is read, what a default route is for, and what counts as a LAN.</p>
+
+<h2>14.1 Why routing exists</h2>
+<p>Devices beyond the local network segment are on <span class="k">remote networks</span>: other homes, businesses, the internet. A router is the device that connects multiple Layer 3 IP networks, and at the distribution layer it directs traffic between them.</p>
+<p>A packet carries the source and destination IP addresses plus the data. The router reads the <span class="k">network portion</span> of the destination IP address and uses that, not the host portion, to decide where to send it.</p>
+<p>The rule worth memorising: whenever the network portion of the source and destination addresses do not match, a router must be used to forward the message. Same network portion, the frame goes directly; different network portion, it goes to the router.</p>
+
+<h2>14.2 The routing table</h2>
+<p>Routers keep <span class="k">routing tables</span> to know where to send things. A routing table is not concerned with individual host addresses: its entries describe networks, and each entry tells the router the connection type and the interface to use.</p>
+<ul>
+<li><span class="k">C</span> means directly connected: the network is on an interface of this router.</li>
+<li>Each entry names the interface the router uses to forward packets to that network.</li>
+<li>If the router cannot determine where to forward a message, it <span class="k">drops</span> it. A static <span class="k">default route</span> is configured so packets for unknown destinations still have somewhere to go instead of being dropped.</li>
+</ul>
+
+<h2>How a host sends to a remote network</h2>
+<p>On the same network, the host puts the destination host's MAC address in the frame. For a remote destination the host still puts the destination IP in the packet, but the frame's destination MAC becomes the address of the <span class="k">default gateway</span>: the router interface on the host's own network.</p>
+<p>The host knows that gateway address because it is configured in its TCP/IP settings, statically or by DHCP. It uses ARP to turn that known IPv4 address into the router's MAC address.</p>
+<p>This is why the default gateway has to be right on every host. No default gateway, or the wrong one, and the host can still talk to its own network but nothing beyond it.</p>
+
+<h2>14.3 What a LAN is</h2>
+<p>A <span class="k">LAN</span> is a local network, or a group of interconnected local networks, under the same administrative control. LANs typically use Ethernet or wireless technology, and they are usually owned and managed by one person or department.</p>
+<p>An <span class="k">intranet</span> is a private LAN belonging to an organisation, reachable only by its members, employees or other authorised users.</p>
+<p>Inside a LAN you can put every host on one local network, or split them across several networks joined by a distribution-layer device such as a router. Which one you choose depends on size, traffic and how much control you want between groups.</p>
+
+<h2>Exam traps worth knowing</h2>
+<ul>
+<li>The router decides using the destination IP address's <span class="k">network portion</span>, not the host portion and not the MAC.</li>
+<li>A default route is used when the packet's destination network is <span class="k">not in the routing table</span>. Not the source network.</li>
+<li>A host sends to its default gateway when the destination IP is on a <span class="k">different network</span>.</li>
+<li>C in a routing table means directly connected.</li>
+<li>A router with no matching route and no default route drops the packet.</li>
+<li>Different network portions mean a router is required. Same network portion means the frame goes straight to the host.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>Every time a service is reachable from inside the office and not from outside, the question is a routing question: which network does the packet have to cross, and does the device on that boundary know the way back? Reading a routing table for the C entries and the default route tells you in ten seconds whether a box can reach a network or is throwing packets at a default gateway that has no idea.</p>
+
+<h2>The spoken answer</h2>
+<p>A router connects multiple Layer 3 networks and forwards packets between them, deciding from the network portion of the destination IP address rather than the host portion, because a routing table lists networks, not individual hosts. When a host sends to a remote network it still addresses the packet to the destination IP, but it puts the default gateway's MAC address in the frame, which is why every host needs the correct default gateway configured. If a router has no route for a destination network it drops the packet, unless a default route is configured, and that default route is what a packet with an unknown destination network falls back to.</p>
+<p><span class="k">Do not say</span> that a router chooses a path using the destination MAC address, or that the default route covers unknown source addresses. Routing looks at the destination IP network, and the default route is for destination networks the table does not know.</p>
+
+<p class="foot"><a href="index.html">All modules</a></p>
+</body></html>
