@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking Basics module 17 - Network Testing Utilities</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 17: Network Testing Utilities</h1>
+<p class="lead">When something on a network stops working, guessing is expensive and these five commands are cheap. This module is about the order to run them in, and what each answer actually rules out.</p>
+
+<h2>What the module teaches</h2>
+<p>The command-line utilities that ship with the operating system: <span class="k">ipconfig</span>, <span class="k">ping</span>, <span class="k">tracert</span>, <span class="k">nslookup</span> and <span class="k">netstat</span>. Each one answers a different question, and the skill is knowing which question you are actually asking.</p>
+
+<h2>17.1.1 The five utilities</h2>
+<ul>
+<li><span class="k">ipconfig</span>: shows the host's IP configuration.</li>
+<li><span class="k">ping</span>: tests whether another host answers.</li>
+<li><span class="k">netstat</span>: shows current network connections and listening ports.</li>
+<li><span class="k">tracert</span>: shows the path taken to a destination, hop by hop.</li>
+<li><span class="k">nslookup</span>: asks a name server directly about a domain.</li>
+</ul>
+<p>The syntax differs between operating systems. On Windows it is tracert and ipconfig; on Linux and macOS the same jobs are traceroute and ifconfig or ip.</p>
+
+<h2>17.1.2 ipconfig</h2>
+<p>Plain <span class="k">ipconfig</span> prints the basic configuration: IP address, subnet mask and default gateway for each adapter.</p>
+<ul>
+<li><span class="k">ipconfig /all</span> adds the MAC address, the DNS servers, whether DHCP is enabled, the DHCP server address and the lease times.</li>
+<li><span class="k">ipconfig /release</span> gives up the current DHCP lease.</li>
+<li><span class="k">ipconfig /renew</span> asks the DHCP server for fresh configuration.</li>
+</ul>
+<p>This is the first command in most troubleshooting, because a host with no address or the wrong gateway cannot communicate at all, and a host with no DNS server can reach IP addresses but no names. If /renew cannot get an address, the problem is physical or the DHCP server, not the host's settings.</p>
+
+<h2>17.1.3 to 17.1.5 ping</h2>
+<p><span class="k">ping</span> sends an <span class="k">echo request</span> and waits for an <span class="k">echo reply</span>. A reply proves connectivity to that specific address; "request timed out" or "general failure" means it did not answer.</p>
+<p>Ping a name and two things happen: first a DNS query to turn the name into an address, then the echo request to that address. That gives you the most useful diagnostic in the module:</p>
+<ul>
+<li>Ping the IP works, ping the name fails: the problem is <span class="k">DNS</span>.</li>
+<li>Both work but the application still fails: the problem is on the <span class="k">destination application</span> (the service may not be running).</li>
+<li>Neither works: the problem is <span class="k">connectivity along the path</span>. Ping the <span class="k">default gateway</span> next. Gateway answers, the problem is not local. Gateway does not answer, the problem is on the local network.</li>
+<li>A failed ping is not proof of no connectivity: a firewall on either end, or a router in the path, may be dropping the pings.</li>
+</ul>
+<p>By default ping sends four echoes. Useful switches: <span class="k">-t</span> keeps pinging until stopped, <span class="k">-n</span> sets the count, <span class="k">-l</span> sets the payload size, <span class="k">-w</span> sets the timeout, <span class="k">-a</span> resolves addresses to names, and <span class="k">-4</span> or <span class="k">-6</span> force the IP version.</p>
+
+<h2>17.1.7 tracert</h2>
+<p><span class="k">tracert</span> shows every router between you and the destination, in order, with the time taken at each hop. It works by sending packets with a growing time-to-live, so each router along the way reports itself back. Where the replies stop is where the path breaks: a run that dies after the gateway points outside the local network, and a run that dies three hops out points at the ISP or beyond.</p>
+
+<h2>17.1.8 nslookup</h2>
+<p><span class="k">nslookup</span> asks a DNS server directly, which separates "the name is wrong" from "the network is down". If nslookup returns an address but ping to the name fails, the problem is not DNS. If nslookup fails while ping to an IP address works, DNS is the problem.</p>
+
+<h2>17.1.9 netstat</h2>
+<p><span class="k">netstat</span> lists active connections: protocol, local address and port, foreign address and port, and state. <span class="k">ESTABLISHED</span> is a live conversation. Unexplained established connections are worth investigating, because they can mean something is connected to the host that should not be.</p>
+
+<h2>Exam traps worth knowing</h2>
+<ul>
+<li>ipconfig shows configuration; it does not test connectivity. ping tests connectivity; it does not show configuration.</li>
+<li>Ping a name fails but ping the IP works: DNS. That is the single most examined line in this module.</li>
+<li>Ping the gateway succeeds, so the local network is fine and the problem is upstream.</li>
+<li>A failed ping can be a firewall, not a dead host.</li>
+<li>/release then /renew is the fix for a bad DHCP lease, not a fix for a broken cable.</li>
+<li>tracert shows the path; it does not measure whether the destination application is running.</li>
+<li>netstat shows connections and ports, and is how you spot something listening that should not be.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>This is the order you run when a deployment "is not reachable", and it saves hours: does the box have an address and a gateway, does the gateway answer, does the name resolve, does the port answer, and what is actually listening. Almost every "the server is down" turns out to be one of those five answers, and knowing which command produces which answer is the difference between guessing and fixing.</p>
+
+<h2>The spoken answer</h2>
+<p>Troubleshooting starts with ipconfig, because a host without a correct IP address, gateway or DNS server cannot work, and ipconfig /all shows all of that including the MAC address, DNS servers and DHCP lease. Then ping tests reachability: if a ping to a name fails but a ping to the same IP address succeeds, the problem is DNS, and if both fail you ping the default gateway, where a reply means the local network is fine and the fault is upstream. tracert shows where along the path it breaks, nslookup queries DNS directly, and netstat lists the active connections and listening ports on the host.</p>
+<p>Do not say that a failed ping proves the host is down, or that ipconfig tests connectivity. A firewall can block pings, and ipconfig only reports configuration.</p>
+
+<p class="crumb"><a href="index.html">All modules</a></p>
+</body></html>
