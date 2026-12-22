@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking Basics module 15 - TCP and UDP</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 15: TCP and UDP</h1>
+<p class="lead">IP gets a packet to the right computer. It does not get it to the right program. That is the transport layer's job, and it does it with two very different protocols: TCP, which keeps track, and UDP, which does not.</p>
+
+<h2>What the module teaches</h2>
+<p>What the transport layer adds to IP, how TCP makes delivery reliable and what that costs, how UDP avoids that cost and what it gives up, how port numbers let one machine run many conversations at once, and how to read <span class="k">netstat</span> to see who is actually connected.</p>
+
+<h2>15.1 Reliable transmission, TCP and UDP</h2>
+<p>When a host sends data, the transport layer breaks it into <span class="k">segments</span> and numbers them. Reliability is a choice, and the two protocols make opposite ones.</p>
+<p><span class="k">TCP</span> is connection-oriented and reliable. It sets up a connection before data flows (the three-way handshake: the client sends SYN, the server answers SYN-ACK, the client replies ACK), it numbers every segment with a sequence number, it expects an acknowledgment for what it sent, and it resends anything that goes unacknowledged. It also uses windowing so a fast sender does not drown a slow receiver. If the sender slows down or segments arrive out of order, TCP puts them back in order before handing the data up.</p>
+<p><span class="k">UDP</span> is connectionless and best effort. It has no handshake, no sequence numbers, no acknowledgments and no retransmission. A segment is sent and forgotten. That is not a defect: it is why UDP is cheap and fast, and why it suits streaming audio and video and voice over IP, where a late packet is worthless and re-sending it would only make the delay worse. A dropped word on a video call is UDP doing its job, not the network failing.</p>
+<p>The trade in one line: TCP spends overhead to guarantee that everything arrives in order; UDP spends nothing and guarantees nothing.</p>
+
+<h2>15.2 Port numbers</h2>
+<p>An IP address identifies a host. A <span class="k">port number</span> identifies the service or conversation inside that host, so a web request, an email send and a DNS lookup can all arrive at one machine and go to different programs. Every segment carries both a <span class="k">source port</span> and a <span class="k">destination port</span>.</p>
+<p>Clients are preconfigured with the destination port of the service they want: a browser sends to port 80 for HTTP. Servers listen on the well-known port and learn which client to answer from the source port.</p>
+<p>Ports run from 1 to 65,535 and are managed by <span class="k">ICANN</span>, split into three groups:</p>
+<ul>
+<li><span class="k">Well-known ports, 1 to 1023</span>: destination ports for common services.</li>
+<li><span class="k">Registered ports, 1024 to 49151</span>: usable as source or destination, and organisations can register specific applications here.</li>
+<li><span class="k">Private ports, 49152 to 65535</span>: usually used as source ports, and any application may use them.</li>
+</ul>
+
+<h3>The well-known ports worth knowing cold</h3>
+<ul>
+<li><span class="k">20 / 21</span> TCP: FTP data / FTP control</li>
+<li><span class="k">22</span> TCP: SSH</li>
+<li><span class="k">23</span> TCP: Telnet</li>
+<li><span class="k">25</span> TCP: SMTP (sending mail)</li>
+<li><span class="k">53</span> UDP and TCP: DNS</li>
+<li><span class="k">67 / 68</span> UDP: DHCP server / DHCP client</li>
+<li><span class="k">69</span> UDP: TFTP</li>
+<li><span class="k">80</span> TCP: HTTP</li>
+<li><span class="k">110</span> TCP: POP3</li>
+<li><span class="k">143</span> TCP: IMAP</li>
+<li><span class="k">161</span> UDP: SNMP</li>
+<li><span class="k">443</span> TCP: HTTPS</li>
+</ul>
+<p>DNS is the one to remember as a pair: client queries to a DNS server go over UDP, but traffic between DNS servers uses TCP.</p>
+
+<h2>15.2.3 Socket pairs</h2>
+<p>A <span class="k">socket</span> is an IP address plus a port. A client socket looks like <span class="k">192.168.1.5:1099</span>; the web server's socket looks like <span class="k">192.168.1.7:80</span>. The two together are a <span class="k">socket pair</span>, and that pair is what identifies one conversation.</p>
+<p>This is how one PC can have an FTP transfer and a web page loading at the same time: same source and destination IP addresses, different source ports (say 1305 and 1099), so the returning traffic can be sorted into the right conversation. The source port works as the <span class="k">return address</span> for the application that asked.</p>
+
+<h2>15.2.4 netstat</h2>
+<p><span class="k">netstat</span> lists active connections: protocol, local address and port, foreign address and port, and the connection state. An <span class="k">ESTABLISHED</span> line is a live conversation; unexplained established connections are worth investigating, because they can mean something or someone is connected to the host that should not be.</p>
+<p>The port after the colon is the one doing the work: <span class="k">:3126</span> is the local source port, <span class="k">:http</span> is port 80 on the far end. netstat also resolves well-known ports to names, which is why you see <span class="k">http</span> and <span class="k">netbios-ssn</span> rather than numbers.</p>
+
+<h2>Exam traps worth knowing</h2>
+<ul>
+<li>Reliability belongs to the <span class="k">transport layer</span>. Not the internetwork layer, not the application layer.</li>
+<li>TCP <span class="k">does</span> keep track of the segments it sends. UDP does not.</li>
+<li>UDP <span class="k">does not</span> use acknowledgments. That is the whole point of it.</li>
+<li>Well-known is 1 to 1023, registered is 1024 to 49151, private is 49152 to 65535. Do not swap the last two.</li>
+<li>DNS: UDP for client queries, TCP between servers.</li>
+<li>A socket is one address plus one port. A socket pair is two sockets. The pair, not the single socket, identifies the conversation.</li>
+<li>Source ports are usually the high, dynamically chosen ones; destination ports are usually the well-known service.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>Almost every "the service is running but I cannot reach it" problem is a port problem: the app is listening on 8080 while the firewall, the security group or the load balancer is still pointing at 80. Knowing the well-known ports means you read a firewall rule, a netstat line or a cloud security group and know instantly what it is admitting. And knowing TCP from UDP tells you what to expect when something is flaky: TCP will stall and retry, UDP will just drop the packet and carry on, which is exactly why video calls degrade instead of freezing.</p>
+
+<h2>The spoken answer</h2>
+<p>The transport layer is what makes delivery reliable, and it does that with two protocols that make opposite trades. TCP is connection-oriented: it sets up a connection, numbers every segment, expects acknowledgments and resends anything missing, which is why web pages and email arrive complete and in order. UDP is best effort: no handshake, no acknowledgments, no retransmission, which is why it is used for voice, video and DNS queries, where speed matters more than a single lost packet. Port numbers sit on top of that and let one host run many conversations at once, with well-known ports 1 to 1023 for common services, registered ports 1024 to 49151, and private ports 49152 to 65535, and a socket pair of source IP and port plus destination IP and port identifying each conversation.</p>
+<p>Do not say that UDP is unreliable because it is broken, or that TCP is always the better choice. UDP is deliberately unreliable because retransmitting a late voice packet makes a call worse, not better. And do not confuse a socket with a socket pair: one is an address and a port, the pair is what names the conversation.</p>
+
+<p class="crumb"><a href="index.html">All modules</a></p>
+</body></html>
