@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python Essentials 2 module 1 - Modules, packages and PIP</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 1: Modules, Packages and PIP</h1>
+<p class="lead">The module that stops everything living in one file: what a module is, how import puts names into a namespace, how packages group modules, and how pip installs code someone else wrote.</p>
+
+<h2>What the module teaches</h2>
+<p>Four sections. Why code gets split into files at all, the four ways to import from a module and what each one does to your names, the three modules the course actually uses (math, random, platform), how folders of modules become packages, and how pip fetches and installs a package from the internet. Every quiz question in this module is about one thing: after this exact import line, which form of the name works and which raises an error.</p>
+
+<h2>1.1 What a module is, and how import works</h2>
+<p>A <span class="k">module</span> is a file containing Python definitions and statements, saved with a .py extension, that you can import and use. The reason to split code up is <span class="k">decomposition</span>: one huge file cannot be maintained or worked on by several people, so a project is divided into parts that each do one job and then joined back into one working whole. Python's own standard library is the biggest example: a few hundred modules shipped with the interpreter, and the built-in functions, available without installing anything.</p>
+<p>Every module has a <span class="k">name</span>, and inside it are <span class="k">entities</span>: functions, variables, constants, classes and objects. A module is identified by that name, and the name is what the import statement uses.</p>
+
+<h3>The four import forms</h3>
+<ul>
+<li><span class="k">import math</span> imports the whole module. Every entity must then be reached through the module name: <span class="k">math.pi</span>, <span class="k">math.sin(math.pi / 2)</span>. The dot is not optional and does not depend on whether you happen to have your own <span class="k">pi</span>; leaving it off is an error even when there is no clash.</li>
+<li><span class="k">import math, sys</span> imports several at once. It works, but the course prefers one import per line because it reads better and diffs better.</li>
+<li><span class="k">from math import pi, sin</span> imports only the named entities, and they land in your own namespace with no prefix: <span class="k">sin(pi / 2)</span>. Nothing else comes with them, so <span class="k">print(math.e)</span> after <span class="k">from math import pi</span> is an error, because the name <span class="k">math</span> itself was never bound.</li>
+<li><span class="k">from math import *</span> imports every entity the module offers, unqualified. The course says plainly not to use it: the chance of one of those names silently overwriting something of yours is the highest of all four forms.</li>
+</ul>
+
+<h3>Namespaces, and why the dot matters</h3>
+<p>A <span class="k">namespace</span> is a space where names exist and cannot collide: inside one namespace no two objects share a name. When you run <span class="k">import math</span>, Python reads the module and every name in it becomes known, but those names stay in the module's namespace and do not enter yours. That is why your own <span class="k">pi = 3.14</span> and your own <span class="k">def sin(x)</span> survive the import untouched, and why <span class="k">print(sin(pi / 2))</span> and <span class="k">print(math.sin(math.pi / 2))</span> in the same file print different things: 0.99999999 from yours, 1.0 from the module's.</p>
+<p>With <span class="k">from math import pi, sin</span> the situation reverses. Those two names are now yours, unqualified, and redefining <span class="k">pi</span> or <span class="k">sin</span> later in the file replaces the imported ones for the rest of the file. The import did not copy them somewhere safe; it bound the names in your namespace.</p>
+
+<h3>Aliasing</h3>
+<p><span class="k">import math as m</span> renames the module for the whole file, so <span class="k">m.sin(m.pi / 2)</span> works and <span class="k">math.sin(...)</span> no longer does. The same idea applies to a single entity: <span class="k">from math import pi as PI, sin as sine</span> gives you <span class="k">sine(PI / 2)</span>, and the original names are gone. The alias is the answer whenever you have your own function of the same name and still need the module's.</p>
+
+<h3>The questions this section asks</h3>
+<ul>
+<li>Code starts with <span class="k">import mint</span> and the module holds <span class="k">make_money()</span>. The call is <span class="k">mint.make_money()</span>, with the prefix.</li>
+<li>Code starts with <span class="k">from mint import make_money</span>. The call is <span class="k">make_money()</span>, with no prefix.</li>
+<li>You already wrote your own <span class="k">make_money</span> and must not rename it. The fix is an alias: <span class="k">from mint import make_money as make_more_money</span>.</li>
+<li>Code starts with <span class="k">from mint import *</span>. The call is <span class="k">make_money()</span>, unqualified.</li>
+</ul>
+
+<h2>1.2 The three standard modules the course uses</h2>
+<p><span class="k">dir(module)</span> lists every name a module offers, alphabetically. It only works if the module was imported whole with <span class="k">import module</span>; <span class="k">from module import thing</span> is not enough. If you aliased it, pass the alias. The names starting with <span class="k">__</span> at the top of the list are the module's own housekeeping names, and the course explains them in section 3.</p>
+<p><span class="k">math</span> holds more than fifty functions and constants. The ones the course names:</p>
+<ul>
+<li>Trigonometry: <span class="k">sin</span>, <span class="k">cos</span>, <span class="k">tan</span> take an angle in radians, and <span class="k">asin</span>, <span class="k">acos</span>, <span class="k">atan</span> give an angle back in radians.</li>
+<li>Angles: <span class="k">pi</span> is the constant, <span class="k">radians(x)</span> converts degrees to radians, <span class="k">degrees(x)</span> converts back.</li>
+<li>Exponentials: <span class="k">e</span> is Euler's number, <span class="k">exp(x)</span> is e to the x, <span class="k">log(x)</span> is the natural log, <span class="k">log(x, b)</span> a log to base b, and <span class="k">log10</span> and <span class="k">log2</span> are more precise than <span class="k">log(x, 10)</span> and <span class="k">log(x, 2)</span>. <span class="k">pow(x, y)</span> looks like part of this group but is a built-in, so it needs no import.</li>
+<li>Rounding: <span class="k">ceil</span> is the smallest integer greater than or equal to x, <span class="k">floor</span> the largest less than or equal to x, and <span class="k">trunc</span> just drops the fraction. They are not the same: on -1.4, floor gives -2, ceil gives -1, and trunc gives -1, while on 1.4 floor gives 1, ceil gives 2 and trunc gives 1. <span class="k">factorial(x)</span> needs a non-negative integer, and <span class="k">hypot(x, y)</span> is the hypotenuse, more precise than writing the square root yourself.</li>
+</ul>
+<p><span class="k">random</span> gives pseudo-random numbers, and the word pseudo is the point: the numbers come from a deterministic algorithm, so they look unpredictable but are not. Setting the seed with the same value each run reproduces exactly the same sequence. Only a physical process outside the computer, such as cosmic radiation, is genuinely random.</p>
+<p><span class="k">platform</span> has about seventy functions that describe the machine and the interpreter the code is running on. <span class="k">processor()</span> gives the CPU name, and <span class="k">python_version_tuple()</span> gives a three-part version, so <span class="k">len(platform.python_version_tuple())</span> is 3.</p>
+
+<h2>1.3 Modules and packages of your own</h2>
+<p>A module groups related functions. A <span class="k">package</span> groups related modules under one name, the way a folder groups files. The course's build is two files in one folder: <span class="k">module.py</span> holding the code and <span class="k">main.py</span> doing <span class="k">import module</span>. Running main.py with an empty module.py prints nothing, which is the proof the import worked.</p>
+<ul>
+<li>On the first import Python compiles the source into a semi-compiled form and writes it into a <span class="k">__pycache__</span> folder next to the module, as .pyc files.</li>
+<li>A leading <span class="k">_</span> or <span class="k">__</span> on a name marks it private to the module. It is a recommendation to other programmers, not something Python enforces.</li>
+<li><span class="k">#!</span> at the top of a file, the shebang, tells a Unix-like system how to launch the file. It does nothing on Windows.</li>
+<li>Python only searches its own list of places for modules. To use a package stored somewhere else, add that folder to the list: <span class="k">import sys</span> then <span class="k">sys.path.append("D:\\Python\\Project\\Modules")</span>.</li>
+<li>For a package, <span class="k">__init__.py</span> runs implicitly on import. It can be empty but it must exist.</li>
+<li>To stop a module's code running when someone imports it as a library, guard it: <span class="k">if __name__ == "__main__":</span> and the script-only part inside that block.</li>
+<li>A module inside nested folders is imported by its whole path: <span class="k">import abc.def.mymodule</span>.</li>
+</ul>
+
+<h2>1.4 pip and the Python Package Index</h2>
+<p>PyPI, at pypi.org, is the public repository of Python packages, nicknamed The Cheese Shop after the Monty Python sketch. <span class="k">pip</span> is the console tool that installs from it, and it is not always part of the Python installation, so it may need installing first.</p>
+<ul>
+<li><span class="k">pip --version</span> tells you which Python it belongs to. On a machine with Python 2 and Python 3 side by side, plain <span class="k">pip</span> may be the Python 2 one, which is why <span class="k">pip3 --version</span> is worth checking.</li>
+<li><span class="k">pip help</span> describes the tool, <span class="k">pip list</span> shows what is installed, <span class="k">pip show name</span> shows one package and its dependencies, <span class="k">pip search text</span> searches PyPI names.</li>
+<li><span class="k">pip install name</span> installs system-wide, <span class="k">pip install --user name</span> installs for your account only, <span class="k">pip install -U name</span> upgrades, <span class="k">pip uninstall name</span> removes.</li>
+<li>Without administrator rights, a system-wide install is not yours to force. The course's answer is to ask the sysadmin.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>This is the module that explains the shape of every Python project you have already shipped. A worker file that exports a few functions is a module; a folder of them with an <span class="k">__init__.py</span> is a package; <span class="k">pip install</span> is how the libraries your code imports get onto the machine in the first place. The <span class="k">if __name__ == "__main__"</span> guard is the same idea as a worker that behaves one way when you run it directly and another when it is called from elsewhere.</p>
+
+<h2>If someone asks you about this module</h2>
+<p>Three sentences: a module is just a Python file you import, and a package is a folder of them. How you import decides how you name things afterwards, so <span class="k">import math</span> means <span class="k">math.pi</span> while <span class="k">from math import pi</span> means plain <span class="k">pi</span>, and <span class="k">as</span> renames either one. Packages come from PyPI with pip, and a module you import never runs its script code if it is guarded with <span class="k">__name__ == "__main__"</span>.</p>
+<p>One thing not to say: do not call the random module's numbers random. They are pseudo-random, and the same seed gives the same sequence.</p>
+</body></html>
