@@ -50,6 +50,7 @@
 <li>Assignment replaces: <span class="k">my_list[1] = "?"</span>. <span class="k">insert(0, "first")</span> puts an item at a position and shifts the rest; <span class="k">append("last")</span> adds to the end.</li>
 <li><span class="k">del my_list[2]</span> removes one item; <span class="k">del my_list</span> deletes the name entirely.</li>
 <li><span class="k">len(my_list)</span> gives the number of items.</li>
+<li><span class="k">insert(-1, x)</span> is the trap worth memorising: a negative index in <span class="k">insert</span> means "before the last item", not "at the end". So <span class="k">[1, 2].insert(-1, 9)</span> gives <span class="k">[1, 9, 2]</span>. The end of the list is <span class="k">append</span> or <span class="k">insert(len(my_list), x)</span>. A loop that inserts while it reads is the exam's favourite way to test this: <span class="k">my_list = [1, 2]</span>, then <span class="k">for v in range(2): my_list.insert(-1, my_list[v])</span> ends as <span class="k">[1, 1, 1, 2]</span>, because the list grows as the loop reads it: v = 0 inserts my_list[0] = 1 giving [1, 1, 2], then v = 1 reads the new my_list[1] = 1 and inserts it again giving [1, 1, 1, 2].</li>
 <li>Lists can be nested: <span class="k">[1, "a", ["list", 64, [0, 1], False]]</span>.</li>
 <li>A <span class="k">for</span> loop walks a list directly: <span class="k">for color in my_list:</span>.</li>
 </ul>
