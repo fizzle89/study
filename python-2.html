@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python Essentials 1 module 2 - Data Types, Variables, Operators and Basic I/O</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 2: Data Types, Variables, Operators and Basic I/O</h1>
+<p class="lead">This is the module where Python actually starts. Four sections: the print function, the kinds of data you can write down, the operators that work on them, and the variables that hold the results.</p>
+
+<h2>What the module teaches</h2>
+<p>The most essential syntax and semantics of the language, built around one function. You learn what a function, an argument and an invocation are, what the different literals look like and why their form decides their type, the arithmetic operators and the order they run in, and how to name and assign variables. Everything after this module assumes you have these.</p>
+
+<h2>2.1 The "Hello, World!" program</h2>
+<p><span class="k">print("Hello, World!")</span> is a <span class="k">function invocation</span>. Its parts: the function name, a pair of parentheses, and inside them the <span class="k">argument</span>. The quotes are not decoration, they are what makes the text a <span class="k">string</span>: everything inside them is data, not code.</p>
+<p>What happens when Python meets an invocation, in order: it checks the name is legal (if the search fails, the code aborts), it checks the number of arguments fits the function, it jumps into the function with your arguments, the function runs and produces its effect or result, and Python returns to the line after the invocation.</p>
+<p>Functions come from three places: built into Python (print is one of these; Python 3.8 has 69 built-ins), from modules you connect explicitly, or from code you write yourself.</p>
+<p>What print does: takes its arguments, converts them to human-readable form if needed, and sends them to the output device. It accepts any number of arguments, including none, and it returns <span class="k">None</span>, because the effect is the point.</p>
+<p>Rules that trip people up: an <span class="k">empty invocation</span> <span class="k">print()</span> still outputs a newline. Python allows only <span class="k">one instruction per line</span>, and a line may be empty, but two instructions on one line is an error (the exception is one instruction spread over several lines).</p>
+
+<h2>Escape characters and multiple arguments</h2>
+<p>The backslash is the <span class="k">escape character</span>: it announces that the next character means something different. <span class="k">\n</span> is a <span class="k">newline</span>, and although you type two characters Python sees one. To put a literal backslash in a string you have to double it: <span class="k">print("\\")</span>, because <span class="k">print("\")</span> is an error.</p>
+<p>Arguments separated by commas all print on one line, and print puts a <span class="k">space</span> between them on its own initiative. That space is the default of the <span class="k">sep</span> keyword argument, and it is the same mechanism as the newline at the end, which is the default of <span class="k">end</span>.</p>
+<p>Arguments given by position are <span class="k">positional arguments</span>: their meaning comes from where they sit. Arguments given with a name are <span class="k">keyword arguments</span>: <span class="k">end="..."</span> and <span class="k">sep="..."</span> are the two print has. The rule that gets marked wrong is the order: <span class="k">keyword arguments must come after all positional arguments</span>. <span class="k">print(sep="&amp;", "fish", "chips")</span> is a SyntaxError, "positional argument follows keyword argument".</p>
+
+<h2>2.2 Literals</h2>
+<p>A <span class="k">literal</span> is data whose value is determined by the literal itself. <span class="k">123</span> is a literal; <span class="k">c</span> is not, because without more knowledge it could be the speed of light or anything else. The form of the literal decides the type Python stores: <span class="k">"2"</span> is a string, <span class="k">2</span> is an integer, and print shows them the same way even though they are stored completely differently.</p>
+<ul>
+<li><span class="k">Integers</span>: digits only, no commas, no dots, no spaces. Underscores are allowed for readability (<span class="k">11_111_111</span>), from Python 3.6. Negative numbers use a minus; a leading plus is allowed but unnecessary.</li>
+<li><span class="k">Octal</span> numbers start <span class="k">0o</span> and use digits 0 to 7: 0o123 is 83. <span class="k">Hexadecimal</span> numbers start <span class="k">0x</span>: 0x123 is 291.</li>
+<li><span class="k">Floats</span> are the ones with a fractional part, and the decimal <span class="k">point</span> is what makes one: 4 is an int, 4.0 is a float. You can drop the zero: .4 and 4. are valid.</li>
+<li><span class="k">Scientific notation</span>: the letter e or E means times ten to the power of. 3E8 is 300000000, and 6.62607E-34 is Planck's constant. The exponent must be an integer; the base may be an int or a float. Python will print a number in the shortest form it can, so 0.0000000000000000000001 comes back as 1e-22.</li>
+<li><span class="k">Strings</span>: delimited by double quotes or apostrophes, and you must be consistent. To put a quote inside a string, either escape it (<span class="k">"I like \"Monty Python\""</span>) or delimit with the other character (<span class="k">'I like "Monty Python"'</span>). An empty string <span class="k">''</span> is still a string.</li>
+<li><span class="k">Booleans</span>: <span class="k">True</span> and <span class="k">False</span>, capitalised exactly, named after George Boole and his <em>Laws of Thought</em>. In numeric contexts True is 1 and False is 0.</li>
+<li><span class="k">None</span>: the one special literal, a NoneType object, used to mean the absence of a value.</li>
+</ul>
+
+<h2>2.3 Operators</h2>
+<p>An <span class="k">operator</span> is a symbol that operates on values, and an <span class="k">expression</span> is values and operators combined into something that evaluates to a value. The arithmetic set:</p>
+<ul>
+<li><span class="k">+</span> addition, <span class="k">-</span> subtraction, <span class="k">*</span> multiplication, <span class="k">**</span> exponentiation.</li>
+<li><span class="k">/</span> division: <span class="k">always returns a float</span>, even 2 / 1.</li>
+<li><span class="k">//</span> integer (floor) division: drops the fractional part and rounds <span class="k">toward the lesser integer</span>, so -6 // 4 is -2, not -1.</li>
+<li><span class="k">%</span> remainder (modulo): what is left after the integer division. 14 % 4 is 2, because 14 // 4 is 3 and 3 * 4 is 12.</li>
+</ul>
+<p>The type rule: if both arguments are integers the result is an integer, and if at least one is a float the result is a float. Division is the exception that always gives a float. Division by zero is fatal in all three forms: no division, no integer division, no remainder by zero.</p>
+<p>A <span class="k">unary</span> operator takes one operand (the minus that flips a sign, or a pointless unary plus); a <span class="k">binary</span> operator takes two. The minus sign is both.</p>
+<p>Priority, highest first: <span class="k">**</span>, then unary operators (a unary minus to the right of ** binds more strongly, so 4 ** -1 is 0.25), then <span class="k">* / // %</span>, then <span class="k">+ -</span>. Parentheses always win. Binding: most operators bind <span class="k">left to right</span>, but exponentiation binds <span class="k">right to left</span>, which is why 2 ** 2 ** 3 is 256 and not 64.</p>
+
+<h2>2.4 Variables</h2>
+<p>A <span class="k">variable</span> is a named box in memory holding a value. Naming rules: letters, digits and underscore only; it must begin with a letter or an underscore; it is <span class="k">case-sensitive</span> (Alice and alice are different); and it must not be a <span class="k">keyword</span>. Python's keywords are reserved words with a fixed meaning: False, None, True, and, as, assert, break, class, continue, def, del, elif, else, except, finally, for, from, global, if, import, in, is, lambda, nonlocal, not, or, pass, raise, return, try, while, with, yield. Because Python is case-sensitive you can change the case to escape the reservation (Import is a legal name). PEP 8's convention is lowercase with underscores.</p>
+<p>A variable is created by <span class="k">assigning</span> a value to it: name, <span class="k">=</span>, value. There is no declaration, which is what "Python is dynamically typed" means, and the type can change as often as you reassign. Using a name that was never assigned is an error.</p>
+<p>The <span class="k">=</span> is not "equals", it is "assign": the right side is evaluated, then stored in the left. So <span class="k">x = x + 1</span> is not a contradiction, it is "take the current x, add one, store it back".</p>
+<p><span class="k">Compound operators</span> shorten that pattern whenever the same variable is on both sides: <span class="k">+=</span>, <span class="k">-=</span>, <span class="k">*=</span>, <span class="k">/=</span>, <span class="k">//=</span>, <span class="k">%=</span>, <span class="k">**=</span>. So <span class="k">x *= 2</span> means <span class="k">x = x * 2</span>.</p>
+<p>Strings and variables combine with <span class="k">+</span> when both are strings, which is why <span class="k">"Python version: " + var</span> works. The module also uses <span class="k">round(value, digits)</span> in its lab, which rounds to a number of decimal places and returns a float.</p>
+
+<h2>Exam traps worth knowing</h2>
+<ul>
+<li><span class="k">/</span> always returns a float; <span class="k">//</span> rounds down, not toward zero, so negative results catch people.</li>
+<li>Keyword arguments must follow positional ones: <span class="k">print(sep="&amp;", "fish")</span> is a SyntaxError.</li>
+<li>The default <span class="k">end</span> is a newline, so <span class="k">print()</span> with no arguments still prints a line.</li>
+<li>4 is an int and 4.0 is a float; the point is the whole difference. <span class="k">"4"</span> is a string and will not add to a number.</li>
+<li>Boolean literals are <span class="k">True</span> and <span class="k">False</span> with capitals. <span class="k">true</span> is a name error.</li>
+<li>2 ** 2 ** 3 is 256 because exponentiation binds right to left.</li>
+<li>A variable name cannot start with a digit, cannot contain a space, and cannot be a keyword. Everything else is fair game, including non-Latin letters.</li>
+<li>Underscores in numbers are legal (11_111_111); commas and dots are not.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>Almost every bug in a first Python script is in this module. A config value read from a file arrives as a string, so <span class="k">"8080" + 1</span> fails and the fix is <span class="k">int()</span>; a timeout divided by a count silently becomes a float and then a filename looks wrong; a loop that subtracts until zero overshoots because <span class="k">//</span> rounds down on negatives. Knowing that <span class="k">print</span> joins its arguments with a space unless you set <span class="k">sep</span>, and that <span class="k">end</span> is what puts each call on its own line, is the difference between readable output and a log you cannot scan. And when you build strings out of variables, the difference between a name that exists and one that does not is the most common error message you will ever read.</p>
+
+<h2>The spoken answer</h2>
+<p>print is a built-in function: you invoke it with parentheses, pass it arguments separated by commas, and it sends them to the console, putting a space between them and a newline at the end unless you change sep or end, which are keyword arguments and have to come after the positional ones. A literal is data written directly in the code whose type is decided by its form, so 4 is an integer, 4.0 is a float, "4" is a string, and True and False are the booleans, with None for the absence of a value. The arithmetic operators are plus, minus, multiply, divide, floor divide, remainder and power, where division always returns a float and floor division rounds down rather than toward zero, and the priorities run power first, then unary, then multiply and divide, then add and subtract, with power binding right to left so 2 ** 2 ** 3 is 256. A variable is a named box created by assignment with no declaration needed, its name cannot start with a digit or be a keyword, and the equals sign assigns rather than compares.</p>
+<p><span class="k">Do not say</span> that <span class="k">/</span> gives an integer when the numbers divide evenly, or that floor division rounds toward zero, or that the equals sign means "is equal to". Division always gives a float, floor division rounds down even for negatives, and <span class="k">=</span> assigns.</p>
+
+<p class="foot"><a href="index.html">All modules</a></p>
+</body></html>
