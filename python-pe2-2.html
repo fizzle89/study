@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python Essentials 2 module 2 - Strings, string and list methods, exceptions</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 2: Strings, String and List Methods, Exceptions</h1>
+<p class="lead">The module where text stops being a label and becomes data you can cut, search, compare and rebuild, and where the program learns to survive its own mistakes instead of dying on the first bad input.</p>
+
+<h2>What the module teaches</h2>
+<p>Eight sections in two halves. The first half is strings: how a computer stores a character at all, what a string really is in Python, the methods that do the everyday work of cleaning and searching text, and how to compare and sort text. The second half is exceptions: how Python reports a failure, how you catch it, how the exception tree is organised, and which named exceptions you will meet most often. The lab work in this module is the four small programs plus the ciphers, so the notes below keep the shapes of those programs.</p>
+
+<h2>2.1 Characters and strings vs. computers</h2>
+<p>A computer stores characters as numbers. Every character has a unique number and every number in the table maps back to a character, including the ones nobody can see: spaces, tabs, and the invisible code that marks the end of a line. Those invisible ones are the whitespace and control characters.</p>
+<p>ASCII is the standard nearly every machine follows. It has room for 256 characters and only the first 128 are the ones that matter: the Latin alphabet in both cases, the digits, punctuation, and the control codes. Three code points are worth knowing by heart, because questions lean on them: <span class="k">A</span> is 65, <span class="k">a</span> is 97, and the gap between an upper-case letter and its lower-case twin is 32. The digits start at <span class="k">0</span> = 48. That 32 gap is why upper-case letters sort before lower-case ones, and it comes back in section 2.4.</p>
+<p><span class="k">I18N</span> is short for internationalization: an I, eighteen letters, and an N. The idea is that a program should work in any language and any alphabet, which ASCII alone cannot do.</p>
+<ul>
+<li>A <span class="k">code point</span> is the number that makes a character. In ASCII, 65 makes <span class="k">A</span>.</li>
+<li>A <span class="k">code page</span> is a standard for what the upper 128 code points mean. The same code point can be a different character on a different page: code point 200 is a Slavic letter under ISO/IEC 8859-2 and a Cyrillic letter under ISO/IEC 8859-5. That ambiguity is the weakness of code pages.</li>
+<li><span class="k">Unicode</span> replaced them. It assigns one unambiguous character to more than a million code points. The first 128 are identical to ASCII and the first 256 identical to ISO/IEC 8859-1, which is why old ASCII text still reads correctly.</li>
+</ul>
+<p>Unicode names the characters; it does not say how to store them. Two storage standards do that. <span class="k">UCS-4</span> uses four bytes for every character, which is simple and wasteful, and a file may start with a BOM, a byte order mark, announcing what it is. <span class="k">UTF-8</span> uses as many bytes as the character needs: eight bits for Latin and ASCII, sixteen for other alphabets, twenty-four for Chinese, Japanese and Korean ideographs. UTF-8 needs no BOM, though some tools still write one.</p>
+<p>Python 3 is fully internationalized: you can name variables in any alphabet and read and write any character.</p>
+
+<h2>2.2 The nature of strings in Python</h2>
+<p>A Python string is an <span class="k">immutable sequence</span> of characters. Sequence means it supports everything a sequence supports: <span class="k">len()</span>, indexing, negative indexing, slicing, iteration, and the <span class="k">in</span> operator. Immutable means it cannot be changed in place, and section 2.2.7 is about what that costs you.</p>
+<ul>
+<li><span class="k">len(word)</span> is the number of characters. An empty string has length 0. The escape backslash is not counted: <span class="k">len("I\'m")</span> is 3, because the apostrophe is one character and the backslash only protects it.</li>
+<li>Single-line strings cannot cross a line break. <span class="k">'Line #1 Line #2'</span> written across two lines is an error.</li>
+<li>Multiline strings are delimited by triple quotes, <span class="k">'''</span> or <span class="k">"""</span>, and can hold any number of lines. The line feed between the lines is a real character and it counts: <span class="k">'''Line #1\nLine #2'''</span> has length 15, seven characters per line plus the newline.</li>
+<li><span class="k">+</span> concatenates and the order matters. <span class="k">*</span> replicates and the order does not: <span class="k">'ab' * 3</span> and <span class="k">3 * 'ab'</span> both give <span class="k">'ababab'</span>. Using one operator on two different kinds of data like this is called overloading. The shortcuts <span class="k">+=</span> and <span class="k">*=</span> work too.</li>
+<li><span class="k">ord(character)</span> gives the code point. It needs a one-character string; anything longer raises <span class="k">TypeError</span>. <span class="k">chr(code_point)</span> goes the other way and raises <span class="k">ValueError</span> on an invalid number. The two are inverses: <span class="k">chr(ord(c)) == c</span> and <span class="k">ord(chr(n)) == n</span>.</li>
+<li><span class="k">in</span> and <span class="k">not in</span> check whether one string occurs anywhere inside another, and return a bool.</li>
+</ul>
+<h3>Strings are immutable</h3>
+<p>You cannot delete a character from a string, and you cannot assign to an index: <span class="k">alphabet[0] = 'A'</span> raises an error. The only thing <span class="k">del</span> can do is remove the whole string. What you do instead is build a new string, character by character, and rebind the name to it. That costs a little, and it is the accepted way.</p>
+<h3>Sequence tools that work on strings</h3>
+<ul>
+<li><span class="k">min()</span> and <span class="k">max()</span> return the character with the lowest and highest code point. The string cannot be empty, or you get a <span class="k">ValueError</span>. Because upper-case letters sit 32 below their lower-case twins, an upper-case letter can be the minimum of a mixed string and a lower-case one the maximum.</li>
+<li><span class="k">string.index(substring)</span> returns the index of the first occurrence and raises <span class="k">ValueError</span> when the substring is absent. It is a method, not a function.</li>
+<li><span class="k">list(string)</span> builds a list with one character per element. It works on tuples and dictionaries too, so it is not a string tool.</li>
+<li><span class="k">string.count(substring)</span> counts occurrences and returns 0 rather than failing when there are none.</li>
+</ul>
+
+<h2>2.3 String methods</h2>
+<p>Every one of these returns a new string or a bool and leaves the original untouched. A result you do not assign or pass somewhere disappears. Methods can be called straight off a literal: <span class="k">'abc'.upper()</span>.</p>
+<ul>
+<li><span class="k">capitalize()</span> upper-cases the first character and lower-cases the rest. Only if the first character is a letter.</li>
+<li><span class="k">center(width)</span> pads with spaces to centre the string in a field; the two-argument form pads with the given character. If the field is too narrow, you get the original string back.</li>
+<li><span class="k">endswith(substring)</span> and <span class="k">startswith(substring)</span> return a bool. The substring has to sit exactly at that end, not merely near it.</li>
+<li><span class="k">find(substring[, start[, end]])</span> returns the index of the first occurrence or -1 when it is absent. The start argument is where the search begins and the end argument is the first index the search will not look at. <span class="k">rfind()</span> searches from the end. To check for a single character, <span class="k">in</span> is faster.</li>
+<li><span class="k">index()</span> behaves like <span class="k">find()</span> but raises <span class="k">ValueError</span> instead of returning -1.</li>
+<li><span class="k">isalnum()</span> is true only if every character is a letter or a digit. A space, a full stop, or an empty string makes it false.</li>
+<li><span class="k">isalpha()</span> letters only, <span class="k">isdigit()</span> digits only, <span class="k">isspace()</span> whitespace only, <span class="k">islower()</span> lower-case letters only, <span class="k">isupper()</span> upper-case letters only. Each returns false on an empty string.</li>
+<li><span class="k">join(list)</span> glues a list of strings into one string, using the string it was called on as the separator: <span class="k">','.join(['a','b','c'])</span> gives <span class="k">'a,b,c'</span>. Every element must be a string, or you get a <span class="k">TypeError</span>.</li>
+<li><span class="k">lower()</span> and <span class="k">upper()</span> change case and return the original string if there is nothing to change.</li>
+<li><span class="k">lstrip()</span> removes leading whitespace, <span class="k">rstrip()</span> trailing whitespace, <span class="k">strip()</span> both. Give them a string argument and they strip those characters instead: <span class="k">'www.example.com'.lstrip('w.')</span> gives <span class="k">'example.com'</span>.</li>
+<li><span class="k">replace(old, new[, count])</span> swaps every occurrence, or only the first <span class="k">count</span> of them. Replacing with an empty string deletes.</li>
+<li><span class="k">split(separator)</span> cuts the string into a list. With no argument it splits on whitespace and the spaces themselves are dropped. Splitting an empty string gives an empty list.</li>
+<li><span class="k">swapcase()</span> inverts every letter's case, <span class="k">title()</span> upper-cases the first letter of every word and lower-cases the rest.</li>
+</ul>
+
+<h2>2.4 Strings in action</h2>
+<p>Strings compare with the same operators as numbers, but Python compares code points character by character and understands nothing about language. Two strings are equal when they hold the same characters in the same order. Otherwise the first differing character decides. When one string is a prefix of the other, the longer one is greater.</p>
+<ul>
+<li>Comparison is case-sensitive, and upper-case letters count as less than lower-case ones, because 65 is less than 97.</li>
+<li>A string of digits is still a string. <span class="k">'10' &lt; '9'</span> is true, because <span class="k">'1'</span> comes before <span class="k">'9'</span>.</li>
+<li>Comparing a string with a number: <span class="k">==</span> is always false and <span class="k">!=</span> is always true. Any other comparison operator raises <span class="k">TypeError</span>.</li>
+<li><span class="k">sorted(list)</span> returns a new sorted list and leaves the original alone. <span class="k">list.sort()</span> sorts in place and returns nothing.</li>
+<li><span class="k">str(number)</span> always works. <span class="k">int(string)</span> and <span class="k">float(string)</span> work only when the string is a valid number and raise <span class="k">ValueError</span> otherwise.</li>
+</ul>
+
+<h2>2.5 Four simple programs</h2>
+<ul>
+<li><span class="k">Caesar cipher, encrypting</span>: walk the message character by character, skip anything that is not a letter, upper-case the letter, add one to its code point, and if the code has gone past <span class="k">Z</span> wrap it back to <span class="k">A</span>. Build the result in a second string that starts empty.</li>
+<li><span class="k">Caesar cipher, decrypting</span>: the same loop with the shift reversed, wrapping <span class="k">A</span> back to <span class="k">Z</span>.</li>
+<li><span class="k">Numbers processor</span>: read a line with <span class="k">input()</span>, cut it with <span class="k">split()</span>, then convert each piece with <span class="k">float()</span> inside a <span class="k">try</span>. A piece that is not a number jumps to <span class="k">except</span> and prints a message instead of killing the program. The known weakness is an empty line, which sums to nothing and should be caught.</li>
+<li><span class="k">IBAN validator</span>: remove spaces, check the characters are letters and digits only, check the length (15 to 31), move the first four characters to the end, replace every letter with two digits where <span class="k">A</span> is 10 and <span class="k">Z</span> is 35, read the result as an integer, and divide by 97. A remainder of 1 means the number might be valid.</li>
+</ul>
+
+<h2>2.6 Errors, the programmer's daily bread</h2>
+<p>When Python cannot do what you asked, it stops the program and creates an object called an exception. That pair of actions is called raising an exception. If nothing handles it, the program dies and you get a traceback.</p>
+<p>The Python way is not to check everything before acting but to act and catch the failure: put the risky code in <span class="k">try</span>, and the recovery in <span class="k">except</span>.</p>
+<ul>
+<li>If the <span class="k">try</span> block finishes cleanly, execution jumps past every <span class="k">except</span>.</li>
+<li>If anything inside it fails, execution jumps out of the block immediately. The instructions after the failure never run.</li>
+<li>You can have several named <span class="k">except</span> branches, and at most one runs.</li>
+<li>Branches are checked in the order they are written. The first match wins.</li>
+<li>An unnamed <span class="k">except:</span> catches everything left and must come last.</li>
+<li>You cannot name the same exception twice.</li>
+<li>If no branch matches, the exception stays unhandled and the program ends with a traceback.</li>
+</ul>
+
+<h2>2.7 The anatomy of exceptions</h2>
+<p>Python has 63 built-in exceptions and they form a tree. The root is the most general: <span class="k">BaseException</span>. Under it sits <span class="k">Exception</span>, and under that the families such as <span class="k">ArithmeticError</span> and <span class="k">LookupError</span>, with the concrete exceptions at the ends of the branches. A concrete one is a special case of its parents: <span class="k">ZeroDivisionError</span> is an <span class="k">ArithmeticError</span> and also an <span class="k">Exception</span>.</p>
+<ul>
+<li>A branch catches the named exception and everything derived from it. That is why <span class="k">except ArithmeticError</span> catches a division by zero.</li>
+<li>Order matters. Put the concrete exception first. If a general one comes first it swallows everything below it and the later branches become unreachable, and Python will not warn you.</li>
+<li>To handle several exceptions the same way, name them as a tuple: <span class="k">except (ValueError, ZeroDivisionError):</span>.</li>
+<li>An exception raised inside a function can be handled inside that function or allowed to travel out to the caller. Unhandled, it keeps travelling up the call chain until something catches it or the program ends.</li>
+<li><span class="k">raise SomeError</span> raises an exception on purpose, which is how you test a handler or hand a problem to a caller.</li>
+<li>A bare <span class="k">raise</span> re-raises the exception currently being handled. It is only legal inside an <span class="k">except</span> block.</li>
+<li><span class="k">assert expression</span> raises <span class="k">AssertionError</span> when the expression is false, zero, an empty string or <span class="k">None</span>. It is a guard against impossible data, not a replacement for validation.</li>
+</ul>
+
+<h2>2.8 Useful exceptions</h2>
+<ul>
+<li><span class="k">BaseException</span> is the most general of all. <span class="k">except BaseException</span> and a bare <span class="k">except:</span> are equivalent.</li>
+<li><span class="k">Exception</span> is the general class everything normal derives from.</li>
+<li><span class="k">ArithmeticError</span> is abstract, the parent of the arithmetic failures such as <span class="k">ZeroDivisionError</span> and <span class="k">OverflowError</span>, which fires when a number grows too large to store.</li>
+<li><span class="k">LookupError</span> is abstract, the parent of <span class="k">IndexError</span> (a sequence index that does not exist) and <span class="k">KeyError</span> (a dictionary key that does not exist).</li>
+<li><span class="k">AssertionError</span> comes from <span class="k">assert</span>.</li>
+<li><span class="k">ImportError</span> means an import failed.</li>
+<li><span class="k">MemoryError</span> means the machine ran out of memory.</li>
+<li><span class="k">KeyboardInterrupt</span> comes from Ctrl-C. It derives from <span class="k">BaseException</span>, not from <span class="k">Exception</span>, so an <span class="k">except Exception</span> branch will not catch it.</li>
+<li><span class="k">ValueError</span> is a right type with a wrong value, <span class="k">TypeError</span> is a wrong type, <span class="k">ZeroDivisionError</span> is a division by zero, and <span class="k">NameError</span> is a name that does not exist.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>Almost everything a program receives from the outside world arrives as a string: a form field, a CSV cell, a model's reply, an API response. This module is the set of tools that turns that text into something usable, and the exception half is why your services do not fall over when a field is empty or a number is spelled wrong. The <span class="k">try</span>/<span class="k">except</span> shape here is the same guard you already put around every external call, and the hierarchy explains why catching a narrow exception and letting the rest travel is the safer habit.</p>
+
+<h2>If someone asks you about this module</h2>
+<p>Three sentences: Python strings are immutable sequences of characters, so you index, slice and iterate them like a list but you never change one in place, you build a new one. The methods that matter day to day are the search ones like find and index, the cleaning ones like strip, split, replace and join, and the test ones like isalnum and isdigit. Exceptions are Python's way of reporting a failure: you wrap the risky code in try, catch the named exception in except, and the built-in exceptions form a tree so a branch for a general exception will also catch its children.</p>
+<p>One thing not to say: do not say strings are lists. They behave like sequences in the ways above, but they are immutable, so anything that changes a list in place does not apply.</p>
+</body></html>
