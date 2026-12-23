@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python Essentials 1 module 1 - Introduction to Python and Computer Programming</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 1: Introduction to Python and Computer Programming</h1>
+<p class="lead">Before any code, this module is about what a program actually is, what a language has to have, and the one design decision that shapes everything else in Python: it is interpreted, not compiled.</p>
+
+<h2>What the module teaches</h2>
+<p>How a program makes a computer do something, what the parts of a language are, the difference between machine language and a high-level language, compilation against interpretation, and then Python itself: where it came from, who made it, what it is good at, which version you use, and how to get it running on your own machine.</p>
+
+<h2>1.1 What a program is</h2>
+<p>A computer can only do very simple things: add, divide, compare, move a value. What makes it useful is that it does them extremely fast and repeats them without getting bored. A <span class="k">program</span> is the ordered list of those simple actions that produces a result a person wanted. The module's example is average speed: accept the distance, accept the time, divide one by the other, store the result, display it. Four steps, and none of them are things the computer understands by itself until you write them in a language it can take.</p>
+<p>Every computer has a <span class="k">machine language</span>, and the complete set of commands it recognises is its <span class="k">instruction list</span> (IL). Machine language is made by humans, not discovered, and different machines have different ones.</p>
+
+<h2>The four things every language has</h2>
+<ul>
+<li>An <span class="k">alphabet</span>: the symbols words are built from.</li>
+<li>A <span class="k">lexis</span>: the dictionary of words the language offers.</li>
+<li><span class="k">Syntax</span>: the rules for whether a string of words forms a valid sentence. "I am a python" is syntactically fine; "I a python am" is not.</li>
+<li><span class="k">Semantics</span>: whether the sentence makes sense. "I ate a doughnut" does; "A doughnut ate me" does not.</li>
+</ul>
+<p>Those four are also the four ways a program can be wrong, which is why the module puts them first. A program can be alphabetically wrong (not valid text), lexically wrong (a name the language does not have), syntactically wrong (misplaced or missing punctuation), or semantically wrong (it runs, but it does the wrong thing).</p>
+
+<h2>Machine language vs high-level language</h2>
+<p>Machine language is the computer's own tongue and it is unreadable to people. A <span class="k">high-level programming language</span> sits between the two: complex enough to say what you mean, simple enough to be translated reliably. A program written in one is the <span class="k">source code</span>, and the file it lives in is the <span class="k">source file</span>. Source files are pure text, nothing else: no fonts, no colours, no images.</p>
+
+<h2>Compilation vs interpretation</h2>
+<p>There are only two ways to turn source code into something the machine runs.</p>
+<ul>
+<li><span class="k">Compilation</span>: a <span class="k">compiler</span> translates the whole program once into machine code, producing a file (an .exe on Windows) you can hand to anyone. The translation has to be repeated whenever you change the source.</li>
+<li><span class="k">Interpretation</span>: an <span class="k">interpreter</span> translates and runs the program each time it is executed. You cannot just distribute the source, because the person running it needs the interpreter too.</li>
+</ul>
+<p>The trade is the exam question. Compiled code runs faster, the end user needs no compiler, and the source stays hidden; but compiling takes time and you need a separate compiler for every platform. Interpreted code runs as soon as you finish writing it and the same source runs anywhere an interpreter exists; but it is slower, because it shares the machine with the interpreter, and both you and the user need the interpreter.</p>
+<p><span class="k">Python is interpreted.</span> That is the sentence to remember. Languages designed to be run this way are also called scripting languages, and their programs are scripts. Python needs its interpreter, and Python is free, which is one of its biggest advantages.</p>
+<p>What the interpreter does, line by line: read the line, check it against the four language rules, execute it. If a line is wrong it stops with an error message. That message tells you where the problem was <em>noticed</em>, which is often a little after the real cause, so read upwards from the reported line.</p>
+
+<h2>1.2 Python itself</h2>
+<p>Python is a widely used, interpreted, object-oriented, high-level language with dynamic semantics, meant for general-purpose programming. The name is not the snake: it comes from <span class="k">Monty Python's Flying Circus</span>.</p>
+<p>It was created by <span class="k">Guido van Rossum</span>, born in 1956 in Haarlem in the Netherlands. He started it in <span class="k">December 1989</span> as a hobby project over the Christmas week, as a descendant of the ABC language. In 1999 he set out the goals that still describe it: an easy and intuitive language as powerful as its competitors, open source, code as understandable as plain English, and suitable for everyday tasks so development is quick.</p>
+<p>Why people use it: easy to learn, easy to teach, quick to write, easy to read someone else's code, and free, open and multiplatform. Its two direct rivals are <span class="k">Perl</span> (Larry Wall) and <span class="k">Ruby</span> (Yukihiro Matsumoto). It is everywhere behind internet services, search, cloud tools, social media, science and testing. Where it is not used: low-level "close to metal" work such as drivers and graphics engines, and mobile applications.</p>
+
+<h2>Python 2 and Python 3</h2>
+<p>They are <span class="k">not compatible</span>. Python 2's development is deliberately stalled: it still gets bug and security fixes, but no significant change. Python 3 is the current language, and it is where new work goes. Later 3.x releases are backward compatible with earlier 3.x releases, which is why this course says Python 3 and means any recent 3.x.</p>
+<p>If you meet an old Python system in the wild it is probably Python 2, and the sensible move is usually to leave it running rather than rewrite it: the migration is slow, expensive and risky.</p>
+
+<h2>The Python family</h2>
+<ul>
+<li><span class="k">CPython</span>: the reference implementation, written in C, maintained around the Python Software Foundation. This is what "Python" means and what the course uses.</li>
+<li><span class="k">Cython</span>: translates Python into C when you need speed.</li>
+<li><span class="k">Jython</span>: Python on the Java platform, still following Python 2 standards.</li>
+<li><span class="k">PyPy</span>: Python written in RPython, aimed at people working on Python itself, compatible with Python 3.</li>
+<li><span class="k">MicroPython</span>: a small Python 3 for microcontrollers, by Damien George, which led to CircuitPython.</li>
+</ul>
+
+<h2>1.3 Getting it running</h2>
+<p>This section is optional in the course because everything can be done in the built-in Edube environment, but it is the part that matters outside it. Linux usually has Python 3 already: type <span class="k">python3</span> in a terminal. Everyone else downloads from python.org; on Windows, tick <span class="k">Add Python 3.x to PATH</span> during the install, and on macOS you need to install Python 3 because the preinstalled one may be Python 2.</p>
+<p>Three tools make up a working setup: an <span class="k">editor</span> for writing code, a <span class="k">console</span> for running and stopping it, and a <span class="k">debugger</span> for stepping through it. Python ships a simple one that does all three, called <span class="k">IDLE</span>: Integrated Development and Learning Environment.</p>
+<p>The first program is one line in a file saved with the <span class="k">.py</span> extension: <span class="k">print("Hisssssss...")</span>, run with F5. Two errors worth causing on purpose: delete the closing bracket and Python reports an <span class="k">EOF</span> error, because it was still waiting for the end of the instruction; misspell print and Python reports that it does not recognise the name. The error message gives the traceback, the file and line, the offending line, and the name of the error, and the line number is where the effect was noticed rather than always where the mistake is.</p>
+<p>One detail that will bite you: Python accepts only the straight quotation marks on your keyboard. Typographic quotes from a word processor are not valid and produce a syntax error that looks like nonsense.</p>
+
+<h2>Exam traps worth knowing</h2>
+<ul>
+<li>Python is <span class="k">interpreted</span>, not compiled. Do not say it is both.</li>
+<li>The four language elements are alphabet, lexis, syntax, semantics. Syntax is whether it is well formed; semantics is whether it means anything.</li>
+<li>Compiled code is faster and hides the source; interpreted code is portable and runs immediately. Neither is "better", and the module says so explicitly.</li>
+<li>Python 2 and Python 3 are incompatible. New projects use Python 3.</li>
+<li>The name comes from Monty Python, not the snake.</li>
+<li>CPython is the reference implementation, written in C. Jython is Java, PyPy is for Python developers, MicroPython is for microcontrollers.</li>
+<li>Source files are plain text with a .py extension.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>This is the vocabulary you need the first time a script fails on a server: the difference between a syntax error (Python could not read the line) and a name error (it read it fine and did not know the word) tells you whether you are looking at a typo or a missing import, and knowing the reported line is often after the real cause is why you read upwards. The interpreted point explains why the same script runs on any machine with Python and why you need Python installed at all, which is the whole reason virtual environments exist later. And knowing that Python 2 still exists explains why an old script you inherit may refuse to run.</p>
+
+<h2>The spoken answer</h2>
+<p>A program is an ordered list of simple instructions that makes a computer do something useful, and every language, machine or human, is built from an alphabet, a lexis, syntax and semantics, which are also the four ways a program can be wrong. High-level languages have to be turned into machine language one of two ways: a compiler translates the whole program once into a file the machine runs directly, which is faster and hides the source but needs a compiler per platform, or an interpreter translates and runs it every time, which runs immediately and travels well but is slower and needs the interpreter present. Python is interpreted, which is why it is called a scripting language, it was created by Guido van Rossum in December 1989 as a hobby project and named after Monty Python, and the current language is Python 3, which is not compatible with Python 2.</p>
+<p><span class="k">Do not say</span> that Python is compiled, or that Python 2 and 3 are versions of the same thing that both still work the same way. Python is interpreted, and the two are incompatible languages.</p>
+
+<p class="foot"><a href="index.html">All modules</a></p>
+</body></html>
