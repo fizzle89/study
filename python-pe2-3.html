@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python Essentials 2 module 3 - Object-oriented programming</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 3: Object-Oriented Programming</h1>
+<p class="lead">The module where data and the code that works on it stop living in separate worlds: a class holds both, an object is one working copy of it, and a subclass changes one part without rewriting the rest.</p>
+
+<h2>What the module teaches</h2>
+<p>Six sections. The ideas behind the object approach and the class hierarchy, a stack built twice (procedurally, then as a class) to show what the approach buys, the two kinds of property a class can hold, methods and the inner machinery every Python class already carries, inheritance including multiple inheritance and the traps in it, and finally exceptions seen as classes you can extend. The lab work is the stack, the queue, the timer and the day-of-week class, so the notes keep the shapes of those.</p>
+
+<h2>3.1 The foundations of OOP</h2>
+<p>Everything you have written so far is procedural: data in variables, code in functions, two separate worlds. A function can read and change data, and nothing stops it using a value in a way that makes no sense. The object approach puts the data and the code that belongs to it in the same place.</p>
+<ul>
+<li>A <span class="k">class</span> is a recipe. An <span class="k">object</span> is one dish made from it, and making one is called instantiation: the object is an instance of the class.</li>
+<li>An object has <span class="k">properties</span> (also called attributes) and <span class="k">methods</span>. Methods are functions that live inside the data rather than beside it.</li>
+<li>Classes form a <span class="k">hierarchy</span>. The general class sits at the top and is called the superclass; the more specific ones below are subclasses. Arrows point from subclass to superclass.</li>
+<li>A subclass inherits everything its superclasses define and may add its own traits. An object of a subclass belongs to its own class and to every superclass above it, but an object of a superclass does not belong to the subclasses.</li>
+<li>The naming hint: a noun in a description is usually the object's name, an adjective is a property, a verb is a method. "A pink Cadillac went quickly" gives the object Cadillac, the property pink, the activity going.</li>
+</ul>
+<p>The smallest class is just a name and <span class="k">pass</span>. Defining it creates nothing by itself; you make an object by using the class name as if it were a function: <span class="k">my_object = TheSimplestClass()</span>.</p>
+
+<h2>3.2 From procedural to object: the stack</h2>
+<p>A stack stores data last in, first out. The two operations are <span class="k">push</span> (put on top) and <span class="k">pop</span> (take off the top). You cannot reach anything except the top.</p>
+<p>Procedurally, a stack is a list and two functions. It works, and it has three weaknesses that the object approach answers:</p>
+<ul>
+<li>The list is out in the open. Anyone can append to it, reassign it, or clobber it by accident. Hiding it is <span class="k">encapsulation</span>.</li>
+<li>Two stacks means two lists and two sets of functions to keep straight. A class gives you as many independent stacks as you want from one piece of code.</li>
+<li>Extending it means writing more free functions. A subclass adds behaviour and keeps everything the original had.</li>
+</ul>
+<p>The object version, step by step:</p>
+<ul>
+<li><span class="k">__init__(self)</span> is the <span class="k">constructor</span>. It runs automatically when an object is created, and it is where properties are set up. It always takes at least <span class="k">self</span>, and by convention that parameter is named <span class="k">self</span>.</li>
+<li>Inside the constructor, <span class="k">self.stack = []</span> gives that object its own list. Each object gets its own; nothing is shared.</li>
+<li>Two underscores in front, <span class="k">self.__stack</span>, makes the property private. Reaching it from outside the class raises <span class="k">AttributeError</span>.</li>
+<li>Methods are defined inside the class body and always take <span class="k">self</span> first. Python passes the object in automatically, so you call <span class="k">s.push(3)</span>, not <span class="k">s.push(s, 3)</span>.</li>
+<li>A public component's name cannot start with two underscores and cannot end with more than one. <span class="k">push</span> and <span class="k">pop</span> are fine.</li>
+<li>Inside the class, <span class="k">self.__stack.append(value)</span> reaches the private list. From outside, <span class="k">s.__stack</span> fails.</li>
+</ul>
+<p>A subclass is declared with the superclass in parentheses: <span class="k">class AddingStack(Stack):</span>. Python does not run the superclass constructor for you, so the subclass constructor has to call it explicitly: <span class="k">Stack.__init__(self)</span>. Skip that line and the object has no stack list at all. Redefining <span class="k">push</span> or <span class="k">pop</span> in the subclass overrides the superclass version, and calling <span class="k">Stack.pop(self)</span> from inside gets the old behaviour back.</p>
+
+<h2>3.3 Properties: instance and class variables</h2>
+<p>An <span class="k">instance variable</span> belongs to one object. It exists only when it is created, usually in the constructor, though it can be added at any moment of the object's life and removed again. That is why two objects of the same class can carry different sets of properties, and why <span class="k">object.__dict__</span>, the dictionary every object carries, shows exactly what that object has.</p>
+<p>Private instance variables are only partly private. Python mangles the name: <span class="k">self.__x</span> inside class <span class="k">Foo</span> becomes <span class="k">_Foo__x</span>, and <span class="k">obj._Foo__x</span> from outside works. The mangling only happens inside class code; setting <span class="k">obj.__x</span> from outside just creates an ordinary property with that name.</p>
+<p>A <span class="k">class variable</span> is one copy shared by the class itself, created by an assignment in the class body outside any method. It exists even when no object has been made, it does not appear in an object's <span class="k">__dict__</span>, and every object sees the same value. Assigning to <span class="k">self.name</span> in the constructor creates an instance variable of that name, which then shadows the class variable for that object; <span class="k">ClassName.name</span> still reaches the class one.</p>
+<p>Because objects do not all carry the same properties, reading a missing one raises <span class="k">AttributeError</span>. Two ways to check first: catch the exception, or use <span class="k">hasattr(object_or_class, "name")</span>, where the second argument is the name as a string. <span class="k">hasattr</span> works on classes as well as objects.</p>
+
+<h2>3.4 Methods, and the inner life of a class</h2>
+<ul>
+<li>A method is a function inside a class and must declare at least one parameter. A method can be called with no arguments, but it cannot be declared with no parameters.</li>
+<li><span class="k">self</span> identifies the object. You never pass it yourself when calling from outside; Python does. Inside the class you must pass it explicitly when you call another method of the same object.</li>
+<li><span class="k">__init__</span> may take extra parameters, including defaults, and how you call the class name then has to match. It cannot return a value, and it cannot be called directly.</li>
+<li>Name mangling applies to methods too: a method whose name starts with two underscores is partly hidden.</li>
+</ul>
+<p>Every class and object comes with useful built-in attributes:</p>
+<ul>
+<li><span class="k">__dict__</span> is the dictionary of everything the object or class carries.</li>
+<li><span class="k">__name__</span> is the class name as a string. Objects do not have it, only classes.</li>
+<li><span class="k">__module__</span> is the name of the module where the class was defined. For the file you are running it is <span class="k">__main__</span>.</li>
+<li><span class="k">__bases__</span> is the tuple of a class's direct superclasses, as classes not names. A class with no explicit superclass points to <span class="k">object</span>.</li>
+<li><span class="k">type(object)</span> gives the class that made the object.</li>
+</ul>
+<p><span class="k">Reflection</span> is a program examining an object's type and properties at runtime. <span class="k">Introspection</span> goes further and changes them. <span class="k">getattr(object, "name")</span> reads a property by name, <span class="k">setattr(object, "name", value)</span> writes one, <span class="k">hasattr</span> checks. With those three you can walk an object you have never seen and modify it, which is exactly what the section's example does: it walks a class's <span class="k">__dict__</span> and increments every integer attribute whose name starts with a given letter.</p>
+
+<h2>3.5 Inheritance</h2>
+<p><span class="k">__str__</span> is the method Python calls when it needs an object as text, including inside <span class="k">print()</span>. Define your own and the object introduces itself properly instead of printing a memory address. <span class="k">__repr__</span> is the other one, used for the developer-facing form.</p>
+<ul>
+<li><span class="k">issubclass(A, B)</span> is true when A is B or a subclass of B. Every class counts as a subclass of itself.</li>
+<li><span class="k">isinstance(object, A)</span> is true when the object came from A or from any subclass of A.</li>
+<li><span class="k">a is b</span> is true only when both names point at the same object. Two equal strings made separately are <span class="k">==</span> but not <span class="k">is</span>, because assignment copies the handle, not the object.</li>
+<li><span class="k">super()</span> reaches the superclass without naming it and without passing <span class="k">self</span>: <span class="k">super().__init__(args)</span>. It works for any superclass resource, not just the constructor.</li>
+</ul>
+<p>When you read an attribute or call a method, Python looks in this order: the object itself, then the class, then every superclass from bottom to top. If none has it, you get <span class="k">AttributeError</span>.</p>
+<p>Multiple inheritance lists several superclasses separated by commas: <span class="k">class Sub(Left, Right):</span>. When two of them define the same name, the one Python reaches first wins, and the rule is left to right in the declaration. Swapping <span class="k">Left</span> and <span class="k">Right</span> swaps the answer. This order is the <span class="k">MRO</span>, the method resolution order, and Python refuses an order it cannot make consistent with the real inheritance path: you get <span class="k">TypeError: Cannot create a consistent method resolution order (MRO)</span>. The <span class="k">diamond problem</span> is the classic case: A at the top, B and C below it, D below both. D's answer depends entirely on whether it was declared as <span class="k">D(B, C)</span> or <span class="k">D(C, B)</span>.</p>
+<p><span class="k">Polymorphism</span> is a subclass changing the behaviour of a superclass by redefining one of its methods, so the same call does different things depending on the object. A method defined in a superclass only to be replaced in every subclass is an <span class="k">abstract method</span>, and it marks the interface the subclasses have to honour.</p>
+<p><span class="k">Composition</span> is the other way to build a bigger thing: instead of inheriting, the class holds another object in a property and delegates the work to it. Inheritance extends a class; composition assembles one out of parts. Single inheritance is simpler and safer, multiple inheritance is the last resort, and composition is often the better answer when you only need the behaviour, not the family tree.</p>
+
+<h2>3.6 Exceptions once again</h2>
+<ul>
+<li><span class="k">else</span> after the <span class="k">except</span> branches runs only when no exception was raised in the <span class="k">try</span>. It must come after the last <span class="k">except</span>.</li>
+<li><span class="k">finally</span> is the last branch and always runs, whether the <span class="k">try</span> succeeded, failed, or the exception was handled. It is where cleanup goes.</li>
+<li><span class="k">except ValueError as e:</span> catches the exception object itself. Its scope is that branch only.</li>
+<li>Exceptions are classes. Raising one creates an object, and that object travels up the call chain looking for a matching branch.</li>
+<li>The object's <span class="k">args</span> property is a tuple of the arguments passed to its constructor: empty, one element, or more. Printing the object calls its <span class="k">__str__</span>, which is the message Python would have printed itself.</li>
+<li>All built-in exceptions descend from <span class="k">BaseException</span>, and their subclasses can be walked with <span class="k">__subclasses__()</span>.</li>
+</ul>
+<p>You build your own exception by subclassing a built-in one. Derive from <span class="k">ZeroDivisionError</span> and your exception is still caught by a branch for zero division; derive from <span class="k">Exception</span> or <span class="k">BaseException</span> when you want a separate family of your own. A custom exception can take extra arguments and pass the message up: <span class="k">Exception.__init__(self, message)</span> and then store the rest on <span class="k">self</span>. Give those parameters defaults and the class can be raised with the class name alone.</p>
+
+<h2>Where this lands in your own work</h2>
+<p>Every service you have built is a class whether or not you called it one: a worker that holds its own state and exposes a few methods is exactly the stack in section 3.2, and the private list is the reason a second worker does not share the first one's data. Inheritance is how you would specialise one worker without forking the file, composition is how you would give it a retry policy or a different model client, and the MRO is why the difference matters the day two parents both define the same method. The exception half explains why catching a narrow exception and letting the rest travel is safer than one broad catch.</p>
+
+<h2>If someone asks you about this module</h2>
+<p>Three sentences: a class is a recipe that holds properties and methods together, and an object is one instance of it, created by calling the class name and initialised in <span class="k">__init__</span>. Instance variables belong to one object and class variables are shared in one copy, private names use a double underscore and are only partly hidden by name mangling. Inheritance passes everything down from superclass to subclass, Python resolves names from the object up through the classes and left to right when there are several, and you can extend the exception tree the same way because exceptions are classes.</p>
+<p>One thing not to say: do not say a double underscore makes a property truly private. Python only renames it, and anyone who knows the mangled name can still reach it.</p>
+</body></html>
