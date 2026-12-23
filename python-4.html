@@ -69,6 +69,7 @@
 <li>Exceptions worth naming: <span class="k">ZeroDivisionError</span>, <span class="k">ValueError</span>, <span class="k">TypeError</span>, <span class="k">AttributeError</span>, <span class="k">SyntaxError</span>, and <span class="k">KeyboardInterrupt</span> for Ctrl-C.</li>
 </ul>
 <p>The quiz's trap: <span class="k">value = input(...)</span> then <span class="k">print(10/value)</span> raises <span class="k">TypeError</span>, not ZeroDivisionError, because <span class="k">input()</span> returns a string and dividing a number by a string is a type error. <span class="k">int(input())</span> is what turns it into a number that can hit <span class="k">ZeroDivisionError</span>.</p>
+<p>Two statements the module test counts as true, in case a question asks you to pick them out: if you suspect a snippet may raise an exception, put it in the <span class="k">try</span> block; and the code after the <span class="k">except</span> statement runs when the code in the <span class="k">try</span> clause hits an error. An option saying a syntax error inside the <span class="k">try</span> block is not handled by the <span class="k">except</span> branch is not one of the two the course wants.</p>
 <p>The section closes on debugging: print statements to see the values, reading the code out loud or asking someone else, isolating the broken fragment, testing functions with predictable arguments, commenting out what hides the problem, and coming back later with fresh eyes.</p>
 
 <h2>Exam traps worth knowing</h2>
@@ -81,7 +82,21 @@
 <li>Tuples are immutable, so item assignment raises <span class="k">TypeError</span>; a dictionary's missing key with square brackets raises <span class="k">KeyError</span>, with <span class="k">get()</span> it returns <span class="k">None</span>.</li>
 <li><span class="k">input()</span> always gives a string, so arithmetic on it raises <span class="k">TypeError</span> before any division by zero can happen.</li>
 <li>Recursion without a base case raises <span class="k">RecursionError</span>, not an infinite loop.</li>
+<li>A string is immutable the same way a tuple is: <span class="k">word[0] = "r"</span> raises <span class="k">TypeError</span> and prints nothing. A snippet that tries to turn <span class="k">"lamb"</span> into <span class="k">"ram"</span> by assigning to one of its characters is erroneous, not a list update. Rebuild it with slicing or <span class="k">replace()</span> instead.</li>
 </ul>
+
+<h2>Final Project: tic-tac-toe</h2>
+<p>The course closes with one program that uses everything in the module: a tic-tac-toe game where the computer plays <span class="k">X</span>, you play <span class="k">O</span>, the computer opens in the middle square, and the computer's later moves are random free squares, not a search.</p>
+<ul>
+<li>The board is a three-element list of three-element lists, so a square is <span class="k">board[row][column]</span>. Each cell holds <span class="k">"O"</span>, <span class="k">"X"</span>, or the digit of a free square.</li>
+<li><span class="k">display_board(board)</span> prints the grid with the <span class="k">+-------+-------+-------+</span> rules and the cell values in the middle of each box.</li>
+<li><span class="k">enter_move(board)</span> loops on <span class="k">input()</span> until the number is an integer from 1 to 9 and points at a free square, then writes <span class="k">"O"</span> there. It uses try-except around <span class="k">int()</span> so a word does not crash the game.</li>
+<li><span class="k">make_list_of_free_fields(board)</span> walks rows and columns and returns a list of <span class="k">(row, column)</span> tuples, which is a natural place to see why tuples are the right container for a fixed pair.</li>
+<li><span class="k">victory_for(board, sign)</span> checks the three rows, three columns and two diagonals for a full line of that sign.</li>
+<li><span class="k">draw_move(board)</span> picks <span class="k">randrange(len(free))</span> from that list, converts the tuple back to a cell, and writes <span class="k">"X"</span>.</li>
+<li>The main loop: computer move, display, check the computer won, ask for the user's move, display, check the user won, check for a tie, repeat.</li>
+</ul>
+<p>What it teaches that a quiz cannot: state lives in one structure, every function takes the board as a parameter and changes it in place, and the game-over check is a separate function called after each move rather than tangled into the move logic.</p>
 
 <h2>Where this lands in your own work</h2>
 <p>Functions are the unit of everything you build: one function per tool call, one per step in an agent loop, so a change happens once and the rest of the system does not care. Parameters with defaults are how a workflow gets a sane path when nobody passes anything, and the keyword-versus-positional rule is why calling a tool with named arguments is safer than trusting order. <span class="k">return</span> versus <span class="k">print</span> is the difference between a step that hands a result to the next step and one that only looks like it did, which is exactly the bug that makes an agent chain go quiet. Scope is the reason two steps can hold a variable with the same name and not fight, and the reason a <span class="k">global</span> is the thing to avoid when you want a step you can test on its own. Tuples are what you use for values that must not change under you, a record, a fixed pair, a key in a set; dictionaries are every config, every JSON payload, every mapping from a name to a thing, and <span class="k">get()</span> is how you read a field that may not be there without crashing. try-except is the shape of every retry and every guard around a model call or a flaky API: catch the specific failure, say something useful, and keep the run alive instead of taking the whole job down.</p>
