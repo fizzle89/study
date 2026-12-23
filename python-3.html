@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python Essentials 1 module 3 - Booleans, conditionals, loops and lists</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 3: Boolean Values, Conditional Execution, Loops, Lists and List Processing, Logical and Bitwise Operations</h1>
+<p class="lead">The biggest module in the course and the one that makes programs do work: decisions, repetition, and the first real data structure.</p>
+
+<h2>What the module teaches</h2>
+<p>How a program reacts instead of just running top to bottom. Seven sections: comparison operators and the if family, loops (while, for, range, break, continue), logic and bitwise operators, lists and everything you can do to them, sorting including bubble sort, the difference between a copy and a second name for the same list, and list comprehensions with nested lists. Every later module assumes this one.</p>
+
+<h2>3.1 Making decisions in Python</h2>
+<p>A computer answers questions with only two values: <span class="k">True</span> and <span class="k">False</span>. Never "maybe". The <span class="k">comparison</span> (relational) operators ask the question:</p>
+<ul>
+<li><span class="k">==</span> equal, <span class="k">!=</span> not equal. With x = 0, y = 1, z = 0: x == y is False, x == z is True.</li>
+<li><span class="k">&gt;</span> greater, <span class="k">&lt;</span> less, <span class="k">&gt;=</span> greater or equal, <span class="k">&lt;=</span> less or equal. y &gt; z is True, x &gt;= z is True, x &lt;= z is True.</li>
+</ul>
+<p>The single most common exam trap in the whole course lives here: <span class="k">=</span> is assignment, <span class="k">==</span> is the question "are these equal". They are not interchangeable and Python will not always stop you: <span class="k">if x = 10:</span> is a syntax error, but <span class="k">x == 10</span> written as a statement is legal and does nothing.</p>
+<p><span class="k">if</span> runs a block only when its condition is True. The colon is part of the syntax and the block is defined by <span class="k">indentation</span>, not by braces. <span class="k">if-else</span> gives exactly two paths, one of which always runs. <span class="k">if-elif-else</span> chains conditions and stops at the first True one: the rest are never tested, which is why order matters when the conditions overlap.</p>
+<p>Conditions can be chained with <span class="k">and</span> and <span class="k">or</span>, and negated with <span class="k">not</span>. Python does not have <span class="k">&amp;&amp;</span>, <span class="k">||</span> or <span class="k">!</span>. A conditional expression gives you an if in one line: <span class="k">bigger = a if a &gt; b else b</span>.</p>
+<p>Truth rules worth knowing: <span class="k">0</span>, <span class="k">0.0</span>, an empty string <span class="k">""</span>, an empty list <span class="k">[]</span> and <span class="k">None</span> all count as <span class="k">False</span> in a condition; any other number or non-empty sequence counts as True.</p>
+
+<h2>3.2 Loops in Python</h2>
+<p><span class="k">while</span> repeats while its condition stays true, so something inside it has to change or it never ends. <span class="k">for</span> repeats over a sequence: a string, a list, or the numbers produced by <span class="k">range()</span>.</p>
+<ul>
+<li><span class="k">range(5)</span> gives 0, 1, 2, 3, 4. <span class="k">range(1, 10)</span> gives 1 to 9. <span class="k">range(1, 10, 2)</span> steps by two. The stop value is always excluded.</li>
+<li><span class="k">break</span> leaves the loop immediately; <span class="k">continue</span> skips the rest of this pass and goes to the next one.</li>
+<li>Both loops can carry an <span class="k">else</span> branch. It runs when the loop finished normally and is skipped if <span class="k">break</span> fired. It is not "if the loop never ran".</li>
+<li><span class="k">for letter in "Python": print(letter, end="*")</span> walks a string character by character.</li>
+</ul>
+<p>An <span class="k">infinite loop</span> is a loop with no exit: <span class="k">while True:</span> with no break. You stop a runaway loop with Ctrl-C.</p>
+
+<h2>3.3 Logic and bit operations</h2>
+<p><span class="k">and</span> is true only if both sides are true. <span class="k">or</span> is true if either side is. <span class="k">not</span> flips the value. Precedence, tightest first: <span class="k">not</span>, then <span class="k">and</span>, then <span class="k">or</span>. Parentheses beat all of it, and you should use them.</p>
+<p><span class="k">and</span> and <span class="k">or</span> are <span class="k">short-circuit</span>: Python evaluates left to right and stops as soon as the answer is settled, so the right side of <span class="k">and</span> never runs when the left is False, and the right side of <span class="k">or</span> never runs when the left is True.</p>
+<p>Bitwise operators work on the individual bits of an integer. With x = 15 (0000 1111) and y = 16 (0001 0000):</p>
+<ul>
+<li><span class="k">&amp;</span> bitwise and: x &amp; y = 0</li>
+<li><span class="k">|</span> bitwise or: x | y = 31</li>
+<li><span class="k">~</span> bitwise not: ~x = -16 (the sign flips because of two's complement; it is not 240)</li>
+<li><span class="k">^</span> bitwise xor: x ^ y = 31</li>
+<li><span class="k">&gt;&gt;</span> right shift, divides by powers of two: y &gt;&gt; 1 = 8</li>
+<li><span class="k">&lt;&lt;</span> left shift, multiplies by powers of two: y &lt;&lt; 3 = 128</li>
+</ul>
+
+<h2>3.4 Lists</h2>
+<p>A <span class="k">list</span> is an ordered, mutable collection of comma-separated items in square brackets, and the items do not have to be the same type: <span class="k">my_list = [1, None, True, "a string", 256, 0]</span>. It is the first structure that can grow and shrink while the program runs.</p>
+<ul>
+<li>Indexing starts at 0. <span class="k">my_list[0]</span> is the first item, <span class="k">my_list[-1]</span> the last, <span class="k">my_list[-2]</span> the one before it. Asking for an index that does not exist is an error, not <span class="k">None</span>.</li>
+<li>Assignment replaces: <span class="k">my_list[1] = "?"</span>. <span class="k">insert(0, "first")</span> puts an item at a position and shifts the rest; <span class="k">append("last")</span> adds to the end.</li>
+<li><span class="k">del my_list[2]</span> removes one item; <span class="k">del my_list</span> deletes the name entirely.</li>
+<li><span class="k">len(my_list)</span> gives the number of items.</li>
+<li>Lists can be nested: <span class="k">[1, "a", ["list", 64, [0, 1], False]]</span>.</li>
+<li>A <span class="k">for</span> loop walks a list directly: <span class="k">for color in my_list:</span>.</li>
+</ul>
+
+<h2>3.5 Sorting: sort, reverse and bubble sort</h2>
+<p><span class="k">lst.sort()</span> sorts the list in place and returns <span class="k">None</span>; <span class="k">lst.reverse()</span> reverses it in place. Neither gives you a new list, so <span class="k">new = lst.sort()</span> leaves <span class="k">new</span> as <span class="k">None</span>. The function <span class="k">sorted(lst)</span> is the one that returns a new sorted list and leaves the original alone.</p>
+<p><span class="k">Bubble sort</span> is the algorithm the course walks through: compare each pair of neighbours and swap them when they are out of order, repeat passes until a pass makes no swaps. The flag version uses <span class="k">swapped</span> to stop early; the simple version runs <span class="k">len(my_list) - 1</span> comparisons per pass.</p>
+
+<h2>3.6 Operations on lists</h2>
+<p>This is the section with the trap everyone hits. <span class="k">list_2 = list_1</span> does <span class="k">not</span> copy the list. It makes both names point at the same list in memory, so deleting from one shows up in the other. To actually copy, use a slice: <span class="k">copy = colors[:]</span>, and <span class="k">colors[1:3]</span> copies part of it.</p>
+<ul>
+<li>Slices are <span class="k">list[start:end]</span>, end excluded. Either end can be left off: <span class="k">my_list[2:]</span>, <span class="k">my_list[:2]</span>, <span class="k">my_list[-2:]</span>.</li>
+<li>Negative indices work inside slices: <span class="k">sample[2:-1]</span> on [A,B,C,D,E] gives [C, D].</li>
+<li><span class="k">del my_list[1:3]</span> deletes a slice; <span class="k">del my_list[:]</span> empties the list but keeps the name.</li>
+<li><span class="k">in</span> and <span class="k">not in</span> test membership and return True or False.</li>
+<li>More methods: <span class="k">extend()</span> adds another list's items, <span class="k">remove(value)</span> deletes by value, <span class="k">pop()</span> removes and returns the last item, <span class="k">index(value)</span> finds a position, <span class="k">count(value)</span> counts occurrences.</li>
+</ul>
+
+<h2>3.7 Lists in advanced applications</h2>
+<p><span class="k">List comprehension</span> builds a new list from an old one in one line: <span class="k">[expression for element in list if conditional]</span>, which is exactly the same as a for loop with an if inside it. <span class="k">cubed = [num ** 3 for num in range(5)]</span> gives [0, 1, 8, 27, 64].</p>
+<p><span class="k">Nested lists</span> make tables: a 4x4 list of lists is a two-dimensional array, and <span class="k">table[0][0]</span> reaches the first cell. You can nest as deep as you like, a three-dimensional list is a cube, and you index it the same way, one bracket per dimension.</p>
+
+<h2>Exam traps worth knowing</h2>
+<ul>
+<li><span class="k">=</span> assigns, <span class="k">==</span> compares. Reading a question too fast is how this one is lost.</li>
+<li><span class="k">range(5)</span> is 0 to 4. The stop value is never included, and <span class="k">range(1, 2)</span> is one number, not two.</li>
+<li><span class="k">~x</span> is <span class="k">-x - 1</span>, so ~15 is -16. It is not the bit pattern read as unsigned.</li>
+<li><span class="k">sort()</span> and <span class="k">reverse()</span> change the list and return <span class="k">None</span>; <span class="k">sorted()</span> returns a new list.</li>
+<li><span class="k">list_2 = list_1</span> is a second name, not a copy. Slices copy.</li>
+<li>A slice's end index is excluded, and negative indices count from the end inside slices too.</li>
+<li>The <span class="k">else</span> on a loop is skipped by <span class="k">break</span>, so it does not mean "the loop ran".</li>
+<li><span class="k">and</span> binds tighter than <span class="k">or</span>; <span class="k">not</span> binds tighter than both.</li>
+<li>An index past the end raises an error instead of returning <span class="k">None</span>, and <span class="k">my_list[5]</span> on a five-item list is past the end because counting starts at 0.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>Every agent loop you build is this module. A <span class="k">while</span> with a condition that a tool result can flip is the shape of a retry loop, and forgetting to change the thing the condition tests is exactly the infinite loop the course warns about. <span class="k">break</span> is how you exit when the answer has arrived and <span class="k">continue</span> is how you skip a bad record without stopping the run. Comparison and logic operators are the guard clauses that decide whether a model's output is safe to act on, and short-circuit evaluation is why <span class="k">if items and items[0] == "ok"</span> is safe on an empty list. Lists are the queue of tasks, the batch of rows, the history you keep; the copy trap is the bug that silently corrupts a batch because two steps shared one list, and slicing is how you take a window of it without touching the original. Bitwise operators turn up whenever you read flags, permissions or a packed status field.</p>
+
+<h2>The spoken answer</h2>
+<p>Python decides with comparison operators, equal equal for equality and a single equals for assignment, and the if statement runs a block when its condition is true, with else for the other path and elif to chain conditions in the order you want them tested. Loops repeat work: while repeats while a condition holds, for walks a sequence or the numbers from range, where the stop value is excluded, and break exits a loop while continue skips to the next pass, and a loop can carry an else that runs only if break never fired. Logic operators are and, or and not, with not binding tightest and or loosest, and they short-circuit so the right side may never run, while bitwise operators like ampersand, pipe, caret, tilde and the two shifts work on the individual bits of an integer. A list is an ordered mutable collection in square brackets, indexed from zero with negative indices counting from the end, sliced with start and end where the end is excluded, and the important trap is that assigning one list to another name does not copy it, it points both names at the same list, so a slice with empty brackets is how you copy. Sorting in place is sort and reverse, which return None, while sorted returns a new list, and list comprehensions build a new list from an existing one in a single line.</p>
+<p><span class="k">Do not say</span> that <span class="k">=</span> compares, that range includes its stop value, that assigning a list to a new name copies it, or that <span class="k">sort()</span> returns the sorted list. Each of those is a wrong answer the module test asks about directly.</p>
+
+<p class="foot"><a href="index.html">All modules</a></p>
+</body></html>
