@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python Essentials 1 module 4 - Functions, tuples, dictionaries and exceptions</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 4: Functions, Tuples, Dictionaries, Exceptions and Data Processing</h1>
+<p class="lead">The module that turns a script into a program: your own functions, where variables live, two new data structures, and what to do when something goes wrong.</p>
+
+<h2>What the module teaches</h2>
+<p>Seven sections. How to define and call your own functions, how data goes in through parameters and comes back out through return, where variables are visible (scope and the global keyword), multi-parameter functions and recursion, tuples and dictionaries, and exception handling with try-except. It is the last module before the final project, and the final exam leans on it heavily because every question about "what does this function print" comes from here.</p>
+
+<h2>4.1 Functions</h2>
+<p>A <span class="k">function</span> is a named block of code that runs when you call it. It makes code reusable, organised and readable, and it means a change happens in one place instead of five. Four kinds exist in Python: <span class="k">built-in</span> functions such as <span class="k">print()</span> and <span class="k">input()</span>, functions from pre-installed modules (module 2 of Python Essentials 2), <span class="k">user-defined</span> functions you write, and lambdas (also later in the course).</p>
+<p>The syntax is <span class="k">def name(optional parameters):</span> followed by an indented body. Defining it does not run it; only the call does. <span class="k">message()</span> runs the body, and a function with parameters is called the same way with values inside the brackets.</p>
+<p>Two errors the section quiz asks about directly. Calling a function before its definition raises <span class="k">NameError</span>, because Python reaches the call before it has read the def. Calling it with the wrong number of arguments raises <span class="k">TypeError</span>: <span class="k">hi(5)</span> on a function defined as <span class="k">def hi():</span> takes no arguments.</p>
+
+<h2>4.2 How functions communicate with their environment</h2>
+<p>Information goes in through <span class="k">parameters</span>, and a function can have as many as you need. There are three ways to pass arguments:</p>
+<ul>
+<li><span class="k">Positional</span>: the order decides which value lands where. <span class="k">subtra(5, 2)</span> prints 3, <span class="k">subtra(2, 5)</span> prints -3.</li>
+<li><span class="k">Keyword</span> (named): the name decides, so order stops mattering. <span class="k">subtra(b=2, a=5)</span> still prints 3.</li>
+<li>A <span class="k">mix</span>: <span class="k">subtra(5, b=2)</span> prints 3.</li>
+</ul>
+<p>The rule that produces most of the exam's syntax-error questions: <span class="k">positional arguments must not follow keyword arguments</span>. <span class="k">subtra(a=5, 2)</span> is a <span class="k">SyntaxError</span>. And once a parameter has a default, every parameter after it must have one too: <span class="k">def add(a, b=2, c)</span> is a <span class="k">SyntaxError</span> for the same reason, a non-default argument after a default one.</p>
+<p>Default values are written in the definition: <span class="k">def name(first_name, last_name="Smith")</span>. Calling <span class="k">name("Andy")</span> gives "Andy Smith"; passing the second value replaces the default. The quiz's James Bond questions test this: <span class="k">intro(b="Sean Connery")</span> on <span class="k">def intro(a="James Bond", b="Bond")</span> prints "My name is Sean Connery. James Bond." because a keeps its default and b is replaced.</p>
+
+<h2>4.3 Returning a result from a function</h2>
+<p><span class="k">return</span> sends a value back to the caller and ends the function immediately. <span class="k">def multiply(a, b): return a * b</span> then <span class="k">print(multiply(3, 4))</span> prints 12. A function with a bare <span class="k">return</span>, or with no return at all, gives back <span class="k">None</span>.</p>
+<p>The difference between printing and returning is the point of the section. <span class="k">wishes()</span> that prints "My Wishes" and returns "Happy Birthday" shows only "My Wishes" when called as a statement; wrapping it in <span class="k">print(wishes())</span> shows both. A function that prints has produced output, not a value, so you cannot do arithmetic with it.</p>
+<p>A list can be an argument and a list can be a result. <span class="k">hi_everybody(my_list)</span> loops over a list passed in. <span class="k">create_list(n)</span> builds an empty list, appends in a loop, and returns it. A function that falls off the end without returning gives <span class="k">None</span>, which is why a conditional that only returns inside <span class="k">if</span> and <span class="k">elif</span> prints <span class="k">None</span> for the case that matches neither.</p>
+
+<h2>4.4 Scopes in Python</h2>
+<p>A variable defined outside a function is visible inside it, unless the function defines a variable with the same name, in which case the inside one wins and the outside one is untouched. A variable defined inside a function exists only there: using it outside raises <span class="k">NameError</span>.</p>
+<ul>
+<li><span class="k">var = 2</span> outside, <span class="k">def mult_by_var(x): return x * var</span> called with 7 gives 14.</li>
+<li>Same function with <span class="k">var = 5</span> inside gives 35, and the outside var is still 2.</li>
+<li><span class="k">global var</span> inside the function makes assignments change the global one: after calling a function that sets <span class="k">global var</span> to 5, printing var outside shows 5.</li>
+</ul>
+<p>The quiz's four questions are all one pattern: a local assignment shadows the global, so <span class="k">fun()</span> printing 2 followed by <span class="k">print(a)</span> printing 1 means there was no <span class="k">global</span>. Add <span class="k">global a</span> and the outside value changes too.</p>
+
+<h2>4.5 Multi-parameter functions and recursion</h2>
+<p>The section works through real examples: BMI calculator, unit converter, triangle tester, triangle area, factorial and Fibonacci. The idea that matters is <span class="k">recursion</span>: a function that calls itself. It needs a <span class="k">base case</span>, the condition that stops it making further calls. <span class="k">factorial(n)</span> returns 1 when n is 1 and otherwise returns <span class="k">n * factorial(n - 1)</span>.</p>
+<p>Without a base case Python does not run forever, it raises <span class="k">RecursionError: maximum recursion depth exceeded</span>. Recursion gives clean, small code and costs memory, so it is a trade, not a default.</p>
+<p>The trace question to expect: <span class="k">def fun(a): return 3 if a &gt; 30 else a + fun(a + 3)</span>, called with 25, gives 25+28+31 then 3, which is 56. Follow the calls down to the base case and add on the way back up.</p>
+
+<h2>4.6 Tuples and dictionaries</h2>
+<p>A <span class="k">tuple</span> is an ordered, <span class="k">immutable</span> collection in round brackets. Think of it as a list you cannot change. Items can be of different types and a tuple can hold lists and other tuples.</p>
+<ul>
+<li>Empty tuple: <span class="k">()</span>. One-element tuple needs a comma: <span class="k">("one",)</span> or <span class="k">"one",</span>. Without the comma, <span class="k">my_tuple = 1</span> is an int, not a tuple.</li>
+<li>Indexing works like a list: <span class="k">my_tuple[3]</span>. Assignment does not: <span class="k">my_tuple[2] = "guitar"</span> raises <span class="k">TypeError</span>.</li>
+<li><span class="k">del my_tuple</span> deletes the whole tuple and the name, so using it afterwards is <span class="k">NameError</span>.</li>
+<li>You can loop over it, use <span class="k">in</span> and <span class="k">not in</span>, take <span class="k">len()</span>, join with <span class="k">+</span> and repeat with <span class="k">*</span>, and convert with <span class="k">tuple()</span>.</li>
+</ul>
+<p>A <span class="k">dictionary</span> is a set of <span class="k">key: value</span> pairs in curly brackets. Changeable, and ordered since Python 3.6. It is the structure for lookups by name rather than by position.</p>
+<ul>
+<li>Read by key: <span class="k">d["gleba"]</span>, or with a fallback: <span class="k">d.get("woda")</span>. <span class="k">get()</span> returns <span class="k">None</span> for a missing key; the square-bracket form raises <span class="k">KeyError</span>.</li>
+<li>Change: <span class="k">d["zamek"] = "lock"</span>. Add: same syntax on a key that does not exist yet. <span class="k">update()</span> adds a set of pairs at once.</li>
+<li>Remove: <span class="k">del d["Adam"]</span> for one key, <span class="k">popitem()</span> for the last one, <span class="k">clear()</span> for everything.</li>
+<li>Loop over keys with <span class="k">for key in d</span>, over pairs with <span class="k">for key, value in d.items()</span>. <span class="k">keys()</span> and <span class="k">values()</span> give those views.</li>
+<li><span class="k">in</span> tests keys, not values. <span class="k">len()</span> counts pairs.</li>
+</ul>
+
+<h2>4.7 Exceptions</h2>
+<p>Two kinds of error. A <span class="k">syntax error</span> is a parsing failure: the program never starts, and the arrow points at the character the parser could not get past (a missing quote, a missing bracket). An <span class="k">exception</span> is a statement that is legal to parse but fails while running: <span class="k">print(1/0)</span> gives <span class="k">ZeroDivisionError</span>. The last line of the traceback names the exception type; the lines above it show where it happened.</p>
+<p><span class="k">try-except</span> handles an exception instead of dying. The <span class="k">try</span> block runs, and if an exception fires the rest of it is skipped and the <span class="k">except</span> block runs, then the program carries on after the block. A bare <span class="k">except:</span> catches anything, which is why it belongs last.</p>
+<ul>
+<li>Several named except branches: <span class="k">except ValueError</span>, <span class="k">except ZeroDivisionError</span>, then a general one. Only the first match runs. A type can only be named once.</li>
+<li>One clause for several types: <span class="k">except (ValueError, ZeroDivisionError):</span>.</li>
+<li>Exceptions worth naming: <span class="k">ZeroDivisionError</span>, <span class="k">ValueError</span>, <span class="k">TypeError</span>, <span class="k">AttributeError</span>, <span class="k">SyntaxError</span>, and <span class="k">KeyboardInterrupt</span> for Ctrl-C.</li>
+</ul>
+<p>The quiz's trap: <span class="k">value = input(...)</span> then <span class="k">print(10/value)</span> raises <span class="k">TypeError</span>, not ZeroDivisionError, because <span class="k">input()</span> returns a string and dividing a number by a string is a type error. <span class="k">int(input())</span> is what turns it into a number that can hit <span class="k">ZeroDivisionError</span>.</p>
+<p>The section closes on debugging: print statements to see the values, reading the code out loud or asking someone else, isolating the broken fragment, testing functions with predictable arguments, commenting out what hides the problem, and coming back later with fresh eyes.</p>
+
+<h2>Exam traps worth knowing</h2>
+<ul>
+<li><span class="k">print()</span> in a function gives <span class="k">None</span> as the result. A question asking what a function returns is not asking what it printed.</li>
+<li>A bare <span class="k">return</span> returns <span class="k">None</span>, and so does a function with no return at all.</li>
+<li>Positional after keyword is a <span class="k">SyntaxError</span>, and a non-default parameter after a default one is too.</li>
+<li><span class="k">global</span> is required to change a global from inside a function; reading it needs nothing.</li>
+<li>A one-element tuple needs the comma: <span class="k">(1,)</span>. <span class="k">(1)</span> is just 1.</li>
+<li>Tuples are immutable, so item assignment raises <span class="k">TypeError</span>; a dictionary's missing key with square brackets raises <span class="k">KeyError</span>, with <span class="k">get()</span> it returns <span class="k">None</span>.</li>
+<li><span class="k">input()</span> always gives a string, so arithmetic on it raises <span class="k">TypeError</span> before any division by zero can happen.</li>
+<li>Recursion without a base case raises <span class="k">RecursionError</span>, not an infinite loop.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>Functions are the unit of everything you build: one function per tool call, one per step in an agent loop, so a change happens once and the rest of the system does not care. Parameters with defaults are how a workflow gets a sane path when nobody passes anything, and the keyword-versus-positional rule is why calling a tool with named arguments is safer than trusting order. <span class="k">return</span> versus <span class="k">print</span> is the difference between a step that hands a result to the next step and one that only looks like it did, which is exactly the bug that makes an agent chain go quiet. Scope is the reason two steps can hold a variable with the same name and not fight, and the reason a <span class="k">global</span> is the thing to avoid when you want a step you can test on its own. Tuples are what you use for values that must not change under you, a record, a fixed pair, a key in a set; dictionaries are every config, every JSON payload, every mapping from a name to a thing, and <span class="k">get()</span> is how you read a field that may not be there without crashing. try-except is the shape of every retry and every guard around a model call or a flaky API: catch the specific failure, say something useful, and keep the run alive instead of taking the whole job down.</p>
+
+<h2>The spoken answer</h2>
+<p>A function is a named block of code that runs when you call it, defined with def, taking information in through parameters and giving a result back with return, and a function with no return, or a bare return, gives back None. Arguments can be passed by position or by name, and a positional argument cannot follow a keyword one, and once a parameter has a default every parameter after it must have one too. A variable defined outside a function is visible inside it unless the function defines one with the same name, and changing the outside one from inside needs the global keyword, while a variable defined inside a function does not exist outside it. A function can call itself, which is recursion, and it needs a base case or Python raises RecursionError. A tuple is an ordered immutable collection in round brackets, so you can index it but not change an item, and a one-element tuple needs a trailing comma, while a dictionary is a set of key value pairs where you look things up by key, get returns None for a missing key and square brackets raise KeyError. Errors come as syntax errors, which stop the program before it starts, or exceptions, which happen while running, and try except lets you catch a specific one, name several branches with the general one last, and keep the program alive.</p>
+<p><span class="k">Do not say</span> that a function that prints returns the value, that <span class="k">(1)</span> is a tuple, that a tuple's items can be changed, that <span class="k">d["missing"]</span> returns <span class="k">None</span>, or that <span class="k">input()</span> gives you a number. Each of those is a wrong answer this module's test asks about directly.</p>
+
+<p class="foot"><a href="index.html">All modules</a></p>
+</body></html>
