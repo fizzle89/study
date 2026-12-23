@@ -101,6 +101,7 @@
 <li>A bare <span class="k">raise</span> re-raises the exception currently being handled. It is only legal inside an <span class="k">except</span> block.</li>
 <li><span class="k">assert expression</span> raises <span class="k">AssertionError</span> when the expression is false, zero, an empty string or <span class="k">None</span>. It is a guard against impossible data, not a replacement for validation.</li>
 </ul>
+<p>One trap worth knowing. <span class="k">print("5"/0)</span> raises <span class="k">TypeError</span>, not <span class="k">ZeroDivisionError</span>, because the left operand is a string. <span class="k">TypeError</span> is not under <span class="k">ArithmeticError</span>, so an <span class="k">except ArithmeticError</span> branch does not catch it and the exception falls through to the bare <span class="k">except</span>. The zero does not decide the exception. The types do.</p>
 
 <h2>2.8 Useful exceptions</h2>
 <ul>
