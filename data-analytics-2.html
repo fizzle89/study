@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Analytics Essentials module 2 - Getting started with Data Gathering and Investigation</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 2: Getting started with Data Gathering and Investigation</h1>
+<p class="lead">The module where the six steps stop being a diagram. What a dataset actually is, the three tools this course works in, and the vocabulary (variable, observation, data point) you need before you can say anything sensible about a table.</p>
+
+<h2>What the module teaches</h2>
+<p>Four sections. First the tools and the raw material: datasets, metadata, CSV, and why Excel, SQL and Tableau are the three you are expected to know. Second Excel itself, the parts of it a data analyst actually uses. Third the language of data: variables, observations, values, and the difference between categorical and numerical variables. Fourth a summary that restates the objectives and then quizzes them.</p>
+
+<h2>2.1 Tools for data understanding</h2>
+<p>A collection of data is a <b>dataset</b>. Datasets are either private, like a physician's patient dataset holding demographics, test results, diagnoses and appointment schedules, which only people with permission can use, or public, like the World Health Organization open data repository with health statistics for its 194 member countries, which anyone can download. Datasets often contain several related files in different formats, and the file that describes what the dataset holds and how it is formatted is its <b>metadata</b>. Metadata is the thing that tells you what you are looking at before you start.</p>
+<p><b>CSV</b> (comma separated values) is the most common format for packaging and exchanging data, and public datasets are often a set of related CSV files. They import straight into Excel for investigation.</p>
+<p>Three tools carry this course, and the quiz matches each one to its description:</p>
+<ul>
+<li><b>Excel</b> is the powerful general tool for quick data analysis. It is where most analysis starts and where most of the course's labs live.</li>
+<li><b>SQL</b> is the database management language analysts use to interact with data stored in relational databases.</li>
+<li><b>Tableau</b> is the visual analytics platform for exploring, analysing and managing data.</li>
+<li><b>Kaggle</b> is not a tool but a place: an online community for data scientists and machine learning enthusiasts to share ideas, get inspired, and compete on data science challenges.</li>
+</ul>
+
+<h2>2.2 Basic Excel concepts and features</h2>
+<p>This section is mostly hands-on, so what you need to hold onto is the small set of functions and the one import problem.</p>
+<ul>
+<li>Formatting cells, entering data, and the difference between a cell, a row, a column and a worksheet.</li>
+<li><b>SUM</b>, <b>MAX</b>, <b>MIN</b> and <b>AVERAGE</b> over a range, written as <code>=SUM(C2:C6)</code>. The quiz shows a result in a cell and asks which function produced it, so know what each one returns on the same range.</li>
+<li>Formulas use cell references, not typed numbers. The area of a triangle is half base times height, so with base in C2 and height in C3 the formula is <code>=C2*C3/2</code>.</li>
+<li>Conditional logic: <code>=IF(AND(C4&gt;50,C4&lt;100),C4,"")</code> returns the value in C4 when it is between 50 and 100, and an empty string when it is not. Read it as: both conditions must hold, otherwise show nothing.</li>
+<li>Importing a CSV is where people get caught. Excel splits records into columns on the <b>delimiter</b>, which for CSV is the comma, and it reads that from your Windows regional settings. If your region uses a different field separator or a different decimal symbol, Excel loads the file wrong and you override the separator in the import step.</li>
+</ul>
+
+<h2>2.3 Observations, variables and values</h2>
+<p>The vocabulary of a dataset, in the order the course builds it:</p>
+<ul>
+<li>A <b>variable</b> is a characteristic being measured or observed, anything that varies from one instance to another and can be measured.</li>
+<li>An <b>observation</b> is the recording of the values, patterns and occurrences for a set of variables. One observation is a record in a database or a row in a spreadsheet.</li>
+<li>A <b>data point</b> is the value, or set of values, for one observation.</li>
+<li>The collection of observations is the dataset.</li>
+</ul>
+<p>The course's example is a lost dog. Breed, colour, size and weight are the variables, because each can take multiple values. Every sighting adds a data point, and sightings that do not meet the criteria are discarded. The variables you keep depend on the purpose of the observation, which is the point: relevance decides the dataset, not availability.</p>
+<p>Every variable is either <b>categorical</b> or <b>numerical</b>:</p>
+<ul>
+<li><b>Categorical</b> variables put an instance in a group and hold a discrete qualitative value. <b>Nominal</b> categories have no order: gender, eye colour, type of animal. <b>Ordinal</b> categories have an order that matters: class rank (1st, 2nd, 3rd), or a satisfaction scale (dissatisfied, neutral, satisfied).</li>
+<li><b>Numerical</b> variables are measured. <b>Continuous</b> ones can take any value in a range, like weight or systolic blood pressure. <b>Discrete</b> ones are counted, like the number of visits or the number of users.</li>
+</ul>
+<p>Why the type matters: some analyses and some charts only work with certain variable types. A bar graph suits categorical data, a scatter plot lets you examine relationships between numerical variables. Choosing the wrong chart for the type is a beginner's mistake that a reviewer spots immediately.</p>
+
+<h2>The handful you would be asked</h2>
+<ul>
+<li>Define dataset, metadata and CSV, and give one private and one public dataset example.</li>
+<li>Match Excel, SQL, Tableau and Kaggle to what each one is for.</li>
+<li>Name the Excel functions for total, highest, lowest and average, and say what each returns on a range.</li>
+<li>Say what a delimiter is and why a CSV can import into the wrong columns.</li>
+<li>Define variable, observation, data point and dataset, in that order.</li>
+<li>Classify a variable as nominal, ordinal, continuous or discrete: eye colour is nominal, class rank is ordinal, number of users is discrete, sales volume is continuous.</li>
+<li>Say why variable type changes the analysis and the chart you choose.</li>
+</ul>
+
+<h2>Two things worth more than the rest</h2>
+<p>Metadata is the difference between a file and a dataset you can trust. Anyone can download a CSV; the analyst who reads the metadata first knows what the columns mean, what is missing, and whether the data answers the question at all. That habit is also what stops you presenting a chart of the wrong thing.</p>
+<p>Variable type is the fork in the road for everything after it. Get it wrong and the summary statistics are meaningless (averaging a nominal category), or the chart is unreadable (a scatter plot of eye colour). Decide the type before you touch the numbers.</p>
+
+<h2>Where this lands in your own work</h2>
+<p>This is the same distinction you already make when you instrument a product: an event stream is a dataset, its schema is the metadata, and the fields you keep decide what you can answer later. Categorical versus numerical is exactly the difference between a label you group by and a measurement you average, and it decides what a dashboard can show. The Excel functions are the arithmetic behind every metric in a product analytics view.</p>
+
+<h2>If someone asks you about this module</h2>
+<p>Three sentences: a dataset is a collection of data, usually several related files, and its metadata tells you what is in it and how it is formatted. Analysis works on observations of variables, where each observation is a row and each variable is either categorical (nominal or ordinal) or numerical (continuous or discrete). The tools are Excel for quick analysis, SQL for querying relational databases, and Tableau for visual analysis.</p>
+<p>One thing not to say: do not call Kaggle a tool. It is a community and a source of datasets and competitions, not something you analyse data in.</p>
+</body></html>
