@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Analytics Essentials module 4 - Transforming Data with Excel</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 4: Transforming Data with Excel</h1>
+<p class="lead">The hands-on module: get data into a shape Excel can work with, then calculate on it. Sorting, filtering, splitting and joining columns, conditional formatting, formulas, and pivot tables.</p>
+
+<h2>What the module teaches</h2>
+<p>Four sections. 4.1 sorting and filtering a range without breaking it. 4.2 adjusting data: splitting one column into two, highlighting values that meet a condition, and joining two tables with a lookup. 4.3 calculations: formulas, relative versus absolute references, the error codes Excel throws, and pivot tables. 4.4 the summary and the module quiz. Each section is a short video, a downloadable lab workbook and practice items, so the module is really learned in the spreadsheet.</p>
+
+<h2>4.1 Sorting and filtering</h2>
+<p>Sorting reorders rows by a column; filtering hides rows that fail a condition. Both work on a range with a header row, and both are on the Data tab. The one thing to keep in mind is that a filter hides rows rather than deleting them, so the totals under the table do not change until you look at what is visible.</p>
+<p><b>The practice item.</b> Asked for the quickest way to remove all the filters applied to a sheet, the course's answer is the <b>Filter button in the Sort &amp; Filter group</b> on the Data tab. It toggles filtering off for the whole range in one click. Clear All (Editing group) clears cell contents and formats, not filters, and Text to Columns and Data Validation do something else entirely.</p>
+
+<h2>4.2 Formatting and adjusting data</h2>
+<p><b>Splitting a column.</b> When one column holds two values, such as a name cell with first name and surname, Text to Columns splits it on a delimiter (space, comma, tab) or on a fixed width, writing the pieces into the adjoining cells. It is under Data &gt; Data Tools. The practice item shows a Name column and asks how to get surnames into column B: Text to Columns. CONCATENATE joins text, TRIM removes extra spaces, MATCH finds a position, none of them split.</p>
+<p><b>Conditional formatting.</b> Home &gt; Conditional Formatting changes a cell's look based on its value, so exceptions become visible without reading every row. The menu is a list of rule types: Highlight Cell Rules (greater than, between, text that contains, duplicate values, and so on), Top/Bottom Rules (top 10, above average), Data Bars, Color Scales and Icon Sets. To find duplicates in a selected range, the course's answer is <b>Highlight Cell Rules &gt; Duplicate Values</b>. Asked more generally what feature highlights cells that meet a condition, the answer is Conditional Formatting.</p>
+<p><b>Combining datasets.</b> Two tables are joined with a lookup. The modern form is an INDEX/MATCH pair entered as an array formula: INDEX returns a value from a table, MATCH finds the row number where the keys line up, and multiplying the conditions together with * makes MATCH test two columns at once. Read the course's example element by element: INDEX is the function; ProductSales is the table we pull from; ($A2=ProductSales[Country]) is the lookup value carrying the country; the * joins the two lookups; ($B2=ProductSales[Product]) carries the product description to match; and the trailing 3 is the column to return from the target table. The 0 as MATCH's third argument means exact match.</p>
+<p><b>The lab</b> for this section is Manipulate Data: combine data in a sheet, then apply conditional formatting.</p>
+
+<h2>4.3 Data calculations</h2>
+<p><b>Formulas versus functions.</b> A formula is something you build with operators; a function is a keyword Excel defines, such as AVERAGE or SUM. Every formula starts with = so Excel knows the cell holds a calculation and not text. If you leave the = off, =1+2 becomes the text 1+2.</p>
+<p><b>Relative and absolute references.</b> A relative reference moves with the formula: copy =L1/L7 one row down and it becomes =L2/L8. An absolute reference stays put, written with dollar signs, =$L$1/$L$7. You can fix only the column ($L1) or only the row (L$1). This is exactly what goes wrong when a pasted formula starts returning nonsense: the reference drifted.</p>
+<p><b>Functions worth knowing from the lab.</b> Text: CONCAT, LEN, LEFT, RIGHT, MID. Counting and averaging: COUNT, COUNTBLANK, COUNTA, COUNTIF, AVERAGEIF, MINIFS, MAXIFS. AVERAGEIF takes a range, a criteria and an average range, so =AVERAGEIF(A2:A20,"apple",B2:B20) averages only the apple rows. Close every bracket or Excel refuses the entry.</p>
+<p><b>The error codes, and what each one means.</b> #NULL the range in the formula is entered incorrectly. #DIV/0! dividing by an empty or zero cell. #N/A the formula points at an empty cell so there is nothing to compute. #REF! the reference is not accessible, such as a deleted sheet. #NUM! the formula itself is invalid. #NAME? a range name that does not exist. #VALUE! a function used incorrectly or arguments that are the wrong type. Learning these seven is the fastest way to debug a sheet, because the code names the fault.</p>
+<p><b>Pivot tables.</b> A pivot table summarises, analyses, explores and presents data without rewriting the source. Steps: start from a range with column headers, select it including the headers, Insert &gt; PivotTable (or Recommended PivotTables), accept New Worksheet, then drag fields into Filters, Columns, Rows and Values. Pivot charts add the visual layer. Two facts the practice items test: the first thing to do is <b>create or select the data</b>, not open the Insert tab; and the command lives under <b>Insert &gt; Tables</b>. One more that matters in real use: a pivot table does not refresh itself when the source data changes, you refresh it.</p>
+
+<h2>The handful you would be asked</h2>
+<ul>
+<li>Quickest way to remove every filter on a sheet: the Filter button in the Sort &amp; Filter group.</li>
+<li>Split first names and surnames out of one column: Text to Columns.</li>
+<li>Highlight cells that meet a condition, or find duplicates: Conditional Formatting, Highlight Cell Rules.</li>
+<li>What INDEX, MATCH, the * and the column number each do in a two-condition lookup.</li>
+<li>Difference between a formula and a function; why every formula starts with =.</li>
+<li>Relative versus absolute reference, and what $ does to a column or a row.</li>
+<li>Which error code means what, especially #DIV/0!, #REF!, #N/A and #NAME?.</li>
+<li>First step in building a pivot table, and where the command lives.</li>
+</ul>
+
+<h2>Two things worth more than the rest</h2>
+<p>The absolute reference is the one that costs people an afternoon. Any time a formula is going to be copied down or across and it must keep pointing at one cell, lock it with $. The symptom of forgetting is a column of results that drifts further from the truth the further down you go.</p>
+<p>Conditional formatting and pivot tables are the same idea from two directions: let the sheet show you the pattern instead of reading every row. Conditional formatting marks the exception in place; a pivot table aggregates the whole thing into a shape you can compare. Both are read-only views of the data, so neither damages the source.</p>
+
+<h2>Where this lands in your own work</h2>
+<p>Most of the data you will be handed arrives as a CSV or a spreadsheet export, and the first hour with it is this module: split the columns that were merged by a bad export, filter out the rows that are not real, format the exceptions so they surface, and join it to a second table on a key. The formula errors are the same ones you meet in any tool: the reference that drifted is the same bug as an index that moves in code. And a pivot table is the fastest way to answer a client question before deciding whether it deserves a dashboard.</p>
+
+<h2>If someone asks you about this module</h2>
+<p>Three sentences: this module is the practical side of preparing data, sorting and filtering a range, splitting and joining columns, and applying formulas and pivot tables to get answers out of it. The parts that carry weight are absolute versus relative references, because that decides whether a copied formula stays correct, and the error codes, because each one names what went wrong. Pivot tables are the summary tool: select the data with its headers, insert one, then drag fields into rows, columns and values, and refresh it when the source changes.</p>
+<p>One thing not to say: do not call a filter a delete. Filtering hides rows, the data is still there, and saying otherwise in an interview is the kind of slip that costs the answer.</p>
+</body></html>
