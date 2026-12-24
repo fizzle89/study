@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Analytics Essentials module 3 - Preparing and Cleaning Data for Analysis</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 3: Preparing and Cleaning Data for Analysis</h1>
+<p class="lead">The module that says out loud what every analyst learns the hard way: most of the work is getting the data into a state where it can be analysed at all.</p>
+
+<h2>What the module teaches</h2>
+<p>Five sections. First where data comes from and how to choose a source. Second structured data, the file types built for machines. Third unstructured data, which is most of what exists. Fourth data preparation: ETL and ELT, and what "dirty" data means. Fifth a summary and the quiz.</p>
+
+<h2>3.1 Sources of data</h2>
+<p>Selecting data means deciding what type of data you need and finding a source for it. The test is relevance to the original business question: if you are studying the demographics of people who bought Product X last year, use data about Product X, not data about the whole catalogue. The course's example is a producer judging a movie project from a book: they look at sales for that author and genre, the profitability of similar films and their release dates to pick a release window, and which actors and locations appear in recent successes to decide casting and production.</p>
+<p>The questions to ask of any source: what data points are needed, do I already have access or must I find a dataset, where are reliable and verifiable sources, how often is it collected and updated, how is it licensed and is there a cost, and is it in a format my tools can use or convert.</p>
+<p>Two kinds of data, and the distinction comes up in the quiz:</p>
+<ul>
+<li><b>Static data</b> is received and stored before analysis. The whole week of comments is stored, then analysed at the end of the week.</li>
+<li><b>Streaming data</b> is processed as each event arrives, and the results are used or stored immediately, usually as a live dashboard or as input to an automated function. Sensor readings processed in real time before storage are the standard example.</li>
+</ul>
+<p>Data preparation is not a small step: experts estimate it takes <b>50 to 80 percent</b> of the time in an analysis. Two reasons it is hard. Datasets from different sources are not always compatible, and data often needs converting to another type before it can be used, such as text that represents dates being turned into real dates so calculations and comparisons work.</p>
+<p>The common data types:</p>
+<ul>
+<li><b>String</b>: text, including letters, digits not used in calculation, punctuation and white space.</li>
+<li><b>Integer</b>: whole numbers with no decimals, often used to order or rank.</li>
+<li><b>Floating point</b>: numbers with decimal places, the usual type in statistical analysis.</li>
+<li><b>Date and time</b>: when an observation was made, and the format varies widely by source.</li>
+<li><b>Boolean</b>: TRUE or FALSE.</li>
+</ul>
+<p>Formats collide too. British and American English spell the same thing differently, so a search for travel modes has to look for both airplane and aeroplane. Dates are worse: ISO 8601 writes 2023-01-20T15:20:09, RFC 1123 writes Fri 20 Jan 2023 20:20:27 GMT, the American format writes 01/20/2023 3:20:09 PM. Everything has to be converted to one format before the analysis means anything.</p>
+
+<h2>3.2 Data in structured files</h2>
+<p><b>Structured data</b> is entered and maintained in defined fields within a file or record. It is easy for a computer to enter, classify, query and analyse. Its characteristics: a well-defined and organised structure; stored in tables with columns and rows; the content and format documented; organised into files, records and fields; searchable, sortable and queryable; and input controls that reduce invalid data.</p>
+<p><b>CSV</b> (comma separated values) is the universal plain text format. Columns are separated by a delimiter, which is usually a comma but can be a tab, a space, a colon or a semicolon, and rows are separated by the newline character. Each row is a record. CSVs import and export between spreadsheets, databases, analytics programs and visualisation tools. <b>JSON</b> (JavaScript Object Notation) and <b>XML</b> (Extensible Markup Language, similar to HTML) are the other two common plain text formats for data records. Converting data into one common format is how you combine sources.</p>
+<p>Types of structured files, which can be human-created or machine-generated: relational databases, logs, spreadsheets, sensor readings, transactional records. A <b>relational database</b> is a collection of tables connected by predefined relationships, where each column holds a certain kind of data and each field stores the value of an attribute.</p>
+
+<h2>3.3 Unstructured data</h2>
+<p><b>Unstructured data</b> is raw data with no predefined organisation and no fixed schema. It has no set way of being entered, grouped or analysed. Examples: photos, audio, video, web pages, blogs, books, journals, white papers, presentations, articles, email, wikis, word processing documents, plain text, and even a continuously streaming traffic camera feed.</p>
+<p>Unstructured data is most of what the internet holds, and it cannot go into a database without processing. The three ways to extract it:</p>
+<ul>
+<li><b>NoSQL databases and data lakes</b>: non-relational stores, and centralised repositories for raw data from IoT devices, websites, mobile apps and social media, holding real-time data in its original format.</li>
+<li><b>Web scraping</b>: an automated process that uses a bot or web crawler to find and obtain data.</li>
+<li><b>APIs</b> (application programming interfaces): standardised interfaces that let a program collect data automatically from a site or service.</li>
+</ul>
+<p><b>Big Data</b> is not just more rows. It requires a different approach to analysis, computing and storage, which is the distinction the quiz draws against traditional data.</p>
+
+<h2>3.4 Data preparation</h2>
+<p>Data is dirty when it has missing values, duplicates, wrong values, inconsistent formats or the wrong type. Making it usable usually means removing unwanted data, changing incorrect data, and filling in missing data.</p>
+<p>Two pipelines with the same three steps in a different order:</p>
+<ul>
+<li><b>ETL</b> (extract, transform, load): collect from many sources, transform, then load into a database. Transformation happens before loading because sources are so varied: one company's data sits in Word documents, spreadsheets, plain text, PowerPoints, emails and PDFs, another's in relational databases.</li>
+<li><b>ELT</b> (extract, load, transform): raw data skips transformation, lands in storage unstructured, and is transformed when it is used. ELT is used mainly for large amounts of unstructured data.</li>
+</ul>
+<p>Where each step sits: <b>extract</b> pulls the data out of its sources, <b>transform</b> fixes errors, supplies missing values and removes duplicates, <b>load</b> writes it into the target database. A question that describes correcting errors and de-duplicating is asking about transform.</p>
+<p>The Excel cleaning functions worth knowing: <code>=TRIM()</code> removes extra spaces, <code>=PROPER()</code> fixes capitalisation, and they combine as <code>=PROPER(TRIM(B2))</code> to turn " miCKey mOuSe " into "Mickey Mouse". <code>=LEN()</code> returns the length of the text in a cell, so <code>=MAX(LEN(A1:D1))</code> finds the longest string in a range, which is how you spot an outlier entry.</p>
+
+<h2>The handful you would be asked</h2>
+<ul>
+<li>Say what separates static data from streaming data, and give a streaming example: sensor readings processed in real time before storage.</li>
+<li>Name the five common data types and what each is for.</li>
+<li>Say why date and time formats have to be normalised, and name ISO 8601, RFC 1123 and the American format.</li>
+<li>List the characteristics of structured data, and name three types of structured file.</li>
+<li>Say which characters can act as a CSV delimiter: comma, tab, space, colon, semicolon.</li>
+<li>Define unstructured data, name three sources, and name the three ways of extracting it.</li>
+<li>Say what web scraping is: an automated bot or crawler that finds and obtains data.</li>
+<li>Say why Big Data needs a different approach to analysis, computing and storage.</li>
+<li>Explain ETL against ELT and say which step fixes errors, missing values and duplicates.</li>
+<li>Write an Excel formula that trims spaces and fixes capitalisation.</li>
+</ul>
+
+<h2>Two things worth more than the rest</h2>
+<p>Fifty to eighty percent of the time is preparation, so plan for it. A project that budgets a day for cleaning and finds it needs a week fails on the schedule, not the analysis. Choosing the right source, checking how often it updates and how it is licensed is part of that budget.</p>
+<p>ETL versus ELT is a design choice, not a fashion. If the data is structured and you know the transformations, transform first and keep the warehouse clean. If it is a flood of unstructured data, store it raw and transform on use, because you do not yet know every question you will ask.</p>
+
+<h2>Where this lands in your own work</h2>
+<p>This is the daily reality of running AI systems: the model is rarely the problem, the pipeline is. Streams versus batches, schema drift, timestamps in three formats, and missing values in an event feed are exactly the failure modes here. ETL is what an ingestion job does before a feature store, and ELT is what a data lake does when you keep raw events and transform at query time. The 50 to 80 percent figure is the honest answer to why data work takes longer than people expect.</p>
+
+<h2>If someone asks you about this module</h2>
+<p>Three sentences: data comes from sources that have to be chosen for relevance to the question, and it is either static, stored before analysis, or streaming, processed as it arrives. Data is structured when it lives in defined fields in tables, and unstructured when it is raw text, images, audio or video with no schema, which is why it needs data lakes, scraping or APIs to get at it. Preparation, which is most of the work, is the ETL or ELT pipeline: extract, then transform errors, duplicates and missing values, then load, or load raw first and transform on use.</p>
+<p>One thing not to say: do not call CSV or JSON "databases". They are plain text file formats; the database is what you load them into.</p>
+</body></html>
