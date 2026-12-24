@@ -102,6 +102,7 @@
 <li><span class="k">assert expression</span> raises <span class="k">AssertionError</span> when the expression is false, zero, an empty string or <span class="k">None</span>. It is a guard against impossible data, not a replacement for validation.</li>
 </ul>
 <p>One trap worth knowing. <span class="k">print("5"/0)</span> raises <span class="k">TypeError</span>, not <span class="k">ZeroDivisionError</span>, because the left operand is a string. <span class="k">TypeError</span> is not under <span class="k">ArithmeticError</span>, so an <span class="k">except ArithmeticError</span> branch does not catch it and the exception falls through to the bare <span class="k">except</span>. The zero does not decide the exception. The types do.</p>
+<p>How many branches run. However many <span class="k">except</span> branches follow one <span class="k">try</span>, at most one of them ever runs: the first whose type matches. None runs when the <span class="k">try</span> block raises nothing, or when what it raises matches no branch and there is no bare <span class="k">except</span>. So the correct way to say it is not more than one, never exactly one. "Exactly one" assumes an exception always happens, and most of the time it does not.</p>
 
 <h2>2.8 Useful exceptions</h2>
 <ul>
