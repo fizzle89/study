@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python Essentials 2 module 4 - Miscellaneous</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 4: Miscellaneous</h1>
+<p class="lead">The last module of the course, and the one that opens the machine: values produced lazily instead of built all at once, files read and written a character or a byte at a time, the operating system's own directories, and the two modules that keep time and calendars straight.</p>
+
+<h2>What the module teaches</h2>
+<p>Six sections. Generators, iterators and closures, then file streams and the modes you open them in, then real reading and writing of text and binary files, then the os module for directories, then datetime for dates and times, then calendar for months and weeks. The labs are a character frequency histogram, a sorted version of it, a students' results evaluator, a directory search and a weekday counter, so the notes keep those shapes.</p>
+
+<h2>4.1 Generators, iterators and closures</h2>
+<p>A generator produces a series of values and controls the iteration as it goes. You have used one since the first course: <span class="k">range()</span> is a generator. The difference from a function is the shape of the result: a function is invoked once and returns one value, while a generator is invoked repeatedly and hands back the next value each time, then signals that the series is finished.</p>
+<h3>The iterator protocol</h3>
+<p>An object that follows the iterator protocol is an iterator, and it has exactly two methods:</p>
+<ul>
+<li><span class="k">__iter__()</span> returns the object itself. Python calls it once, to start the iteration.</li>
+<li><span class="k">__next__()</span> returns the next value, and raises <span class="k">StopIteration</span> when there is nothing left.</li>
+</ul>
+<p>A <span class="k">for</span> loop calls <span class="k">__iter__</span> once, then <span class="k">__next__</span> over and over, and stops quietly when <span class="k">StopIteration</span> arrives. Writing an iterator by hand works, but the class has to carry the state of the iteration between calls, which makes the code long and hard to read.</p>
+<h3>yield</h3>
+<p><span class="k">yield</span> is the shortcut. A function that contains <span class="k">yield</span> is a generator: each <span class="k">yield</span> hands back a value and freezes every variable at that point, and the next call resumes from exactly there instead of starting again. Replace <span class="k">return</span> with <span class="k">yield</span> and the same function becomes a series. A generator must not be called explicitly as if it were a function: that returns the generator object, not the series. It is used in a <span class="k">for</span> loop, passed to <span class="k">list()</span>, or tested with <span class="k">in</span>.</p>
+<h3>List comprehensions and generators</h3>
+<ul>
+<li>A list comprehension builds a whole list in one expression: <span class="k">[x for x in range(5)]</span>.</li>
+<li>The conditional expression <span class="k">a if condition else b</span> picks one of two values. It is an operator, not an instruction, and it works inside a comprehension.</li>
+<li>Square brackets make a list, round brackets make a generator: <span class="k">(x for x in range(5))</span>. The list exists in memory; the generator produces values one at a time.</li>
+<li>The difference shows immediately with <span class="k">len()</span>: it works on the list, and on a generator it raises <span class="k">TypeError: object of type 'generator' has no len()</span>.</li>
+</ul>
+<h3>lambda and closures</h3>
+<p><span class="k">lambda parameters: expression</span> makes a function without a name, returning the value of the expression. It is useful where a small function is needed once, and it can still be assigned to a name if you want to call it later. A <span class="k">closure</span> is the other half of that idea: a function defined inside another function that keeps access to the enclosing function's variables after the outer function has returned, so the inner function carries its own private state.</p>
+
+<h2>4.2 Files: streams</h2>
+<p>A program never touches a file directly. It works through a stream, which is the abstract object the operating system gives it. Connecting a stream to a file is opening, and disconnecting is closing, so the first operation on a stream is always <span class="k">open()</span> and the last is <span class="k">close()</span>. Opening can fail: the file may not exist, the program may not be allowed to read it, or the system may already have too many streams open.</p>
+<ul>
+<li>The open mode declares what the stream will allow, and nothing else will work: <span class="k">r</span> reads only, <span class="k">w</span> writes only, <span class="k">a</span> appends, <span class="k">r+</span> reads and writes. Reading a write-only stream or writing a read-only one raises <span class="k">io.UnsupportedOperation</span>.</li>
+<li><span class="k">w</span> creates the file from scratch and destroys whatever was in it. <span class="k">a</span> keeps the contents and adds at the end.</li>
+<li>Add <span class="k">b</span> for binary: <span class="k">rb</span>, <span class="k">wb</span>. Text streams carry lines of characters; binary streams carry bytes and know nothing about lines.</li>
+<li>A stream behaves like a tape: reading or writing moves a head along it, and that position is the current file position.</li>
+<li>Paths: Windows uses backslashes, and backslash is Python's escape character, so a Windows path written normally gets mangled. Use a raw string, double the backslashes, or use forward slashes, which Python converts when the system needs it.</li>
+<li>Newlines: Unix ends a line with <span class="k">\n</span>, Windows with <span class="k">\r\n</span>. Python translates on the way in and out in text mode, so the program can be written once and work on both.</li>
+<li><span class="k">open(name, mode, encoding)</span> is the call. The mode and encoding may be omitted; the default is read in text mode.</li>
+</ul>
+
+<h2>4.3 Working with real files</h2>
+<p>Reading a text file, four ways, all correct:</p>
+<ul>
+<li><span class="k">read(n)</span> returns <span class="k">n</span> characters, or the whole file when called with no argument, or an empty string at the end of the file.</li>
+<li><span class="k">readline()</span> returns one complete line, or an empty string at the end.</li>
+<li><span class="k">readlines(n)</span> returns a list with one string per line, optionally reading at most <span class="k">n</span> bytes at a time.</li>
+<li>Iterating the file object directly gives one line per turn, which is the shortest version of all.</li>
+</ul>
+<p>Writing uses <span class="k">write(string)</span>, which adds no newline of its own, so you write the <span class="k">\n</span> yourself. The stream must be open for writing. <span class="k">write()</span> returns the number of characters written.</p>
+<p>Binary files need a container for raw bytes. <span class="k">bytearray(n)</span> makes a mutable array of <span class="k">n</span> bytes, all zero. It supports <span class="k">len()</span>, indexing and iteration, and every element is an integer from 0 to 255. Assigning something that is not an integer raises <span class="k">TypeError</span>; assigning an integer outside 0 to 255 raises <span class="k">ValueError</span>. Write it to a binary stream with <span class="k">write()</span> and read it back with <span class="k">readinto(buffer)</span>, which fills an existing bytearray and returns how many bytes it actually read.</p>
+
+<h2>4.4 The os module</h2>
+<ul>
+<li><span class="k">os.uname()</span> returns the system information on Unix: <span class="k">sysname</span>, <span class="k">nodename</span>, <span class="k">release</span>, <span class="k">version</span>, <span class="k">machine</span>. On Windows use <span class="k">platform</span> instead, and <span class="k">platform.system()</span> gives <span class="k">Linux</span>, <span class="k">Windows</span> or <span class="k">Java</span>.</li>
+<li><span class="k">os.mkdir(path)</span> makes one directory and raises <span class="k">FileExistsError</span> if it is already there. An optional mode argument sets permissions and some systems ignore it.</li>
+<li><span class="k">os.makedirs(path)</span> makes every directory in the path, so nested folders come in one call.</li>
+<li><span class="k">os.listdir(path)</span> returns the names inside a directory and leaves out <span class="k">.</span> and <span class="k">..</span>. With no argument it lists the current directory.</li>
+<li><span class="k">os.chdir(path)</span> changes the working directory, and <span class="k">os.getcwd()</span> returns the absolute path of the current one.</li>
+<li><span class="k">os.rmdir(path)</span> removes one empty directory; anything else raises. <span class="k">os.removedirs(path)</span> removes the directory and its subdirectories.</li>
+<li><span class="k">os.system(command)</span> runs a shell command as a string. On Windows it returns what the shell returned, on Unix the exit status, where 0 means success.</li>
+</ul>
+
+<h2>4.5 The datetime module</h2>
+<ul>
+<li><span class="k">date.today()</span> gives the local date. A <span class="k">date</span> object has three read-only attributes: <span class="k">year</span>, <span class="k">month</span>, <span class="k">day</span>.</li>
+<li><span class="k">date(year, month, day)</span> builds one. Year is 1 to 9999, month 1 to 12, day 1 to the last day of that month.</li>
+<li><span class="k">date.fromtimestamp(seconds)</span> converts a Unix timestamp, which counts seconds from 1 January 1970 00:00:00 UTC, the epoch. <span class="k">time.time()</span> gives the current one as a float.</li>
+<li><span class="k">date.fromisoformat('YYYY-MM-DD')</span> reads the ISO 8601 form, available since Python 3.7. Pad single-digit months and days with a zero.</li>
+<li><span class="k">date.replace(year, month, day)</span> returns a new date with the parts changed, since the attributes themselves cannot be assigned.</li>
+<li><span class="k">weekday()</span> returns 0 for Monday to 6 for Sunday. <span class="k">isoweekday()</span> returns 1 for Monday to 7 for Sunday.</li>
+<li><span class="k">time(hour, minute, second, microsecond, tzinfo, fold)</span> builds a time object. <span class="k">time.sleep(seconds)</span> pauses the program.</li>
+<li><span class="k">time.ctime(seconds)</span> turns a timestamp into a readable string, and with no argument uses the current time.</li>
+<li><span class="k">struct_time</span> is the tuple-like object the time module uses: index 0 is the year through index 8 for daylight saving, and the fields also have names like <span class="k">tm_year</span> and <span class="k">tm_isdst</span>. <span class="k">time.gmtime()</span> gives it in UTC, <span class="k">time.localtime()</span> in local time.</li>
+<li><span class="k">time.strftime(format, struct_time)</span> formats it, and <span class="k">time.strptime(string, format)</span> parses a string back into one.</li>
+<li><span class="k">datetime</span> combines both: <span class="k">datetime(year, month, day, hour, minute, second, microsecond, tzinfo, fold)</span>. <span class="k">now()</span> and <span class="k">today()</span> give the local date and time, <span class="k">utcnow()</span> gives UTC, and <span class="k">timestamp()</span> turns a datetime back into seconds since the epoch.</li>
+<li>Every one of these classes has <span class="k">strftime()</span>, which formats the object with a pattern of your own.</li>
+</ul>
+
+<h2>4.6 The calendar module</h2>
+<ul>
+<li>In this module Monday is 0 and Sunday is 6, the same numbering as <span class="k">date.weekday()</span>.</li>
+<li><span class="k">calendar.calendar(year)</span> returns the whole year as text and <span class="k">prcal(year)</span> prints it. The optional parameters are the column width (2), lines per week (1), spaces between months (6) and columns (3).</li>
+<li><span class="k">calendar.month(year, month)</span> returns one month as text, <span class="k">prmonth()</span> prints it.</li>
+<li><span class="k">calendar.setfirstweekday(day)</span> changes which day starts the week, and the constants <span class="k">MONDAY</span> through <span class="k">SUNDAY</span> are the values to pass.</li>
+<li><span class="k">calendar.weekday(year, month, day)</span> returns the weekday number of a date: 24 December 2020 gives 3, a Thursday.</li>
+<li><span class="k">calendar.day_abbr</span> holds the short weekday names; the width argument still cuts them to three characters at most.</li>
+<li><span class="k">calendar.isleap(year)</span> answers true or false, and <span class="k">calendar.leapdays(y1, y2)</span> counts the leap years in a range, counting up to but not including the second year.</li>
+<li>The classes are <span class="k">Calendar</span> for the raw data, <span class="k">TextCalendar</span> and <span class="k">HTMLCalendar</span> for output, and <span class="k">LocaleTextCalendar</span>, which takes a locale so months and weekdays come out in another language.</li>
+<li><span class="k">Calendar(firstweekday)</span> takes a number from 0 to 6. <span class="k">iterweekdays()</span> iterates the weekday numbers starting from the first weekday, so with Sunday first the first value is 6.</li>
+<li><span class="k">itermonthdates(year, month)</span> yields <span class="k">date</span> objects for the whole month plus the days before and after it needed to complete the first and last weeks. <span class="k">itermonthdays(year, month)</span> yields day numbers with 0 for those padding days. <span class="k">itermonthdays2</span> yields pairs of day and weekday, <span class="k">itermonthdays3</span> yields year, month, day, and <span class="k">itermonthdays4</span> adds the weekday.</li>
+<li><span class="k">monthdayscalendar(year, month)</span> returns a list of weeks, each a list of day numbers with 0 outside the month. <span class="k">monthdays2calendar</span> returns the same with the weekday number paired to each day.</li>
+</ul>
+
+<h2>Where this lands in your own work</h2>
+<p>This is the module that stops a script from being a toy. Generators are how you stream a large result instead of holding it in memory, which is the same reason a worker hands back rows rather than one giant list. File streams are the logging and export path, and the modes are the difference between appending a line and wiping yesterday's log. The os module is every deployment script you have ever run, and datetime and calendar are the whole of scheduling, retention windows and the "how many Mondays were in that month" questions that come up whenever you bill or report on a period.</p>
+
+<h2>If someone asks you about this module</h2>
+<p>Three sentences: a generator is a function that yields values one at a time and keeps its state between calls, which is what makes it cheaper than building a whole list. Files are opened through a stream with a mode that decides what you may do, text streams give you characters and lines while binary streams give you bytes, and a bytearray is the container for those bytes. The os module drives directories and shell commands, datetime and calendar handle every date, time and weekday question, and between them they cover most of what a real program does outside its own logic.</p>
+<p>One thing not to say: do not say opening a file with <span class="k">w</span> empties it only when you write. The truncation happens at open time, so the contents are gone before a single character is written.</p>
+</body></html>
