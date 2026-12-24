@@ -59,7 +59,7 @@
 <li><span class="k">os.mkdir(path)</span> makes one directory and raises <span class="k">FileExistsError</span> if it is already there. An optional mode argument sets permissions and some systems ignore it.</li>
 <li><span class="k">os.makedirs(path)</span> makes every directory in the path, so nested folders come in one call.</li>
 <li><span class="k">os.listdir(path)</span> returns the names inside a directory and leaves out <span class="k">.</span> and <span class="k">..</span>. With no argument it lists the current directory.</li>
-<li><span class="k">os.chdir(path)</span> changes the working directory, and <span class="k">os.getcwd()</span> returns the absolute path of the current one.</li>
+<li><span class="k">os.chdir(path)</span> changes the working directory, and <span class="k">os.getcwd()</span> returns the absolute path of the current one. <span class="k">os.mkdir()</span> does not move you anywhere: creating a directory leaves the working directory exactly where it was, so only <span class="k">chdir</span> calls count when you trace a path question.</li>
 <li><span class="k">os.rmdir(path)</span> removes one empty directory; anything else raises. <span class="k">os.removedirs(path)</span> removes the directory and its subdirectories.</li>
 <li><span class="k">os.system(command)</span> runs a shell command as a string. On Windows it returns what the shell returned, on Unix the exit status, where 0 means success.</li>
 </ul>
