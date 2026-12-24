@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Analytics Essentials module 5 - Analyze the Data Using Statistics</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 5: Analyze the Data Using Statistics</h1>
+<p class="lead">The analysis module: what the statistics are actually saying, which chart answers which question, and how to spot and fix the values that are lying to you.</p>
+
+<h2>What the module teaches</h2>
+<p>Six sections. 5.1 descriptive versus inferential statistics, and the three analyses big data leans on. 5.2 picking the right chart. 5.3 building charts in Excel. 5.4 finding outliers and deciding what they mean. 5.5 VLOOKUP and XLOOKUP for repairing a sheet. 5.6 the summary and the quiz. The thread through all of it: an analysis is only as good as your judgement about what the numbers represent.</p>
+
+<h2>5.1 Statistics: descriptive and inferential</h2>
+<p>Two branches. <b>Descriptive statistics</b> describe or summarise the values you have. A fitness tracker logs 10 days of steps and heart rate; the person hit their goal 6 days out of 10, so 60%; peak heart rate 140 bpm, average 72 bpm. That is description, and it is usually delivered as numbers or charts: totals, ranges, how often a value appears, trends.</p>
+<p>The limit matters more than the definition. Descriptive statistics describe the population you measured. They do not let you compare groups, draw conclusions about anything outside it, or predict. You cannot say the tracker's owner is unhealthy because they only hit their goal 60% of the time, and you cannot use their 10 days to predict anyone else's fitness.</p>
+<p><b>Inferential statistics</b> is what you do when the whole population is impractical to measure: take a representative sample, then collect, analyse and interpret it to generalise or predict something about the population. The practice item asks for the key criterion when choosing a sample, and the answer is that <b>the sample is representative of the population being studied</b>, not that it is large, not that it supports your hypothesis, and certainly not that it is exactly half the population.</p>
+<p><b>Three inferential analyses used in big data.</b> Cluster analysis finds groups of observations that are similar to each other. Association analysis finds co-occurrences of values across different variables. Regression analysis quantifies the relationship, if any, between variation in one or more variables. Knowing which name goes with which sentence is worth memorising, because the quiz matches them.</p>
+<p>Descriptive statistics also earn their place as a quality check on messy data. When data arrives from several sources with corrupted, incomplete or missing points, summarising it shows how much of the sample is usable and gives you a rule for dropping the rest.</p>
+
+<h2>5.2 Choosing the right visualization</h2>
+<p>Three questions decide the chart: how many variables are you showing, how many data points are in each, and is the data over time or a comparison at one moment.</p>
+<ul>
+<li><b>Line chart</b>: a continuous set of data, many points, showing a trend over time.</li>
+<li><b>Column chart</b> (vertical): compare the value of a specific data point across similar categories, such as average test scores for six classes.</li>
+<li><b>Bar chart</b> (horizontal): the same comparison when the category names are long, such as sales per representative with long names.</li>
+<li><b>Pie chart</b>: the composition of a static total, where the segments are percentages of 100%, such as a corporation's annual expenses.</li>
+<li><b>Scatter plot</b>: the distribution of a large number of data points, and the way to see outliers and the relationship between two variables, such as daily ice cream sales against outside temperature.</li>
+</ul>
+<p>The practice item on visualisations is a true/false trap: "visualisations cannot display outliers, making the data unreliable" is <b>false</b>. Showing outliers is exactly what a scatter plot or box plot is for.</p>
+
+<h2>5.3 Building the chart in Excel</h2>
+<p>Select the data, Insert, choose the chart type. Once the chart exists, the small <b>plus sign (+) icon</b> beside it is the Chart Elements control: it is where you switch legends, chart titles, axis titles and data labels on and off. The other two icons next to it do something different, the paintbrush handles chart style and colours and the funnel filters the data points shown. The practice items test exactly that split, so do not call the plus icon a style menu.</p>
+
+<h2>5.4 Outliers and anomalies</h2>
+<p>An <b>outlier</b> is a value or data point that varies significantly from the others, either much smaller or much greater. Some outliers are mistakes, some are the most important point in the data set, and the cleaning phase is where you decide which. In small data you can sort or filter to find them; in large data you use a scatter plot or a box plot.</p>
+<p>The judgement is the skill: an outlier that is an error distorts the results, an outlier that is real changes what the results mean. The exhibit question in this section shows a scatter plot with points off the trend line, and the inference to draw is that there are outliers in the data that could skew the results, not that the regression line is wrong.</p>
+
+<h2>5.5 VLOOKUP and XLOOKUP</h2>
+<p>VLOOKUP means vertical lookup: it searches a column in a table for a value and returns something from the same row in another column. Four pieces of information: the value to search for, the range to search, the column number to return, and whether to accept an approximate match (TRUE) or require an exact one (FALSE). Its limitation is built into its name: it searches the <b>leftmost</b> column of the range and cannot look to the left. Its default is approximate match, which is why leaving FALSE off is a common bug.</p>
+<p>XLOOKUP is the newer function: it can look in any column and return from any column, it defaults to exact match, and it is not backward compatible, so a workbook using it may not open correctly in older Excel versions. Either is acceptable in this course where both exist.</p>
+
+<h2>The handful you would be asked</h2>
+<ul>
+<li>What makes a sample usable: it is representative of the population.</li>
+<li>Descriptive versus inferential in one line each, and the three things descriptive statistics cannot do.</li>
+<li>Cluster, association, regression: match the name to the sentence.</li>
+<li>Which chart for trend over time, comparison across categories, long category names, parts of a whole, and distribution with outliers.</li>
+<li>What the plus icon on an Excel chart controls: chart elements, including legends, titles and data labels.</li>
+<li>What an outlier is, and why some outliers are errors and some are the finding.</li>
+<li>The four arguments of VLOOKUP and the two ways XLOOKUP differs: any column, exact match by default.</li>
+</ul>
+
+<h2>Two things worth more than the rest</h2>
+<p>The descriptive/inferential line is the one people blur in conversation. Descriptive summarises what you measured. Inferential claims something about people or things you did not measure. Every bad statistic you have read in a headline is usually an inferential claim made from data that only supported a descriptive one.</p>
+<p>The chart choice is decided before you open Excel. If you cannot say in one sentence what comparison the chart makes, no chart type will save it. Pie charts especially: they only work when the segments are parts of one total, and they fail the moment there are too many slices or the values are not proportions.</p>
+
+<h2>Where this lands in your own work</h2>
+<p>This is the module that turns a spreadsheet into an argument. When you report on a product or a campaign, you are doing descriptive statistics and the question is whether you are allowed to generalise from them; when you sample users, logs or tickets, you are doing inferential statistics and the sample's representativeness is the whole claim. The chart rules are the same rules that decide whether a dashboard gets read. And VLOOKUP/XLOOKUP is the repair tool for the joins you will do by hand on every export you are handed.</p>
+
+<h2>If someone asks you about this module</h2>
+<p>Three sentences: statistics splits into descriptive, which summarises the data you have, and inferential, which uses a representative sample to generalise about a larger population. The chart follows the question, a line for trend over time, columns or bars for comparing categories, a pie only for parts of a whole, and a scatter for distribution and outliers. Outliers are not automatically errors, they have to be investigated, because a real outlier changes the conclusion and a mistaken one corrupts it.</p>
+<p>One thing not to say: do not call an outlier "bad data". The course is explicit that an outlier can be the most valuable point in the set, and calling it bad data in an interview says you delete what you do not understand.</p>
+</body></html>
