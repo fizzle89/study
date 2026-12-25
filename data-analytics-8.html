@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Analytics Essentials module 8 - Introduction to Tableau</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 8: Introduction to Tableau</h1>
+<p class="lead">The visualisation tool module: what Tableau is for, how it reads a data set, and how single charts become one dashboard that answers a question.</p>
+<h2>What the module teaches</h2>
+<p>Three sections. 8.1 what Tableau is and which product is which. 8.2 building visualisations from a data set. 8.3 dashboards: static versus live data, the benefits, and the practices that make one readable. Each section pairs a short video with a practice item and a hands-on lab.</p>
+<p><b>One honest note on the labs.</b> Every lab in this module is written for Tableau Public Desktop, which has to be downloaded and installed on your own machine. The notes below cover what the labs teach, but the labs themselves were not run, because no desktop application is installed on your behalf. Nothing here claims otherwise. If you want the labs done, that is a download and an install on your own computer, roughly half an hour, and the practice items in these notes are what the module is assessed on.</p>
+<h2>8.1 What Tableau is, and which product</h2>
+<p>Tableau is a business intelligence tool. Its two jobs are making meaningful data visualisations and combining charts into interactive dashboards, which is exactly how the first practice item is worded: choose two, and the pair is those two. The wrong options describe things other tools do: generating computational solutions with formulas, managing and querying relational databases, and displaying data in a plain tabular format. Tableau reads data, it does not store or manage it.</p>
+<p>The product names matter because the quiz asks which one is free. Tableau Public is free to anyone, and it lets you build interactive visualisations and publish them to the web. Desktop is the paid authoring tool, Explorer is the browser-based version for organisations, and Prep is the data preparation tool. Public is also the one the labs use, which is why the labs ask you to register and download it.</p>
+<h2>8.2 Reading a data set and choosing the chart</h2>
+<p>Tableau infers the type of each column from its header, and the practice item tests the symbols: a # in front of a column name means Tableau recognises it as numeric. Dates show as a calendar icon and text as Abc. Getting the type wrong is what makes a chart refuse to plot or plot as a count instead of a sum.</p>
+<p>The chart choice is the same judgement as module 5, with Tableau&rsquo;s own options attached. To show which countries have the highest coffee production relative to where they are, the answer is a bubble map, because the question is geographic and the size of the bubble carries the value. A line chart is for change over time, a scatter plot for the relationship between two measures, and an area chart for a total that accumulates over a dimension.</p>
+<h2>8.3 Dashboards</h2>
+<p>A dashboard consolidates several views into one screen, so an audience compares and monitors them together instead of clicking between tabs. The course uses the dashboard in a car as the analogy: speed, fuel and warnings in one place, read at a glance.</p>
+<p>Static versus live is the distinction the practice item turns on. Static data is a screenshot or a snapshot: it gives a tightly controlled point-in-time story, and it starts losing value the moment it is taken. Live data updates automatically, which is what you want when the thing being watched changes often and someone has to act on it. A trend in ratings as they come in is live; a ten-year comparison of buying habits is not.</p>
+<p>The benefits: several sources on one screen, a dynamic interface a non-analyst can use, and filters and zoom that let a reader isolate the metric they care about. The best practices: know the audience and what they need, present relevant and clean data, pick visualisations that suit the data, use templates to save time, avoid cluttering the space with annotations and colours, and refine the design from feedback. The two-item practice question wants exactly two of those, and the pair is relevant clean data and refining the design from feedback.</p>
+<p>Building one: the New Dashboard icon sits at the bottom of the Tableau window, to the right of New Worksheet. Drag sheets from the left into the centre, as many as you want, with no limit. Each view stays linked to its worksheet, so editing either one updates the other.</p>
+<h2>The handful you would be asked</h2>
+<ul>
+<li>Two use cases for Tableau: meaningful visualisations and interactive dashboards.</li>
+<li>Which product is free: Tableau Public. Desktop is paid, Explorer is browser-based, Prep is for data prep.</li>
+<li>What a # in a Tableau column header means: numeric data.</li>
+<li>Which chart for geography and magnitude: a bubble map.</li>
+<li>Static versus live data, and one example where live is the right choice.</li>
+<li>Two dashboard best practices: clean relevant data, and refine from feedback.</li>
+<li>Where the New Dashboard icon is and that views stay linked to their worksheets.</li>
+</ul>
+<h2>Two things worth more than the rest</h2>
+<p>Tableau is a reading tool, not a database. The wrong answers in the first practice item are all jobs that belong to the database underneath: storing, querying, computing. Knowing that boundary is what stops you promising a dashboard can be the system of record.</p>
+<p>Live versus static is a decision about who acts. If nobody can act on the number before it changes, a snapshot is honest and cheaper. If someone has to respond while the number is moving, a static dashboard is a liability dressed as a report.</p>
+<h2>Where this lands in your own work</h2>
+<p>The dashboards you would build for your own products are exactly this shape: a handful of views on one screen, chosen for the decision they support, filtered to the segment that matters, and updated live where the number moves. Tableau Public being free also means a working dashboard can be a public link in a portfolio, which is a more convincing artefact than a screenshot of one.</p>
+<h2>If someone asks you about this module</h2>
+<p>Three sentences: Tableau is a business intelligence tool for building visualisations and combining them into interactive dashboards, and Tableau Public is the free version that publishes to the web. It reads a data set and infers each column type from its header, and the chart follows the question, a bubble map for geography and magnitude, a line for change over time, a scatter for the relationship between two measures. A dashboard puts several linked views on one screen, and the decision that matters is whether it shows live data, because a snapshot starts going stale the moment it is taken.</p>
+<p>One thing not to say: do not call Tableau a database or say it stores your data. It connects to data that lives somewhere else, and the first practice item in the module is built entirely on that distinction.</p>
+</body></html>
