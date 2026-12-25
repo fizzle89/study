@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Introduction to Data Science module 1 - Experience Analytics</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 1: Experience Analytics</h1>
+<p class="lead">Where data comes from, what type it is, and what an analyst actually does with it. This module is the vocabulary the rest of the course assumes: three sources of data, five data types, discrete against continuous, structured against unstructured, and then a long lab on pivot charts.</p>
+
+<h2>What the module teaches</h2>
+<p>Four sections. Where data comes from and why it gets visualised (1.1), how to describe a single value and a whole dataset (1.2), what businesses and aid organisations do with the analysis (1.3), and a summary (1.4). The teaching is mostly video with practice items after each one, and then the pivot-chart lab at the end of 1.3, which is the part you actually do rather than read.</p>
+
+<h2>1.1 What is data, and where does it come from</h2>
+<p>Data is any recorded fact you can analyse. The module sorts it by <span class="k">how it was obtained</span>, because that decides how much you can trust it and what you are allowed to do with it.</p>
+<ul>
+<li><span class="k">Volunteered data</span> is what a person hands over on purpose: a form, a survey, a chatbot asking for preferences, a profile they fill in. The person knows they are giving it.</li>
+<li><span class="k">Observed data</span> is recorded as a side effect of something the person did: a purchase, a click, a search, a page view, a journey logged by a sensor. Nobody sat down to report it.</li>
+<li><span class="k">Inferred data</span> is not collected at all, it is worked out: a prediction, a score, a segment, a likelihood produced from the other two by a model or an analyst.</li>
+</ul>
+<p>When a question asks you to name the source, do not look at the subject matter, look at <span class="k">who produced the value</span>. A person typed it in, so it is volunteered. A system logged an action, so it is observed. A model or an analyst calculated it, so it is inferred.</p>
+<p>The other idea in this section is why any of it gets drawn. Analysts visualise because a table of numbers does not show a pattern to a room of people, and a chart does. The course is blunt that the chart has to match the question: not every chart suits every dataset.</p>
+
+<h3>Choosing a chart</h3>
+<p>Four things decide it: how many <span class="k">variables</span> (the characteristics being measured) are being shown, how many <span class="k">data points</span> (units of information) sit in each one, whether the data shows <span class="k">change over time</span>, and whether the point is a comparison or a correlation between data points. Analysts normally sketch two or three chart types and keep the one that reads clearest.</p>
+<ul>
+<li>Change over time: a <span class="k">line chart</span>, with the time periods on the horizontal axis.</li>
+<li>Comparing a value across categories: a <span class="k">bar or column chart</span>, with the value axis starting at zero so the bar lengths stay honest.</li>
+<li>Each category as a share of the whole: a <span class="k">pie chart</span>, and only when the segments add up to 100%.</li>
+</ul>
+<p>The practice items in this section all follow that pattern: name the question, then pick the chart whose shape answers it. A column chart shows you which model sold most and how many of each; a pie chart shows you the share of total sales each model represents; neither one projects next year, and the questions are written so that mixing those up is the wrong answer.</p>
+
+<h2>1.2 Data is all around us</h2>
+
+<h3>Discrete against continuous</h3>
+<p><span class="k">Discrete</span> data is counted and lands on whole steps: the number of customers who bought a bike this month, the number of employees at a branch. <span class="k">Continuous</span> data is measured and can be any value in a range: litres of fuel used in a week, temperature, height, time taken. If the question has a "how many" answer, it is discrete. If it has a "how much" answer that could sensibly be 12.7, it is continuous.</p>
+
+<h3>The five data types</h3>
+<p>A data type is the label that tells an application how to treat a value, and the operations it is allowed to perform. This matters in analysis because you group, sort and calculate differently by type, and a column of mixed types breaks all three.</p>
+<ul>
+<li><span class="k">String</span>: text. Letters, symbols, punctuation, and numbers that are not used in arithmetic. Also whitespace. "hello world", "Building 153".</li>
+<li><span class="k">Integer</span>: whole numbers, no decimals or fractions. Used for counts, quantities and for ordering or ranking things. 0, 1, 2, 10,546.</li>
+<li><span class="k">Float</span> (floating point): numbers with decimal places. The type most statistical work runs on. 0.0003, 1.2, -3.67.</li>
+<li><span class="k">Date and time</span>: an instant expressed as a calendar date plus a time of day, which is how you record when an observation was made. Formats vary by source: <span class="k">YYYY-MM-DD</span> such as 2022-08-15, or <span class="k">YYYY-MM-DD hh:mm:ss</span> such as 2022-01-01 19:24:05.</li>
+<li><span class="k">Boolean</span>: true or false, normally capitalised so it is not mistaken for the string "true". Yes/1 and No/0 are also used. "15 is greater than 30" is False; "this user has a membership account" is Yes.</li>
+</ul>
+<p>The trap in the practice items is a number that looks numeric but is not: a phone number, a postcode, a building number. Those are strings, because nobody adds them up.</p>
+
+<h3>Structured against unstructured</h3>
+<p>Modern devices store far more, and far more kinds of, data than the first mobile phones did, and that variety is the problem the rest of the section is about. <span class="k">Structured data</span> has clearly defined types and a pattern, so it drops into rows and columns: sales records, airline reservation systems, inventory control. It lives in relational databases such as SQL databases, or in spreadsheets such as Excel. It is easy to search and analyse, and the course puts it at roughly <span class="k">10 to 20 percent</span> of the data being generated. <span class="k">Unstructured data</span> is everything else: video, photographs, audio, documents, email, free text. It holds the majority of what exists and needs different tools before it can be analysed at all.</p>
+
+<h3>Selecting relevant data</h3>
+<p>Relevance is decided against the question, not against the dataset. Start by writing down the question, then look at the available fields and ask which ones bear on it. In the workforce-wellness example, a field like the colour of the office door has no effect on wellness and is irrelevant; overwork plausibly does affect it and is relevant. Two fields can both be interesting and only one of them relevant, which is the distinction the practice item tests.</p>
+
+<h2>1.3 Business understanding</h2>
+<p>The section is one argument in three settings: the same analysis that helps a business sell more also helps an aid agency decide where to send resources, and both are the same activity.</p>
+<ul>
+<li><span class="k">Business.</span> A car dealership's analyst looks for when previous customers bought, how long they kept a car before replacing it, and how long before they came back for a service, then puts advertising where those patterns say the next buyer will be. The analysis is trend-finding in historical records, not prediction from nothing.</li>
+<li><span class="k">Humanitarian.</span> The UN Office for the Coordination of Humanitarian Affairs gathers and shares data so that resources, decisions and funding can be coordinated during a crisis, and the Humanitarian Data Exchange gives UN agencies, NGOs, governments and universities one place to share it. The point of predictive analytics here is to move effort from reacting after a disaster to acting before it. DrivenData runs public competitions, such as predicting earthquake damage from building location and construction, and publishes the winning solutions as open source.</li>
+<li><span class="k">Environment.</span> Climate work pulls from satellites, ocean temperature sensors, air quality sensors, crop yields and weather data. Public dashboards, including the IMF Climate Change Dashboard and the NOAA Global Climate Dashboard, are the same visualisation argument from 1.1 applied to a planetary dataset.</li>
+</ul>
+<p>The practice items here are chart-reading questions with a purpose: read a population-density chart and say which cities a research client should focus on, and notice when a bar chart makes cities with similar densities impossible to rank, which is the "make sure the visualisation carries the information the request needs" lesson again.</p>
+
+<h3>The pivot chart lab</h3>
+<p>Pivoting means grouping rows by the values in a column, so a flat table becomes a summary. You drag a field into the <span class="k">columns</span> drop zone to group by it, put a field into <span class="k">values</span> to count, sum or average it, and use <span class="k">rows</span> and <span class="k">filters</span> to break the summary down further. A pivot chart is that summary drawn.</p>
+<p>The lab walks three parts in the course's own in-browser pivot tool, not a desktop application:</p>
+<ul>
+<li>Part 1, clothing: group by colour, then by type, then count items by dragging the item field into values, then chart the counts by colour.</li>
+<li>Part 2, real datasets: count moons per planet, average radius, average country area per continent, total population per continent, average sleep hours by diet, and river length by outflow type.</li>
+<li>Part 3, the ice cream shop: count sales per flavour, average rating per flavour, then break ratings down by age group by dragging age into rows, and count transactions per flavour per day by using rows and columns together.</li>
+</ul>
+<p>The lesson running through all three is that a pivot answers only the question you grouped for. Vanilla selling best overall and rainbow rating highest among children are two different groupings of the same table, and neither one is visible until you choose it.</p>
+
+<h2>1.4 Summary</h2>
+<p>The module's own checklist: identify applications of data in daily life, compare and contrast the different types of data, and recognise what makes data relevant to a question. Everything above is those three, in order.</p>
+
+<h2>The handful you would be asked</h2>
+<ul>
+<li>Name the source of a value: volunteered, observed or inferred.</li>
+<li>Is a count discrete or continuous? Is a measurement?</li>
+<li>Which type is this column: string, integer, float, date-time or boolean?</li>
+<li>Is a phone number a number? No, it is a string.</li>
+<li>Which chart shows change over time, which compares categories, which shows share of a whole?</li>
+<li>What must the value axis of a bar chart start at? Zero.</li>
+<li>Roughly what share of generated data is structured, and where does structured data live?</li>
+<li>In a pivot table, which drop zone groups the rows, and which one aggregates?</li>
+</ul>
+
+<h2>Two things worth more than the rest</h2>
+<p>The first is that <span class="k">the question decides the data</span>. Relevance, chart type, pivot grouping, all three are answered by writing the question down first. Most wrong answers in this module come from picking the chart or the field that looks interesting rather than the one the question needs.</p>
+<p>The second is that <span class="k">a type is a promise about operations</span>. A column labelled integer promises you can add it up; a string column promises you can match it but not sum it. When a dataset misbehaves, the first thing to check is whether a column is the type you assumed.</p>
+
+<h2>Where this lands in your own work</h2>
+<p>This is the module that names what you already do when you look at a system. Logs are observed data, forms and intake questions are volunteered data, and the dashboards and summaries you build are inferred data. The structured/unstructured split is the reason a database query is cheap and a folder of call recordings is not, and the pivot lesson is the same move as grouping events by day and counting them before you draw a chart of what the system did.</p>
+
+<h2>If someone asks you about this module</h2>
+<p>Three sentences: data is either volunteered by a person, observed from what a system records, or inferred by a model, and that origin decides how far you can trust it. Every value has a type, and the type decides what you are allowed to do with it, which is why a count and a measurement are handled differently and why a phone number is text. Before drawing anything you decide what the question is, then pick the chart and the grouping that answer it, which is exactly what a pivot table does.</p>
+<p>One thing not to say: do not call structured data most of the data. It is roughly 10 to 20 percent of what is generated; the unstructured majority is the reason analysis takes work.</p>
+</body></html>
