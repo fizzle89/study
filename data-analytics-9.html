@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Analytics Essentials module 9 - Ethics and Bias in Data</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 9: Ethics and Bias in Data</h1>
+<p class="lead">The judgement module: the five ways an analysis goes wrong before the maths does, the regulations that decide what you may do with the data, and the security habits that keep it intact.</p>
+<h2>What the module teaches</h2>
+<p>Two sections. 9.1 bias in data analysis: five named biases, an exercise that makes you match scenarios to them, and the practices that keep them out. 9.2 the ethical and legal side: why personal data is protected, the regulations that govern it, the CIA triad, and a lab on the ethics of analytics.</p>
+<h2>9.1.1 The five biases</h2>
+<p><b>Confirmation bias.</b> You already expect a result, so you choose the data, the sources and the method that make that result likely. It is the most dangerous of the five because it feels like doing the analysis.</p>
+<p><b>Selection bias.</b> The data is incomplete or not representative of the population you are drawing conclusions about. The course example is seasonality: toy sales measured in the pre-holiday weeks are not a fair picture of the year. A survey run only in gyms and health food shops has the same problem, which is one of the matching scenarios.</p>
+<p><b>Interpretation bias.</b> You misread the question or the data. A high bounce rate means disinterest on most sites, but on a single-page status page the same number means nothing at all, so those pages have to come out of the data before you conclude anything.</p>
+<p><b>Information bias.</b> The data source itself only records part of the picture. Ad data counts people who clicked the ad and bought, and never the people who saw it and bought later by another route. Outliers are the other form: a handful of accounts streaming 24 hours a day drag the average watch time away from what the typical viewer does.</p>
+<p><b>Predictive bias.</b> Historical data collected under different conditions is used to predict the present. The course uses paper goods prices during COVID-19, predicted from pre-pandemic data, and a recruiting model trained on a workforce that was not diverse, which then favours applicants like the existing staff.</p>
+<h2>9.1.3 Keeping bias out</h2>
+<p>Five practices, and they are all cheap. Admit that bias exists and write your assumptions and hypothesis down before you start, so you cannot quietly move the target. Validate the sources and the method used to collect the data. Look at the larger pattern first, isolate outliers, and decide about them deliberately rather than deleting or keeping them by habit. Have someone else review the method and the data, because your own blind spot is invisible to you. Stay impartial and let the data change your conclusion.</p>
+<h2>9.2 Ethics, law and security</h2>
+<p><b>Why personal data is protected.</b> The practice item asks why participant data stays in secure, confidential records, and the answer is to protect the privacy of individuals and organisations that could be harmed by disclosure, not to stop participants editing their own data and not to give every officer access.</p>
+<p><b>The regulations.</b> Rules differ by country, and they change. The UN Conference on Trade and Development counted, at the end of 2021, 71% of countries with data security legislation, 9% with drafted legislation, 15% with none and 5% claiming they do not generate data. The GDPR is the strictest model most people meet: it governs how the personal data of people in the EU is processed and transferred, applies across sectors and to companies of any size handling EU data, and defines personal data broadly as anything relating to an identified or identifiable living person. PII, personally identifiable information, is any element or combination of elements that lets an individual be identified or inferred. The EU-US Data Privacy Framework is the transatlantic agreement that requires US companies to protect the personal data of Europeans. Copyright is the other half: check it before you use data you did not collect yourself.</p>
+<p><b>The CIA triad.</b> Confidentiality means only authorised people see the data, through authentication, encryption and access rules. Integrity means the data is accurate and unaltered, protected by file permissions, version control, consistency checks and hashing, where a hash is a fixed-length value computed from the data so a comparison after transfer proves nothing changed. Availability means authorised people can get to the data when they need it, which is backups, patching, hardware upkeep and protection against denial-of-service attacks. The matching exercise is simply: a plan against DoS attacks is availability, mandatory hash verification of downloads is integrity, and restricted access is confidentiality.</p>
+<h2>The handful you would be asked</h2>
+<ul>
+<li>Name each bias from a one-line scenario: confirmation, selection, interpretation, information, predictive.</li>
+<li>Why confidential records protect participants: privacy of people who could be harmed by disclosure.</li>
+<li>What PII is, and that GDPR covers anyone handling EU personal data.</li>
+<li>What the EU-US Data Privacy Framework does: US companies must protect Europeans personal data.</li>
+<li>The three parts of the CIA triad and one control for each.</li>
+<li>What hashing proves: the data was not altered in transit.</li>
+</ul>
+<h2>Two things worth more than the rest</h2>
+<p>Bias is a design problem, not a maths problem. Every one of the five is decided before a single calculation: which data you collected, from whom, when, and what you already believed. That is why the fix is writing the hypothesis down first and having someone else read the method.</p>
+<p>Confidentiality, integrity and availability are three different promises and you need all three. A perfectly private dataset that anyone can silently edit is worthless, and so is an accurate one nobody can reach when a decision is being made.</p>
+<h2>Where this lands in your own work</h2>
+<p>Every model you build sits on data someone collected for another reason, which is exactly the condition for selection and information bias. The practical habit: write down what the data does not cover before you report a number, because that sentence is what stops a plausible figure from becoming a wrong decision. On the legal side, knowing what counts as PII and which regime applies is the difference between a product you can ship in Europe and one you cannot.</p>
+<h2>If someone asks you about this module</h2>
+<p>Three sentences: this module is about the ways an analysis misleads before any calculation is wrong, with five named biases, confirmation, selection, interpretation, information and predictive, and a set of habits that keep them out. On the legal side, personal data is protected because disclosure can harm real people, GDPR is the strictest common model and applies to anyone handling EU data, and PII is anything that lets a person be identified. Security is summarised by the CIA triad, confidentiality for who may see it, integrity for whether it has been altered, and availability for whether the people who need it can reach it.</p>
+<p>One thing not to say: do not say bias is a data quality issue that cleaning fixes. The course is explicit that bias comes from how the data was chosen and read, and cleaning a biased sample leaves it biased.</p>
+</body></html>
