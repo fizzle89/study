@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Introduction to Data Science module 3 - AI and Machine Learning</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 3: Artificial Intelligence and Machine Learning</h1>
+<p class="lead">What AI is, what machine learning is underneath it, the three ways a model learns, the steps of building one, and how pattern recognition is trained and measured.</p>
+
+<h2>What the module teaches</h2>
+<p>Three sections. AI in everyday life and its definition (3.1), machine learning: the three learning approaches, the process, pattern recognition and the train/test split (3.2), and a summary (3.3). This is the module with the most testable definitions in the course, and the practice items are scenario matching, so learn each idea with an example attached.</p>
+
+<h2>3.1 AI fact and fiction</h2>
+<p><span class="k">Artificial intelligence</span> is the use of computer systems to perform tasks that formerly required human intelligence. The module's framing is practical rather than philosophical: AI is already in marketing, blogging, healthcare, agriculture, retail and fitness, and it completes those processes more efficiently and effectively than the manual version.</p>
+<p>The worked example is a recommendation: a classification algorithm looks at your profile, your own viewing history, and the history of customers with similar demographics, predicts what you are likely to enjoy, and recommends it. Nothing mystical, just classification over a large table of behaviour.</p>
+<p>3.1 also has a lab that explores a text-generation tool (CopyAI) for marketing copy, including its access options and pricing. It is an exploration exercise, not something the module grades on definitions.</p>
+
+<h2>3.2 Big data and machine learning</h2>
+<p><span class="k">Machine learning</span> is a subset of artificial intelligence, based on the idea that a system can learn from data, identify patterns, and make decisions with little or no human intervention. The summary adds a distinction worth knowing: machine learning is made of <span class="k">classifiers</span>, which categorise operations, and <span class="k">algorithms</span>, the techniques that organise and orient the classifiers.</p>
+
+<h3>The three learning approaches</h3>
+<ul>
+<li><span class="k">Supervised</span>: the model learns from labelled examples, data that already has the right answer attached. A facial recognition system trained on a large human-labelled dataset is supervised. It is also the only approach where the module's process includes a separate test dataset step.</li>
+<li><span class="k">Unsupervised</span>: there are no labels; the model finds structure on its own. A recommender that groups users with similar viewing patterns is clustering, so unsupervised.</li>
+<li><span class="k">Reinforcement</span>: the model learns by acting and getting feedback, adjusting from its own experience and results. A robot that builds its own adaptive control system from its own behaviour is reinforcement learning.</li>
+</ul>
+<p>Choosing one is not a matter of taste: the module says an organisation has to understand the available data (labelled or not) and the problem before picking a model.</p>
+
+<h3>The machine learning process</h3>
+<p>The module is explicit that this is rarely linear, and that trial and error is normal:</p>
+<ol>
+<li><span class="k">Data preparation</span>: clean it, transform it into a structured format, remove missing data and noisy or corrupted observations.</li>
+<li><span class="k">Learning data set</span>: the data used to train the model.</li>
+<li><span class="k">Test data set</span>: held back to evaluate performance, and only in the supervised case.</li>
+<li><span class="k">Choose an algorithm</span> based on the problem; extra pre-processing may be needed depending on which one.</li>
+<li><span class="k">Evaluate on the learning data</span>: if performance is acceptable, validate against the test data; if not, go back and try another model and algorithm.</li>
+<li><span class="k">Test on the test data</span>: performance on the training data does not transfer automatically. The more complex and fine-tuned the model, the higher the risk of <span class="k">overfitting</span>, meaning it cannot perform accurately on data it has never seen. Overfitting sends you back to the learning step.</li>
+<li><span class="k">Implement</span>: scale the solution to big data once it performs on test data.</li>
+</ol>
+
+<h3>Pattern recognition, and the 80/20 split</h3>
+<p>Pattern recognition uses machine learning algorithms to find patterns in digital data and then apply them to new data, in text, images or video. A description of a bird is a pattern; the classes are sparrow, robin, finch. With computer vision and image processing, the system extracts features from a photo and compares them against a database of known examples.</p>
+<p>The dataset is split: about <span class="k">80% training</span> to build the model, about <span class="k">20% testing</span> to measure its accuracy. Accuracy is reported as the share it gets right: seven birds correct out of ten is 70% accuracy.</p>
+<p>The module's use cases: fingerprint and facial unlock, speech recognition in Alexa, Google Assistant and Siri, rock and mineral detection and seismic array patterns, and biometric patterns for identifying tumours and cancer cells.</p>
+
+<h2>3.3 Summary</h2>
+<p>The module's own checklist: the basics of AI and machine learning, how big data is used by machine learning, and the impact of AI on the world. The reflection asks the question worth carrying: can these systems make mistakes, and what catches them before damage is done.</p>
+
+<h2>The handful you would be asked</h2>
+<ul>
+<li>Define AI, and define machine learning as a subset of it.</li>
+<li>Name the three learning approaches and match a scenario to one.</li>
+<li>Which approach needs labelled data? Supervised.</li>
+<li>Which approach has a separate test-set step in the process? Supervised.</li>
+<li>What is overfitting, and what does it force you to do? Retrain.</li>
+<li>What share of the data trains and what share tests? 80 and 20.</li>
+<li>A system gets seven of ten right: what is its accuracy? 70%.</li>
+<li>Classifiers against algorithms: categorising operations against the techniques that organise them.</li>
+</ul>
+
+<h2>Two things worth more than the rest</h2>
+<p><span class="k">The label decides the approach.</span> If the data has answers attached, supervised. If it does not, unsupervised. If the feedback only exists because the system acted, reinforcement. Almost every scenario question in this module is answered by asking which of those three sentences is true.</p>
+<p><span class="k">Accuracy on training data means nothing on its own.</span> The 80/20 split exists because a model can memorise the examples it was built from. Overfitting is the name for that, and the test set is the only honest measure.</p>
+
+<h2>Where this lands in your own work</h2>
+<p>This is the vocabulary for what you already run: classification over your own event data is supervised if you label outcomes, clustering of users or sessions is unsupervised, and anything that tunes itself from its results is reinforcement. The process list is the same shape as any build: prepare the data, split it, choose the method, measure honestly, and only then scale. The overfitting warning is the one to keep: a system that performs perfectly on the cases you built it from and poorly on new ones has not been tested.</p>
+
+<h2>If someone asks you about this module</h2>
+<p>Three sentences: AI is computer systems doing tasks that used to need human intelligence, and machine learning is the subset where a system learns from data and makes decisions with little human intervention. Models learn supervised from labelled examples, unsupervised by finding structure without labels, or by reinforcement from their own results. You build one by preparing the data, splitting it 80/20 into training and test sets, choosing an algorithm, and checking it on the test data so you catch overfitting before you scale it.</p>
+<p>One thing not to say: do not call machine learning the same thing as AI. It is a subset of it, and the module is precise about that.</p>
+</body></html>
