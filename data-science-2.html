@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Introduction to Data Science module 2 - Data Collection and Storage</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 2: Data Collection and Storage</h1>
+<p class="lead">What makes data "big", what data engineers actually do with it, and the pipeline that carries it from a source to a table someone can query.</p>
+
+<h2>What the module teaches</h2>
+<p>Three sections. What big data is and the four characteristics that define it (2.1), the data pipeline and the two ways data gets into it (2.2), and a summary (2.3). It is the shortest module in the course and the one with the most vocabulary per page: volume, velocity, variety, veracity, ingestion, transformation, storage, batch, streaming.</p>
+
+<h2>2.1 Understanding big data</h2>
+<p>Big data is the term for the massive volumes of digital data that are generated, collected and processed, and specifically for data that is <span class="k">moving too quickly, is too large, or is too complex</span> to be stored, processed or analysed with traditional storage and analytics tools. Social media postings and the product ratings on an e-commerce site are the module's own examples. The point of the definition is the word "traditional": the same dataset stops being big data the moment your tools can handle it.</p>
+
+<h3>The four Vs</h3>
+<p>Size alone does not make data big. The module names four characteristics, and the practice items are all "which V is this?" scenarios:</p>
+<ul>
+<li><span class="k">Volume</span>: the sheer amount. Terabytes and up, arriving faster than a single machine can hold.</li>
+<li><span class="k">Velocity</span>: the speed it arrives and the speed it has to be acted on. Sensors taking twenty to thirty readings a second that must be analysed immediately to catch a defect are a velocity example, not a volume one.</li>
+<li><span class="k">Variety</span>: the different forms it comes in at once. A film's reception gathered as ratings, reviews, social media comments and magazine articles in the same week is variety.</li>
+<li><span class="k">Veracity</span>: how far the data can be trusted. A retailer worried that unhappy customers review more often than happy ones is questioning veracity, not volume.</li>
+</ul>
+<p>Those definitions are the standard ones and the module's own wording lives in the click-to-open quadrants of figure 2.1.2, so read that figure once in the course itself. When a scenario is ambiguous, ask what the sentence is <em>worried</em> about: too much (volume), too fast (velocity), too many formats (variety), or not trustworthy (veracity).</p>
+
+<h3>Why the growth is happening, and what it buys</h3>
+<p>Three drivers: the spread of Internet of Things devices, wider internet access and broadband, and cheap storage. The benefit is that a large pool of data lets applications spot trends and comparisons and act on them, which is where recommendations and reliable predictions come from. The module's example is health care: robotics, smart medical devices, integrated software and virtual collaboration platforms, with computers detecting cancers from data drawn from millions of medical tests, and those systems then producing more data to improve the next round.</p>
+
+<h2>2.2 Understanding big data management</h2>
+<p>Data engineers are the people who make the data usable: they build the infrastructure that ingests it, cleans and transforms it, and stores it so the rest of the organisation can query it to answer business questions.</p>
+
+<h3>The pipeline</h3>
+<p>The module's picture is water through pipes, in three phases:</p>
+<ul>
+<li><span class="k">Ingestion</span>: getting the data in from its sources.</li>
+<li><span class="k">Transformation</span>: cleaning it, reshaping it, making it consistent.</li>
+<li><span class="k">Storage</span>: putting it where it can be queried and kept.</li>
+</ul>
+<p>The course also names the older three-letter version: <span class="k">ETL</span>, where Extract is ingestion, Transform is transformation, and Load is storage. Same three phases, different names.</p>
+
+<h3>Batch against streaming ingestion</h3>
+<ul>
+<li><span class="k">Batch</span>: a chunk of data taken from a server or database on a schedule, daily or weekly. A game company comparing subscription renewals against support tickets can batch it, because nobody needs the answer the second a ticket closes.</li>
+<li><span class="k">Streaming</span>: events arriving continuously from devices and services, handled as they arrive. A ride-share app combines historical data, live traffic and location tracking to give you the nearest driver, which only works as a stream.</li>
+</ul>
+<p>The test is whether a decision has to be made now. If the answer can wait until tonight, batch is cheaper and simpler. If the value expires in seconds, it is streaming.</p>
+<p>The lab for this section is an interactive widget where you build and test nine pipelines for nine clients. It runs in the course page, so nothing needs installing.</p>
+
+<h2>2.3 Summary</h2>
+<p>The module's own checklist: describe big data and its potential benefits, and explain the pipeline and the management techniques behind it. Everything above is those two.</p>
+
+<h2>The handful you would be asked</h2>
+<ul>
+<li>Name the four Vs, and match a scenario to one of them.</li>
+<li>What makes data "big" rather than merely large? It cannot be handled with traditional storage and analytics tools.</li>
+<li>Name the three phases of a data pipeline, and the ETL names for them.</li>
+<li>Batch or streaming: which one does a ride-share app need, and which does a weekly report need?</li>
+<li>What does a data engineer do that a data analyst does not? Builds and maintains the infrastructure; the analyst queries what the engineer made queryable.</li>
+<li>Give two drivers of data growth and one benefit.</li>
+</ul>
+
+<h2>Two things worth more than the rest</h2>
+<p><span class="k">The four Vs are questions, not labels.</span> Too much, too fast, too mixed, too untrustworthy. Learn them as four worries and the scenario questions answer themselves.</p>
+<p><span class="k">The pipeline is the same three phases every time</span>, whatever the vendor calls them. Ingest, transform, store; extract, transform, load. Once you can place a system's parts on that line, the vocabulary stops mattering.</p>
+
+<h2>Where this lands in your own work</h2>
+<p>This is the module that names the shape of the systems you build. Anything that pulls events from an API on a schedule is batch ingestion; anything that reacts to a webhook or a live feed is streaming. The transformation phase is where your cleaning and normalising code lives, and storage is the decision about what is kept, for how long, and in what shape. The veracity question is the one worth carrying into your own work: a metric that only gets written when something goes wrong is not a measure of health.</p>
+
+<h2>If someone asks you about this module</h2>
+<p>Three sentences: big data means data that is too large, too fast or too complex for ordinary storage and analysis tools, and it is described by volume, velocity, variety and veracity. Data engineers move it through a pipeline of ingestion, transformation and storage, the same three steps as extract, transform and load. Ingestion is either batch, when the answer can wait, or streaming, when it cannot.</p>
+<p>One thing not to say: do not say big data means a lot of data. Size is only one of the four characteristics, and the definition turns on the tools being unable to handle it.</p>
+</body></html>
