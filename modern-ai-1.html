@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Introduction to Modern AI module 1 - AI, machine learning, vision, translation, chatbots</title><link rel="stylesheet" href="style.css"></head><body>
+<p class="crumb"><a href="index.html">All modules</a></p>
+<h1>Module 1: Introduction to Modern AI</h1>
+<p class="lead">The vocabulary of the field, then four worked areas where it shows up: computer vision, machine translation, chatbots, and the words people use about generative AI. The course is video-led, and the definitions below are the course's own review boxes, which are the lines the assessment is built from.</p>
+
+<h2>What the module teaches</h2>
+<p>Six sections. What AI, machine learning and a model actually mean (1.0), then four applications in increasing order of how much language is involved: reading images (1.1), translating between languages (1.2), talking to a chatbot (1.3), and putting a chatbot to work on real tasks (1.4). The last section is the vocabulary list (1.5), which is short and is the most examinable page in the module.</p>
+
+<h2>1.0 AI, machine learning and models</h2>
+<p>Three words that get used as if they were one word, and the module separates them in order.</p>
+<ul>
+<li><span class="k">Artificial intelligence</span> is a field of research whose goal is getting machines to perform tasks that require intelligence.</li>
+<li><span class="k">Machine learning</span> is one way of doing that: a program is said to learn from experience E, with respect to a class of tasks T and a performance measure P, if its performance at tasks in T, measured by P, improves with experience E. Read it plainly: it gets better at the task by seeing more examples of the task, and you can measure that it got better.</li>
+<li><span class="k">A model</span> is a function that takes inputs and processes them into outputs. It learns from experience and feedback to update how it produces those outputs so it performs better at the task.</li>
+<li><span class="k">A parameter</span> is a number inside the model that can be updated to improve its performance. Training is the process of finding better numbers.</li>
+<li><span class="k">A neural network</span> is a category of machine learning model built from neurons grouped in layers. When people say <span class="k">deep learning</span>, they mean neural networks with many layers.</li>
+</ul>
+<p>The <span class="k">Turing Test</span>, from the Imitation Game, is the historical test of intelligence: if a machine can convince a human that it is also a human, it has passed, and can be said to demonstrate intelligence. It is worth knowing as a definition and worth being sceptical of as a measure, because it tests imitation in conversation and nothing else.</p>
+<p>The module's own study tip is to try Google's Teachable Machine, which is a training loop you can watch happen in a browser in about two minutes: you give it examples, it learns, you test it, and you see it fail on the cases you did not show it.</p>
+
+<h2>1.1 Computer vision</h2>
+<p>Four tasks, and the exam wants them kept apart because three of them sound alike.</p>
+<ul>
+<li><span class="k">Object localization</span>: locate an object with a bounding box, a rectangle around it. Where it is, not what it is.</li>
+<li><span class="k">Image classification</span>: identify the category the image belongs to, as a text label. What it is, not where.</li>
+<li><span class="k">Object detection</span>: both at once, the location and the category of the objects in an image.</li>
+<li><span class="k">Image segmentation</span>: identify all the pixels associated with a particular object, so the answer is a shape rather than a box.</li>
+<li><span class="k">Optical character recognition</span>: extract text from inside an image so it can be used in a word processor, an email or a message.</li>
+</ul>
+<p>Underneath three of those sits the <span class="k">embedding</span>: a list of numbers that describes an image in a compact way. Embeddings can be made for text and audio as well. The useful property is that the <span class="k">distance between two embeddings measures how similar the two things are</span>, which turns "find me pictures like this one" into arithmetic.</p>
+<p><span class="k">Similarity search</span> is that arithmetic put to work: create an embedding for the search image, compare it against the embeddings of the images in a database, and return the ones whose embeddings are a shorter distance away.</p>
+
+<h2>1.2 Machine translation</h2>
+<p>Translation is where the ambiguity of ordinary language becomes a technical problem. The module works three kinds of ambiguity.</p>
+<ul>
+<li><span class="k">Homonyms</span>: same spelling and same pronunciation, different meanings. Wave, match, spring, lie, bark, bank, right, light, tire, park, can.</li>
+<li><span class="k">Homographs</span>: same spelling, and they may or may not be pronounced the same. Wind, tear, bow, contract, content, lead.</li>
+<li><span class="k">Idioms</span>: expressions whose meaning is not the meaning of their words, so a literal translation produces something wrong or funny. "It is a piece of cake" does not survive being translated word by word.</li>
+</ul>
+<p>The practical lesson is that <span class="k">context is the fix</span>. Adding context around a homonym or homograph is what makes a translation model choose between the two meanings, and the same trick works for formality: if the target language has formal and informal "you" (French, Spanish, Japanese), you add context that tells the model which one this conversation calls for.</p>
+<p>The last idea in the section is <span class="k">distance between two words</span>. A model relates a word to the words near it in the sentence, and that connection weakens as more text sits between them. The module's exercise is to put a noun and its pronoun far apart with other text in between, and watch the model lose track of which noun the pronoun refers to. That is the same weakness you meet when a long document's later paragraphs stop agreeing with its earlier ones.</p>
+
+<h2>1.3 Chatbots overview</h2>
+<p>The section that explains what a chatbot is doing when it answers you.</p>
+<p><span class="k">It predicts one word at a time</span>, and it uses the words it has already predicted to decide what to predict next. That single sentence explains most of the behaviour people find surprising. <span class="k">Language modeling</span> is the name of the task: predicting the next word. A <span class="k">large language model</span> is a model trained on a lot of text data that can perform a wide variety of tasks involving text and language.</p>
+<p>Because it is predicting rather than looking anything up, it can produce a confident statement that is simply false. That is a <span class="k">hallucination</span>. The course's instruction is not to trust and not to dismiss, but to <span class="k">check the model's results for factual accuracy</span>, search the web for the fact, and give the same task to other chatbots to compare. A useful test is to ask about something the model cannot know and see whether it admits that it does not know or invents an answer.</p>
+<p><span class="k">Memory</span> is the chat history. Everything earlier in the conversation is part of the input for the next prediction, so an old instruction keeps steering the answer. When you do not want that, start a new chat and the memory is cleared.</p>
+<p>Two habits that come out of the section and are worth keeping:</p>
+<ul>
+<li><span class="k">Sequence the work in the prompt.</span> If one task's result would help the next task, instruct the model to do it first: "give your reasoning first, then give your answer", or "review what you know about the topic, write an outline, then write the article".</li>
+<li><span class="k">Test it before you rely on it</span>, and use more than one model. The course shows LM Studio for downloading a small model to run locally, which is how you compare two models on the same task without paying for either.</li>
+</ul>
+<p>On writing prompts, the module's own advice is short: <span class="k">write more than you are used to, and break the job into sub-tasks</span>. The difficulty setting people expect (some magic phrase that unlocks better answers) is not the lever; length, specificity and decomposition are.</p>
+
+<h2>1.4 Ways to use chatbots</h2>
+<p>Sixteen short lessons, and they sort into five verbs plus a chat and an action. The verbs are the taxonomy to remember:</p>
+<ul>
+<li><span class="k">Expand</span>: answer questions, generate ideas.</li>
+<li><span class="k">Synthesize</span>: summarise, label.</li>
+<li><span class="k">Transform</span>: translate, reword or rewrite.</li>
+<li><span class="k">Evaluate</span>: fact check, grade, score qualitatively.</li>
+<li><span class="k">Chat</span>: hold a dialogue, including a mock interview, or let one chatbot talk to another.</li>
+<li><span class="k">Take actions</span>: use tools, set a calendar event, search the internet, act as a personal assistant.</li>
+<li><span class="k">Multimodal</span>: input an image and text together and ask a question about the picture; generate images.</li>
+</ul>
+<p>The pattern worth noticing is that the honest uses are the ones where you can check the output cheaply. Summarising, rewording and labelling a thing you already have are safe. Grading, fact checking and taking actions are the ones where a wrong answer costs something, so they get a human check.</p>
+
+<h2>1.5 Generative AI and other vocabulary words</h2>
+<p>Short section, high exam value. These are the definitions to be able to say in one line each.</p>
+<ul>
+<li><span class="k">GPT</span>: Generative Pre-trained Transformer. The paper that introduced it is "Improving Language Understanding by Generative Pre-Training".</li>
+<li><span class="k">Instruction tuning</span>: training a foundation model to not only predict the next word, but to do so in a way that responds to an instruction, such as answering a question.</li>
+<li><span class="k">Model compression</span>: making a model smaller. Three kinds: <span class="k">quantization</span> stores parameters in fewer bits, from 32 bits down to 16 or 8; <span class="k">distillation</span> trains a smaller model using the outputs of the larger original; <span class="k">pruning</span> identifies less important parameters and sets them to zero to save space.</li>
+<li><span class="k">GPU</span>: a Graphics Processing Unit, hardware that performs math operations in parallel. A CPU can delegate work such as model training or inference to a GPU to do it more efficiently.</li>
+<li><span class="k">RAG</span>, retrieval augmented generation: use a vector database to store domain-specific information so a large language model can answer questions about that domain.</li>
+<li><span class="k">Fine-tuning</span>: training a model further on domain-specific information so it can answer questions or perform tasks using that information.</li>
+<li><span class="k">Agents</span>: large language models wrapped in additional code that lets them make decisions and take actions independently.</li>
+<li><span class="k">Skill stacking</span>: standing out by being pretty good at two or more distinct skill sets, as an alternative to being exceptionally good at one.</li>
+</ul>
+<p>RAG against fine-tuning is the distinction to hold onto: RAG keeps the knowledge outside the model and looks it up, fine-tuning puts it into the model's weights. RAG is cheaper to change and easier to cite; fine-tuning changes how the model behaves, not only what it knows.</p>
+
+<h2>The handful you would be asked</h2>
+<ul>
+<li>What is the difference between object localization, image classification, object detection and image segmentation?</li>
+<li>What does an embedding hold, and what does the distance between two embeddings mean?</li>
+<li>Which task turns text inside a picture into editable text? Optical character recognition.</li>
+<li>What is a homonym, and what is a homograph?</li>
+<li>How do you get a translation model to pick the right meaning of an ambiguous word? Add context.</li>
+<li>How does a chatbot produce its answer? One word at a time, each predicted from the words before it.</li>
+<li>What is a hallucination, and what do you do about it? Check the facts, compare with another model.</li>
+<li>What is in a chatbot's memory, and how do you clear it? The chat history; start a new chat.</li>
+<li>Name the three kinds of model compression: quantization, distillation, pruning.</li>
+<li>RAG or fine-tuning: which one looks information up, and which one changes the model?</li>
+<li>What is an agent, in one line? A model with code around it that lets it decide and act.</li>
+</ul>
+
+<h2>Two things worth more than the rest</h2>
+<p>The first is that <span class="k">"predicts the next word" is the explanation, not a put-down</span>. Everything the course says about hallucinations, memory, prompt length and decomposition follows from that one mechanism. If you can explain the mechanism, you can predict the failure without memorising a list of failures.</p>
+<p>The second is that <span class="k">the vocabulary is the deliverable</span>. In this field the words carry the design decisions: quantization, distillation and pruning are three different trades; RAG and fine-tuning are two different places to put knowledge; an agent is a model plus a loop plus permissions. Someone who uses those words precisely sounds like they have built something.</p>
+
+<h2>Where this lands in your own work</h2>
+<p>This is the module that names the parts of the systems you already run. Embeddings and similarity search are how a search or a "similar items" feature works, and the distance measure is the whole trick. RAG is the architecture behind answering questions from a private document set, fine-tuning is what you do when you want behaviour rather than recall, and an agent is what you get when you let the model call your own tools. The chatbot section is also the honest list of failure modes to design around: no memory between sessions unless you build it, no facts unless you give them, and no actions without a permission boundary.</p>
+
+<h2>If someone asks you about this module</h2>
+<p>Three sentences: AI is the field, machine learning is the approach where a program improves at a task as it sees more examples, and a model is the function that comes out of that, with parameters that get adjusted during training. Chatbots are language models predicting one word at a time from the words before it, which is why they can be fluent and still wrong, why they remember the conversation and why you check their facts. Around that sit the words the industry actually uses, from embeddings and RAG to quantization, fine-tuning and agents, and each one names a real engineering trade.</p>
+<p>One thing not to say: do not call the Turing Test a measure of whether a system is intelligent. It is a test of whether a system can imitate a person in conversation, and the course's own definition of AI is about performing tasks that require intelligence, which is a different claim.</p>
+</body></html>
